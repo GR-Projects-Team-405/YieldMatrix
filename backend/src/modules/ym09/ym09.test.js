@@ -21,6 +21,7 @@ import {
   buildListingCloudinaryPublicId,
   validateCreateListingPayload,
   validateDateRange,
+  validateEligibleBatchesQueryParams,
   validateImageConfirmPayload,
   validateImageUploadRequestPayload,
   validateKgQuantity,
@@ -32,16 +33,14 @@ import {
 import {
   SQL_FIND_BATCH_ENCUMBRANCE,
   SQL_FIND_BATCH_ENCUMBRANCE_FOR_REASSIGN,
+  SQL_FIND_ELIGIBLE_BATCHES,
   SQL_FIND_LISTING_BY_ID,
-  SQL_FIND_LISTING_BY_ID_NO_IMAGE,
   SQL_FIND_LISTING_DETAILS_HEADER,
-  SQL_FIND_LISTING_DETAILS_HEADER_NO_IMAGE,
-  SQL_FIND_LISTING_OWNER_STATUS_NO_IMAGE,
+  SQL_FIND_LISTING_OWNER_STATUS,
   SQL_FIND_LISTINGS_BY_FARMER,
-  SQL_FIND_LISTINGS_BY_FARMER_NO_IMAGE,
-  SQL_LOCK_LISTING_FOR_UPDATE_NO_IMAGE,
-  SQL_UPDATE_LISTING_IN_PLACE_NO_IMAGE,
-  SQL_UPDATE_LISTING_STATUS_NO_IMAGE,
+  SQL_LOCK_LISTING_FOR_UPDATE,
+  SQL_UPDATE_LISTING_IN_PLACE,
+  SQL_UPDATE_LISTING_STATUS,
   buildEncumberedKgCaseSql,
 } from './ym09.sql.js';
 
@@ -164,6 +163,49 @@ function createStatefulMockDb({
         })
         .filter(Boolean)
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      return { rows };
+    }
+
+    // 2b. GET /eligible-batches
+    if (sql.includes('FROM harvest_batches hb') && sql.includes('WHERE hb.farmer_id = $1')) {
+      const [farmerId, farmIdFilter] = params;
+      const rows = dbState.batches
+        .map((hb) => {
+          if (hb.farmer_id !== farmerId) return null;
+          if (farmIdFilter && hb.farm_id !== farmIdFilter) return null;
+          const farm = dbState.farms.find((f) => f.id === hb.farm_id);
+          if (!farm || farm.status !== 'active') return null;
+          if (hb.status !== 'harvested') return null;
+          if (Number(hb.actual_kg) <= 0 || Number(hb.sellable_kg) <= 0) return null;
+          const { reservedKg, committedKg } = computeBatchStockFromAllocations(hb.id);
+          const availableStockKg = Math.max(0, Number(hb.sellable_kg) - reservedKg);
+          if (availableStockKg <= 0) return null;
+          const hasActiveListing = dbState.listings.some(
+            (l) => l.batch_id === hb.id && l.status === 'active'
+          );
+          if (hasActiveListing) return null;
+
+          return {
+            id: hb.id,
+            displayId: hb.display_id || `HB-${hb.id.slice(0, 8).toUpperCase()}`,
+            farmId: hb.farm_id,
+            farmName: farm.name,
+            farmDistrict: farm.district,
+            cropId: hb.crop_id || `crop-${String(hb.crop_name || 'produce').toLowerCase()}`,
+            cropName: hb.crop_name,
+            gradeId: hb.grade_id || `grade-${String(hb.grade_name || 'a').toLowerCase().replace(/\s+/g, '-')}`,
+            gradeName: hb.grade_name,
+            harvestDate: hb.actual_harvest_date || hb.planned_harvest_date || '2026-11-01',
+            status: hb.status,
+            actualKg: String(hb.actual_kg),
+            sellableKg: String(hb.sellable_kg),
+            reservedKg: String(reservedKg),
+            committedKg: String(committedKg),
+            availableStockKg: String(availableStockKg),
+            hasActiveListing,
+          };
+        })
+        .filter(Boolean);
       return { rows };
     }
 
@@ -669,16 +711,11 @@ function buildBaselineFixture(allocationOverrides = []) {
   };
 }
 
-function wire(
-  pool,
-  cloudinaryStorage = createMockCloudinaryStorage(),
-  imageStorageEnabled = true
-) {
-  const repository = createYm09Repository(pool, { imageStorageEnabled });
+function wire(pool, cloudinaryStorage = createMockCloudinaryStorage()) {
+  const repository = createYm09Repository(pool);
   const service = createYm09Service({
     repository,
     cloudinaryStorage,
-    imageStorageEnabled,
   });
   return createYm09Controller(service);
 }
@@ -768,6 +805,7 @@ function createMockCloudinaryStorage(overrides = {}) {
 test('routes.js binds listing CRUD, status, and Cloudinary image signature/confirm/delete routes', () => {
   assert.equal(typeof defaultController.getStatus, 'function');
   assert.equal(typeof defaultController.getProduceListings, 'function');
+  assert.equal(typeof defaultController.getEligibleBatches, 'function');
   assert.equal(typeof defaultController.getProduceListingById, 'function');
   assert.equal(typeof defaultController.getProduceListingDetails, 'function');
   assert.equal(typeof defaultController.createProduceListing, 'function');
@@ -786,6 +824,7 @@ test('routes.js binds listing CRUD, status, and Cloudinary image signature/confi
 
   assert.deepEqual(registeredRoutes, [
     { path: '/status', methods: ['get'] },
+    { path: '/eligible-batches', methods: ['get'] },
     { path: '/produce', methods: ['get'] },
     { path: '/produce', methods: ['post'] },
     { path: '/produce/:id/details', methods: ['get'] },
@@ -812,6 +851,7 @@ test('constants define valid listing statuses and transition map', () => {
 
 test('ym09.sql.js uses identical canonical stock subqueries across all GET endpoints (zero scope drift)', () => {
   const canonicalExpr = buildEncumberedKgCaseSql('a');
+  assert.ok(SQL_FIND_ELIGIBLE_BATCHES.includes(canonicalExpr));
   assert.ok(SQL_FIND_LISTINGS_BY_FARMER.includes(canonicalExpr));
   assert.ok(SQL_FIND_LISTING_BY_ID.includes(canonicalExpr));
   assert.ok(SQL_FIND_LISTING_DETAILS_HEADER.includes(canonicalExpr));
@@ -895,6 +935,10 @@ test('unauthenticated requests return 401 across all YM09 handlers', async () =>
     () => {}
   );
   assert.equal(r5.statusCode, 401);
+
+  const r6 = createMockRes();
+  await controller.getEligibleBatches({ query: {}, requestId: REQUEST_ID }, r6, () => {});
+  assert.equal(r6.statusCode, 401);
 });
 
 test('pending, suspended, and non-farmer accounts receive 403 on all YM09 GET and PUT endpoints', async () => {
@@ -944,6 +988,10 @@ test('pending, suspended, and non-farmer accounts receive 403 on all YM09 GET an
       () => {}
     );
     assert.equal(rPut.statusCode, 403, `${user.label} should get 403 on PUT /produce/:id`);
+
+    const rEligible = createMockRes();
+    await controller.getEligibleBatches({ user, query: {}, requestId: REQUEST_ID }, rEligible, () => {});
+    assert.equal(rEligible.statusCode, 403, `${user.label} should get 403 on GET /eligible-batches`);
   }
 });
 
@@ -2548,151 +2596,215 @@ test('DELETE /produce/:id/image handles atomic delete, repeated deletion idempot
   }
 });
 
-test('YM09_IMAGE_STORAGE_ENABLED=false avoids listings.image_key in SQL, returns null imageUrl across CRUD/details, and disables image routes safely', async () => {
-  const noImageSqls = [
-    SQL_FIND_LISTINGS_BY_FARMER_NO_IMAGE,
-    SQL_FIND_LISTING_BY_ID_NO_IMAGE,
-    SQL_FIND_LISTING_DETAILS_HEADER_NO_IMAGE,
-    SQL_LOCK_LISTING_FOR_UPDATE_NO_IMAGE,
-    SQL_FIND_LISTING_OWNER_STATUS_NO_IMAGE,
-    SQL_UPDATE_LISTING_IN_PLACE_NO_IMAGE,
-    SQL_UPDATE_LISTING_STATUS_NO_IMAGE,
+test('all listing SQL queries consistently include listings.image_key and /status omits temporary capability gate', async () => {
+  const listingImageSqls = [
+    SQL_FIND_LISTINGS_BY_FARMER,
+    SQL_FIND_LISTING_BY_ID,
+    SQL_FIND_LISTING_DETAILS_HEADER,
+    SQL_LOCK_LISTING_FOR_UPDATE,
+    SQL_FIND_LISTING_OWNER_STATUS,
+    SQL_UPDATE_LISTING_IN_PLACE,
+    SQL_UPDATE_LISTING_STATUS,
   ];
-  for (const sql of noImageSqls) {
-    assert.equal(sql.includes('image_key'), false);
+  for (const sql of listingImageSqls) {
+    assert.ok(sql.includes('image_key'));
   }
 
   const farmerA = { id: FARMER_A_ID, role: 'farmer' };
-  const fx = buildBaselineFixture();
-  const mockDb = createStatefulMockDb(fx);
+  const mockDb = createStatefulMockDb(buildBaselineFixture());
+  const controller = wire(mockDb.pool);
 
-  // Wrap pool & client so ANY query mentioning image_key throws Neon PG 42703 error
-  const strictSchemaPool = {
-    async query(sql, params) {
-      if (String(sql).includes('image_key')) {
-        const err = new Error('column l.image_key does not exist');
-        err.code = '42703';
-        throw err;
-      }
-      return mockDb.pool.query(sql, params);
-    },
-    async connect() {
-      const client = await mockDb.pool.connect();
-      const origQuery = client.query.bind(client);
-      client.query = async (sql, params) => {
-        if (String(sql).includes('image_key')) {
-          const err = new Error('column l.image_key does not exist');
-          err.code = '42703';
-          throw err;
-        }
-        return origQuery(sql, params);
-      };
-      return client;
-    },
-  };
-
-  const cld = createMockCloudinaryStorage({ cloudName: 'yieldmatrix-cdn' });
-  const controller = wire(strictSchemaPool, cld, false);
-
-  // 1. /status reports capabilities.imageStorageEnabled = false
   const statusRes = createMockRes();
   await controller.getStatus({ user: farmerA, requestId: REQUEST_ID }, statusRes, () => {});
   assert.equal(statusRes.statusCode, 200);
-  assert.equal(statusRes.body.capabilities.imageStorageEnabled, false);
+  assert.equal('capabilities' in statusRes.body, false);
+});
 
-  // 2. GET /produce succeeds without image_key and returns imageUrl: null + exact DR-01 stock
-  const listRes = createMockRes();
-  await controller.getProduceListings({ user: farmerA, query: {} }, listRes, () => {});
-  assert.equal(listRes.statusCode, 200);
-  assert.equal(listRes.body.data.length, 1);
-  assert.equal(listRes.body.data[0].imageUrl, null);
-  assert.equal(listRes.body.data[0].offeredKg, 100);
-  assert.equal(listRes.body.data[0].reservedKg, 0);
-  assert.equal(listRes.body.data[0].availableKg, 100);
+test('GET /eligible-batches enforces farmer isolation, farm filter, eligibility rules, DR-01 stock math, and query validation', async () => {
+  const farmerA = { id: FARMER_A_ID, role: 'farmer' };
+  const FARM_A_2_ID = 'f1111111-1111-4111-8111-111111111102';
+  const FARM_A_INACTIVE_ID = 'f1111111-1111-4111-8111-111111111109';
+  const BATCH_ELIGIBLE_F2_ID = 'e2222222-2222-4222-8222-222222222201';
+  const BATCH_DRAFT_LISTING_ID = 'e2222222-2222-4222-8222-222222222202';
+  const BATCH_PLANNED_ID = 'e2222222-2222-4222-8222-222222222203';
+  const BATCH_ZERO_AVAIL_ID = 'e2222222-2222-4222-8222-222222222204';
+  const BATCH_INACTIVE_FARM_ID = 'e2222222-2222-4222-8222-222222222205';
 
-  // 3. GET /produce/:id succeeds without image_key
-  const byIdRes = createMockRes();
-  await controller.getProduceListingById({ params: { id: LISTING_ID }, user: farmerA }, byIdRes, () => {});
-  assert.equal(byIdRes.statusCode, 200);
-  assert.equal(byIdRes.body.data.imageUrl, null);
-  assert.equal(byIdRes.body.data.sellableKg, 120);
+  // Validation checks
+  assert.deepEqual(validateEligibleBatchesQueryParams({}), { farmId: undefined });
+  assert.deepEqual(validateEligibleBatchesQueryParams({ farmId: FARM_A_ID }), { farmId: FARM_A_ID });
+  assert.throws(() => validateEligibleBatchesQueryParams({ farmId: 'not-a-uuid' }), /Must be a valid UUID/i);
 
-  // 4. GET /produce/:id/details succeeds without image_key
-  const detailsRes = createMockRes();
-  await controller.getProduceListingDetails({ params: { id: LISTING_ID }, user: farmerA }, detailsRes, () => {});
-  assert.equal(detailsRes.statusCode, 200);
-  assert.equal(detailsRes.body.data.imageUrl, null);
-  assert.ok(Array.isArray(detailsRes.body.data.allocations));
+  const fx = buildBaselineFixture([
+    // BATCH_B_ID: sellable 80 kg
+    // held 10 + supplier_accepted 5 + committed(20 - picked_up 7.5 = 12.5) + disputed(10 - picked_up 2.5 = 7.5)
+    // cancelled 50 + accepted 30 -> ignored
+    // => reservedKg = 35, committedKg = 12.5, availableStockKg = 80 - 35 = 45 (committed not double-counted!)
+    { id: 'al-eb-1', batch_id: BATCH_B_ID, farmer_id: FARMER_A_ID, agreed_kg: 10, committed_kg: 0, picked_up_kg: 0, status: 'held' },
+    { id: 'al-eb-2', batch_id: BATCH_B_ID, farmer_id: FARMER_A_ID, agreed_kg: 5, committed_kg: 0, picked_up_kg: 0, status: 'supplier_accepted' },
+    { id: 'al-eb-3', batch_id: BATCH_B_ID, farmer_id: FARMER_A_ID, agreed_kg: 20, committed_kg: 20, picked_up_kg: 7.5, status: 'committed' },
+    { id: 'al-eb-4', batch_id: BATCH_B_ID, farmer_id: FARMER_A_ID, agreed_kg: 10, committed_kg: 10, picked_up_kg: 2.5, status: 'disputed' },
+    { id: 'al-eb-5', batch_id: BATCH_B_ID, farmer_id: FARMER_A_ID, agreed_kg: 50, committed_kg: 0, picked_up_kg: 0, status: 'cancelled' },
+    { id: 'al-eb-6', batch_id: BATCH_B_ID, farmer_id: FARMER_A_ID, agreed_kg: 30, committed_kg: 30, picked_up_kg: 30, status: 'accepted' },
+    // BATCH_ZERO_AVAIL_ID: sellable 25 kg, fully encumbered (held 15 + committed 10) => availableStockKg = 0
+    { id: 'al-eb-zero-1', batch_id: BATCH_ZERO_AVAIL_ID, farmer_id: FARMER_A_ID, agreed_kg: 15, committed_kg: 0, picked_up_kg: 0, status: 'held' },
+    { id: 'al-eb-zero-2', batch_id: BATCH_ZERO_AVAIL_ID, farmer_id: FARMER_A_ID, agreed_kg: 10, committed_kg: 10, picked_up_kg: 0, status: 'committed' },
+  ]);
 
-  // 5. PUT /produce/:id & PATCH /produce/:id/status & POST /produce succeed without image_key
-  const putRes = createMockRes();
-  await controller.updateProduceListing(
-    { params: { id: LISTING_ID }, user: farmerA, requestId: REQUEST_ID, body: { unitPriceCents: 34000 } },
-    putRes,
-    () => {}
+  fx.farms.push(
+    { id: FARM_A_2_ID, farmer_id: FARMER_A_ID, name: 'Highland Plot', district: 'Kandy', status: 'active' },
+    { id: FARM_A_INACTIVE_ID, farmer_id: FARMER_A_ID, name: 'Dormant Farm', district: 'Badulla', status: 'inactive' }
   );
-  assert.equal(putRes.statusCode, 200);
-  assert.equal(putRes.body.data.imageUrl, null);
-  assert.equal(putRes.body.data.unitPriceCents, 34000);
 
-  const patchRes = createMockRes();
-  await controller.updateProduceListingStatus(
-    { params: { id: LISTING_ID }, user: farmerA, requestId: REQUEST_ID, body: { status: 'paused' } },
-    patchRes,
-    () => {}
-  );
-  assert.equal(patchRes.statusCode, 200);
-  assert.equal(patchRes.body.data.imageUrl, null);
-  assert.equal(patchRes.body.data.status, 'paused');
+  // Add display_id + explicit crop_id / grade_id on eligible BATCH_B_ID
+  fx.batches[1].display_id = 'BM-11';
+  fx.batches[1].crop_id = 'crop-carrot-uuid';
+  fx.batches[1].grade_id = 'grade-a-uuid';
 
-  const createRes = createMockRes();
-  await controller.createProduceListing(
+  fx.batches.push(
     {
-      user: farmerA,
-      requestId: REQUEST_ID,
-      body: {
-        farmId: FARM_A_ID,
-        batchId: BATCH_B_ID,
-        offeredKg: 25,
-        unitPriceCents: 28000,
-        validFrom: '2026-11-20T00:00:00Z',
-        validUntil: '2026-11-30T23:59:59Z',
-        status: 'active',
-      },
+      id: BATCH_ELIGIBLE_F2_ID,
+      display_id: 'BM-17',
+      farm_id: FARM_A_2_ID,
+      farmer_id: FARMER_A_ID,
+      crop_id: 'crop-beans-uuid',
+      crop_name: 'Green Beans',
+      grade_id: 'grade-b-uuid',
+      grade_name: 'Grade B',
+      status: 'harvested',
+      actual_kg: 110,
+      sellable_kg: 100,
+      actual_harvest_date: '2026-11-18',
     },
-    createRes,
-    () => {}
-  );
-  assert.equal(createRes.statusCode, 201);
-  assert.equal(createRes.body.data.imageUrl, null);
-
-  // 6. Image signature, confirm, and delete return controlled 503 when disabled
-  const sigRes = createMockRes();
-  await controller.requestProduceImageSignature(
-    { params: { id: LISTING_ID }, user: farmerA, body: { contentType: 'image/jpeg', fileSizeBytes: 1024 } },
-    sigRes,
-    () => {}
-  );
-  assert.equal(sigRes.statusCode, 503);
-  assert.match(sigRes.body.error, /temporarily unavailable|listings\.image_key/i);
-
-  const confirmRes = createMockRes();
-  await controller.confirmProduceImageUpload(
     {
-      params: { id: LISTING_ID },
-      user: farmerA,
-      body: { publicId: `yieldmatrix/produce/${LISTING_ID}/11111111-1111-4111-8111-111111111111` },
+      id: BATCH_DRAFT_LISTING_ID,
+      display_id: 'BM-18',
+      farm_id: FARM_A_ID,
+      farmer_id: FARMER_A_ID,
+      crop_id: 'crop-cabbage-uuid',
+      crop_name: 'Cabbage',
+      grade_id: 'grade-a-uuid',
+      grade_name: 'Grade A',
+      status: 'harvested',
+      actual_kg: 60,
+      sellable_kg: 50,
     },
-    confirmRes,
-    () => {}
+    {
+      id: BATCH_PLANNED_ID,
+      display_id: 'BM-19',
+      farm_id: FARM_A_ID,
+      farmer_id: FARMER_A_ID,
+      crop_name: 'Potato',
+      grade_name: 'Grade A',
+      status: 'planned',
+      actual_kg: 0,
+      sellable_kg: 0,
+    },
+    {
+      id: BATCH_ZERO_AVAIL_ID,
+      display_id: 'BM-20',
+      farm_id: FARM_A_ID,
+      farmer_id: FARMER_A_ID,
+      crop_name: 'Chili',
+      grade_name: 'Grade A',
+      status: 'harvested',
+      actual_kg: 30,
+      sellable_kg: 25,
+    },
+    {
+      id: BATCH_INACTIVE_FARM_ID,
+      display_id: 'BM-21',
+      farm_id: FARM_A_INACTIVE_ID,
+      farmer_id: FARMER_A_ID,
+      crop_name: 'Brinjal',
+      grade_name: 'Grade A',
+      status: 'harvested',
+      actual_kg: 50,
+      sellable_kg: 45,
+    }
   );
-  assert.equal(confirmRes.statusCode, 503);
 
-  const delRes = createMockRes();
-  await controller.deleteProduceImage(
-    { params: { id: LISTING_ID }, user: farmerA },
-    delRes,
+  // Batch with paused listing is still eligible until an active listing exists
+  fx.listings.push({
+    id: 'aaaaaaa3-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    batch_id: BATCH_DRAFT_LISTING_ID,
+    offered_kg: 40,
+    unit_price_cents: 24000,
+    valid_from: new Date('2026-11-10T00:00:00Z'),
+    valid_until: new Date('2026-11-30T23:59:59Z'),
+    status: 'paused',
+    created_at: '2026-11-12T08:00:00Z',
+  });
+
+  const controller = wire(createStatefulMockDb(fx).pool);
+
+  // 1. All eligible batches for Farmer A
+  const allRes = createMockRes();
+  await controller.getEligibleBatches({ user: farmerA, query: {}, requestId: REQUEST_ID }, allRes, () => {});
+  assert.equal(allRes.statusCode, 200);
+  assert.equal(allRes.body.success, true);
+  assert.equal(allRes.body.total, 3);
+  assert.deepEqual(
+    allRes.body.data.map((b) => b.id).sort(),
+    [BATCH_B_ID, BATCH_ELIGIBLE_F2_ID, BATCH_DRAFT_LISTING_ID].sort()
+  );
+
+  const carrotBatch = allRes.body.data.find((b) => b.id === BATCH_B_ID);
+  assert.equal(carrotBatch.displayId, 'BM-11');
+  assert.equal(carrotBatch.batchNumber, 'BM-11');
+  assert.equal(carrotBatch.farmId, FARM_A_ID);
+  assert.equal(carrotBatch.farmName, 'Green Valley Farm');
+  assert.equal(carrotBatch.cropId, 'crop-carrot-uuid');
+  assert.equal(carrotBatch.cropName, 'Carrot');
+  assert.equal(carrotBatch.gradeId, 'grade-a-uuid');
+  assert.equal(carrotBatch.gradeName, 'Grade A');
+  assert.equal(carrotBatch.sellableKg, 80);
+  assert.equal(carrotBatch.reservedKg, 35);
+  assert.equal(carrotBatch.committedKg, 12.5);
+  assert.equal(carrotBatch.availableStockKg, 45);
+  assert.equal(carrotBatch.hasActiveListing, false);
+
+  // 2. Farm filtering (?farmId=FARM_A_2_ID) returns only matching active farm's eligible batch
+  const farm2Res = createMockRes();
+  await controller.getEligibleBatches(
+    { user: farmerA, query: { farmId: FARM_A_2_ID }, requestId: REQUEST_ID },
+    farm2Res,
     () => {}
   );
-  assert.equal(delRes.statusCode, 503);
+  assert.equal(farm2Res.statusCode, 200);
+  assert.equal(farm2Res.body.total, 1);
+  assert.equal(farm2Res.body.data[0].id, BATCH_ELIGIBLE_F2_ID);
+  assert.equal(farm2Res.body.data[0].displayId, 'BM-17');
+
+  // 3. Farmer ownership isolation: filtering by another farmer's farmId returns empty, never exposes Farmer B's batch
+  const foreignFarmRes = createMockRes();
+  await controller.getEligibleBatches(
+    { user: farmerA, query: { farmId: FARM_B_ID }, requestId: REQUEST_ID },
+    foreignFarmRes,
+    () => {}
+  );
+  assert.equal(foreignFarmRes.statusCode, 200);
+  assert.equal(foreignFarmRes.body.total, 0);
+  assert.deepEqual(foreignFarmRes.body.data, []);
+
+  // 4. Empty result for inactive farm
+  const inactiveFarmRes = createMockRes();
+  await controller.getEligibleBatches(
+    { user: farmerA, query: { farmId: FARM_A_INACTIVE_ID }, requestId: REQUEST_ID },
+    inactiveFarmRes,
+    () => {}
+  );
+  assert.equal(inactiveFarmRes.statusCode, 200);
+  assert.equal(inactiveFarmRes.body.total, 0);
+  assert.deepEqual(inactiveFarmRes.body.data, []);
+
+  // 5. Invalid farmId returns 400 validation error
+  const badFarmRes = createMockRes();
+  await controller.getEligibleBatches(
+    { user: farmerA, query: { farmId: 'invalid-farm-id' }, requestId: REQUEST_ID },
+    badFarmRes,
+    () => {}
+  );
+  assert.equal(badFarmRes.statusCode, 400);
+  assert.match(badFarmRes.body.error, /Invalid farmId/i);
 });

@@ -64,15 +64,14 @@ function renderDetailsElement(component, props) {
   );
 }
 
-test('YM09 defaults to live API mode, removes DEV_SAMPLE_PRODUCE/DEV_SAMPLE_SUMMARY, and retains Add Produce sample batches', () => {
-  assert.equal(ym09.constants.ENABLE_DEV_SAMPLE_DATA, false);
+test('YM09 defaults to live API mode and removes sample data constants and YM08 flag', () => {
   assert.equal(ym09.constants.IMAGE_UNAVAILABLE_MESSAGE, 'Image cannot be shown');
+  assert.equal('ENABLE_DEV_SAMPLE_DATA' in ym09.constants, false);
+  assert.equal('SAMPLE_HARVEST_BATCHES' in ym09.constants, false);
   assert.equal('PRODUCE_PLACEHOLDERS' in ym09.constants, false);
   assert.equal('getPlaceholderImageForCategory' in ym09.constants, false);
   assert.equal('DEV_SAMPLE_PRODUCE' in ym09.constants, false);
   assert.equal('DEV_SAMPLE_SUMMARY' in ym09.constants, false);
-  assert.ok(Array.isArray(ym09.constants.SAMPLE_HARVEST_BATCHES));
-  assert.ok(ym09.constants.SAMPLE_HARVEST_BATCHES.length > 0);
 
   assert.deepEqual(
     ym09.constants.getAvailableListingStatusActions('active', 'Tomato').map((a) => ({
@@ -256,54 +255,440 @@ test('YM09 form validation & defaults enforce edit source lock, stock precision,
   assert.equal(ym09.chartUtils.formatCompactLkrRate(32050), 'LKR 320.50 / kg');
 });
 
-test('YM09 dependency adapter stays pending in live mode and renders explicit preview indicator when sample batches are enabled', async () => {
-  const liveFarms = await ym09.depsApi.fetchFarmerFarms({ useSampleData: false });
-  assert.equal(liveFarms.status, 'pending');
-  assert.equal(liveFarms.isSampleData, false);
-  assert.deepEqual(liveFarms.items, []);
+test('YM07 fetchFarmerFarms and YM09 fetchEligibleHarvestBatches integrate live endpoints, filter by farm, and handle loading/empty/error states', async () => {
+  const originalAdapter = ym09.apiClient.defaults.adapter;
+  const farmRequests = [];
+  const batchRequests = [];
 
-  const liveBatches = await ym09.depsApi.fetchEligibleHarvestBatches({ useSampleData: false });
-  assert.equal(liveBatches.status, 'pending');
-  assert.equal(liveBatches.isSampleData, false);
-  assert.deepEqual(liveBatches.items, []);
+  try {
+    ym09.apiClient.defaults.adapter = async (config) => {
+      if (config.url === '/ym07/farms') {
+        farmRequests.push({ url: config.url, params: config.params });
+        if (config.params?.page === 1) {
+          return {
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config,
+            data: {
+              farms: [
+                { id: 'f1111111-1111-1111-1111-111111111111', name: 'Green Valley Farm', district: 'Nuwara Eliya', status: 'active' },
+                { id: 'inactive-1', name: 'Archived Farm', district: 'Kandy', status: 'inactive' },
+              ],
+              pagination: { page: 1, limit: 100, total: 3, totalPages: 2 },
+            },
+          };
+        }
+        if (config.params?.page === 2) {
+          return {
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config,
+            data: {
+              farms: [
+                { id: 'f2222222-2222-4222-8222-222222222222', name: 'Highland Harvest', district: 'Kandy', status: 'active' },
+              ],
+              pagination: { page: 2, limit: 100, total: 3, totalPages: 2 },
+            },
+          };
+        }
+      }
 
-  const sampleBatches = await ym09.depsApi.fetchEligibleHarvestBatches({ useSampleData: true });
-  assert.equal(sampleBatches.status, 'ready');
-  assert.equal(sampleBatches.isSampleData, true);
-  assert.ok(sampleBatches.items.length > 0);
-  assert.ok(
-    sampleBatches.items
-      .filter((b) => ym09.depsApi.isEligibleCreateBatch(b))
-      .every((b) => b.status === 'harvested' && b.availableStockKg > 0 && !b.hasActiveListing)
-  );
+      if (config.url === '/ym09/eligible-batches') {
+        batchRequests.push({ url: config.url, params: config.params });
+        return {
+          status: 200,
+          statusText: 'OK',
+          headers: {},
+          config,
+          data: {
+            success: true,
+            total: 4,
+            data: [
+              {
+                id: 'b1111111-1111-4111-8111-111111111101',
+                displayId: 'BM-11',
+                farmId: 'f1111111-1111-1111-1111-111111111111',
+                farmName: 'Green Valley Farm',
+                cropId: 'crop-1',
+                cropName: 'Tomato',
+                gradeId: 'grade-1',
+                gradeName: 'Grade A',
+                status: 'harvested',
+                actualKg: 150,
+                sellableKg: 120,
+                reservedKg: 35,
+                committedKg: 15,
+                availableStockKg: 85,
+                hasActiveListing: false,
+              },
+              {
+                id: 'b2222222-2222-4222-8222-222222222202',
+                displayId: 'BM-12',
+                farmId: 'f2222222-2222-4222-8222-222222222222',
+                farmName: 'Highland Harvest',
+                cropId: 'crop-2',
+                cropName: 'Carrot',
+                gradeId: 'grade-1',
+                gradeName: 'Grade A',
+                status: 'harvested',
+                actualKg: 90,
+                sellableKg: 80,
+                reservedKg: 10,
+                committedKg: 0,
+                availableStockKg: 70,
+                hasActiveListing: false,
+              },
+              {
+                id: 'b-ineligible-active',
+                displayId: 'BM-13',
+                farmId: 'f1111111-1111-1111-1111-111111111111',
+                farmName: 'Green Valley Farm',
+                cropId: 'crop-1',
+                cropName: 'Tomato',
+                gradeId: 'grade-1',
+                gradeName: 'Grade A',
+                status: 'harvested',
+                actualKg: 50,
+                sellableKg: 40,
+                reservedKg: 0,
+                committedKg: 0,
+                availableStockKg: 40,
+                hasActiveListing: true,
+              },
+              {
+                id: 'b-ineligible-zero',
+                displayId: 'BM-14',
+                farmId: 'f1111111-1111-1111-1111-111111111111',
+                farmName: 'Green Valley Farm',
+                cropId: 'crop-1',
+                cropName: 'Tomato',
+                gradeId: 'grade-1',
+                gradeName: 'Grade A',
+                status: 'harvested',
+                actualKg: 50,
+                sellableKg: 40,
+                reservedKg: 40,
+                committedKg: 10,
+                availableStockKg: 0,
+                hasActiveListing: false,
+              },
+            ],
+          },
+        };
+      }
+
+      throw new Error(`Unexpected request: ${config.url}`);
+    };
+
+    const liveFarms = await ym09.depsApi.fetchFarmerFarms();
+    assert.equal(liveFarms.status, 'ready');
+    assert.equal('isSampleData' in liveFarms, false);
+    assert.equal(liveFarms.items.length, 2);
+    assert.deepEqual(
+      liveFarms.items.map((f) => f.name),
+      ['Green Valley Farm', 'Highland Harvest']
+    );
+    assert.equal(farmRequests.length, 2);
+    assert.equal(farmRequests[0].params.status, 'active');
+    assert.equal(farmRequests[0].params.limit, 100);
+
+    // Fetch batches filtered by selected farmId -> excludes ineligible & foreign-farm batches
+    const filteredBatches = await ym09.depsApi.fetchEligibleHarvestBatches({
+      farmId: 'f1111111-1111-1111-1111-111111111111',
+    });
+    assert.equal(batchRequests.length, 1);
+    assert.equal(batchRequests[0].params.farmId, 'f1111111-1111-1111-1111-111111111111');
+    assert.equal(filteredBatches.status, 'ready');
+    assert.equal(filteredBatches.items.length, 1);
+    assert.deepEqual(
+      {
+        id: filteredBatches.items[0].id,
+        displayId: filteredBatches.items[0].displayId,
+        batchNumber: filteredBatches.items[0].batchNumber,
+        farmId: filteredBatches.items[0].farmId,
+        availableStockKg: filteredBatches.items[0].availableStockKg,
+        activeReservedKg: filteredBatches.items[0].activeReservedKg,
+        committedKg: filteredBatches.items[0].committedKg,
+      },
+      {
+        id: 'b1111111-1111-4111-8111-111111111101',
+        displayId: 'BM-11',
+        batchNumber: 'BM-11',
+        farmId: 'f1111111-1111-1111-1111-111111111111',
+        availableStockKg: 85,
+        activeReservedKg: 35,
+        committedKg: 15,
+      }
+    );
+
+    // Missing canonical stock or status fields must be rejected as invalid API data (never defaulted)
+    assert.throws(
+      () =>
+        ym09.depsApi.normalizeHarvestBatchOption({
+          id: 'b-missing-available',
+          displayId: 'BM-99',
+          farmId: 'f1',
+          farmName: 'Farm 1',
+          cropId: 'c1',
+          cropName: 'Potato',
+          gradeId: 'g1',
+          gradeName: 'Grade B',
+          status: 'harvested',
+          actualKg: 100,
+          sellableKg: 80,
+          reservedKg: 35,
+          committedKg: 12.5,
+        }),
+      /missing 'availableStockKg'/i
+    );
+
+    assert.throws(
+      () =>
+        ym09.depsApi.normalizeHarvestBatchOption({
+          id: 'b-missing-status',
+          displayId: 'BM-100',
+          farmId: 'f1',
+          farmName: 'Farm 1',
+          cropId: 'c1',
+          cropName: 'Potato',
+          gradeId: 'g1',
+          gradeName: 'Grade B',
+          actualKg: 100,
+          sellableKg: 80,
+          reservedKg: 35,
+          committedKg: 12.5,
+          availableStockKg: 45,
+        }),
+      /missing 'status'/i
+    );
+
+    assert.throws(
+      () =>
+        ym09.depsApi.normalizeHarvestBatchOption({
+          id: 'b-bad-stock',
+          displayId: 'BM-101',
+          farmId: 'f1',
+          farmName: 'Farm 1',
+          cropId: 'c1',
+          cropName: 'Potato',
+          gradeId: 'g1',
+          gradeName: 'Grade B',
+          status: 'harvested',
+          actualKg: 100,
+          sellableKg: 80,
+          reservedKg: null,
+          committedKg: 12.5,
+          availableStockKg: 45,
+        }),
+      /missing 'reservedKg'/i
+    );
+
+    const validBatchBase = {
+      id: 'b-bool-test',
+      displayId: 'BM-102',
+      farmId: 'f1',
+      farmName: 'Farm 1',
+      cropId: 'c1',
+      cropName: 'Potato',
+      gradeId: 'g1',
+      gradeName: 'Grade B',
+      status: 'harvested',
+      actualKg: 100,
+      sellableKg: 80,
+      reservedKg: 10,
+      committedKg: 5,
+      availableStockKg: 70,
+    };
+
+    assert.equal(
+      ym09.depsApi.normalizeHarvestBatchOption({ ...validBatchBase, hasActiveListing: true }).hasActiveListing,
+      true
+    );
+    assert.equal(
+      ym09.depsApi.normalizeHarvestBatchOption({ ...validBatchBase, hasActiveListing: false }).hasActiveListing,
+      false
+    );
+
+    for (const badHasActiveListing of ['false', 'true', null, undefined, 0, 1]) {
+      const candidate =
+        badHasActiveListing === undefined
+          ? { ...validBatchBase }
+          : { ...validBatchBase, hasActiveListing: badHasActiveListing };
+      assert.throws(
+        () => ym09.depsApi.normalizeHarvestBatchOption(candidate),
+        /'hasActiveListing' must be a boolean/i
+      );
+    }
+
+    ym09.apiClient.defaults.adapter = async (config) => ({
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      config,
+      data: {
+        success: true,
+        total: 1,
+        data: [
+          {
+            id: 'b-corrupt-row',
+            displayId: 'BM-102',
+            farmId: 'f1111111-1111-1111-1111-111111111111',
+            farmName: 'Green Valley Farm',
+            cropId: 'c1',
+            cropName: 'Tomato',
+            gradeId: 'g1',
+            gradeName: 'Grade A',
+            actualKg: 100,
+            sellableKg: 90,
+            reservedKg: 0,
+            committedKg: 0,
+          },
+        ],
+      },
+    });
+    await assert.rejects(
+      () => ym09.depsApi.fetchEligibleHarvestBatches(),
+      /Invalid eligible batch API data/i
+    );
+
+    // Empty farms & empty batches states
+    ym09.apiClient.defaults.adapter = async (config) => ({
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      config,
+      data: config.url === '/ym07/farms'
+        ? { farms: [], pagination: { page: 1, limit: 100, total: 0, totalPages: 1 } }
+        : { success: true, total: 0, data: [] },
+    });
+    const emptyFarms = await ym09.depsApi.fetchFarmerFarms();
+    assert.equal(emptyFarms.status, 'ready');
+    assert.deepEqual(emptyFarms.items, []);
+    assert.match(emptyFarms.message, /no active farms found/i);
+
+    const emptyBatches = await ym09.depsApi.fetchEligibleHarvestBatches({
+      farmId: 'f1111111-1111-1111-1111-111111111111',
+    });
+    assert.equal(emptyBatches.status, 'ready');
+    assert.deepEqual(emptyBatches.items, []);
+    assert.match(emptyBatches.message, /no eligible harvested batches/i);
+
+    // API error states
+    ym09.apiClient.defaults.adapter = async () => {
+      const err = new Error('Forbidden');
+      err.isAxiosError = true;
+      err.response = { status: 403, data: { error: 'Account is not approved' } };
+      throw err;
+    };
+    await assert.rejects(() => ym09.depsApi.fetchFarmerFarms(), /Account is not approved/);
+    await assert.rejects(() => ym09.depsApi.fetchEligibleHarvestBatches(), /Account is not approved/);
+  } finally {
+    ym09.apiClient.defaults.adapter = originalAdapter;
+  }
+
+  assert.equal('IS_YM07_FARMS_API_AVAILABLE' in ym09.depsApi, false);
+  assert.equal('IS_YM08_BATCHES_API_AVAILABLE' in ym09.depsApi, false);
+  assert.equal('YM08_HARVEST_BATCHES_ENDPOINT' in ym09.depsApi, false);
+  assert.equal('YM04_INTEGRATION_NOTE' in ym09.depsApi, false);
+  assert.equal('extractResponseArray' in ym09.depsApi, false);
+  assert.equal(ym09.depsApi.YM09_ELIGIBLE_BATCHES_ENDPOINT, '/ym09/eligible-batches');
 
   const emptyDefaults = ym09.defaults.createDefaultProduceFormState([]);
-  const livePendingFormHtml = renderDetailsElement(ym09.ProduceInformationForm, {
+
+  // Render ready state with farm selected -> shows ONLY matching farm's eligible batch
+  const selectedFarmDefaults = {
+    ...emptyDefaults,
+    farmId: 'f1111111-1111-1111-1111-111111111111',
+    farmName: 'Green Valley Farm',
+  };
+  const liveReadyFormHtml = renderDetailsElement(ym09.ProduceInformationForm, {
+    mode: 'create',
+    formState: selectedFarmDefaults,
+    errors: {},
+    farms: [
+      { id: 'f1111111-1111-1111-1111-111111111111', name: 'Green Valley Farm', district: 'Nuwara Eliya', status: 'active' },
+      { id: 'f2222222-2222-4222-8222-222222222222', name: 'Highland Harvest', district: 'Kandy', status: 'active' },
+    ],
+    harvestBatches: [
+      {
+        id: 'b1',
+        displayId: 'BM-11',
+        batchNumber: 'BM-11',
+        farmId: 'f1111111-1111-1111-1111-111111111111',
+        farmName: 'Green Valley Farm',
+        cropId: 'c1',
+        cropName: 'Tomato',
+        category: 'Vegetables',
+        gradeId: 'g1',
+        gradeName: 'Grade A',
+        status: 'harvested',
+        actualKg: 120,
+        sellableKg: 100,
+        activeReservedKg: 15,
+        committedKg: 0,
+        availableStockKg: 85,
+        hasActiveListing: false,
+      },
+      {
+        id: 'b2-other-farm',
+        displayId: 'BM-22',
+        batchNumber: 'BM-22',
+        farmId: 'f2222222-2222-4222-8222-222222222222',
+        farmName: 'Highland Harvest',
+        cropId: 'c2',
+        cropName: 'Carrot',
+        category: 'Vegetables',
+        gradeId: 'g1',
+        gradeName: 'Grade A',
+        status: 'harvested',
+        actualKg: 90,
+        sellableKg: 80,
+        activeReservedKg: 0,
+        committedKg: 0,
+        availableStockKg: 80,
+        hasActiveListing: false,
+      },
+    ],
+    onFarmChange: () => {},
+    onBatchChange: () => {},
+  });
+  assert.equal(/DEVELOPMENT PREVIEW/.test(liveReadyFormHtml), false);
+  assert.match(liveReadyFormHtml, /Green Valley Farm \(Nuwara Eliya\)/);
+  assert.match(liveReadyFormHtml, /BM-11 — 85 kg available/);
+  assert.equal(/BM-22/.test(liveReadyFormHtml), false);
+
+  // Loading state
+  const loadingHtml = renderDetailsElement(ym09.ProduceInformationForm, {
     mode: 'create',
     formState: emptyDefaults,
     errors: {},
     farms: [],
     harvestBatches: [],
-    dependencyNotice: liveBatches.message,
-    isSamplePreview: false,
+    farmsLoading: true,
+    batchesLoading: true,
     onFarmChange: () => {},
     onBatchChange: () => {},
   });
-  assert.equal(/DEVELOPMENT PREVIEW/.test(livePendingFormHtml), false);
-  assert.match(livePendingFormHtml, /External Module Integration Pending/);
+  assert.match(loadingHtml, /Loading active farms\.\.\./);
+  assert.match(loadingHtml, /Loading eligible harvest batches\.\.\./);
 
-  const samplePreviewFormHtml = renderDetailsElement(ym09.ProduceInformationForm, {
+  // Empty & error state
+  const emptyErrorHtml = renderDetailsElement(ym09.ProduceInformationForm, {
     mode: 'create',
-    formState: emptyDefaults,
+    formState: selectedFarmDefaults,
     errors: {},
-    farms: [],
-    harvestBatches: sampleBatches.items,
-    isSamplePreview: true,
+    farms: [{ id: 'f1111111-1111-1111-1111-111111111111', name: 'Green Valley Farm', district: 'Nuwara Eliya', status: 'active' }],
+    harvestBatches: [],
+    dependencyNotice: 'No eligible harvested batches with available stock were found for the selected farm.',
+    dependencyError: 'Account is not approved',
     onFarmChange: () => {},
     onBatchChange: () => {},
   });
-  assert.match(samplePreviewFormHtml, /DEVELOPMENT PREVIEW:/);
-  assert.match(samplePreviewFormHtml, /not real database records/i);
+  assert.match(emptyErrorHtml, /Unable to load farm or batch data:/);
+  assert.match(emptyErrorHtml, /Account is not approved/);
+  assert.match(emptyErrorHtml, /No eligible batches available for this farm/);
 });
 
 test('YM09 API client calls real backend endpoints, unwraps DTOs, handles status/error paths, never fabricates chart points', async () => {
@@ -959,51 +1344,6 @@ test('Cloudinary validation, signed FormData upload workflow, retry/replacement,
   });
   assert.match(selectorEditHtml, /Replace Image/);
   assert.match(selectorEditHtml, /Remove/);
-});
-
-test('Temporary disabled image-storage mode: getYm09ModuleStatus & ProduceImageSelector disabled state', async () => {
-  const originalAdapter = ym09.apiClient.defaults.adapter;
-  try {
-    ym09.apiClient.defaults.adapter = async (config) => {
-      if (config.url === '/ym09/status' && config.method === 'get') {
-        return {
-          status: 200,
-          statusText: 'OK',
-          headers: {},
-          config,
-          data: {
-            module: 'ym09',
-            owner: 'Imalka Randev',
-            status: 'active',
-            capabilities: { imageStorageEnabled: false },
-          },
-        };
-      }
-      throw new Error(`Unexpected request: ${config.method} ${config.url}`);
-    };
-
-    const status = await ym09.produceApi.getYm09ModuleStatus();
-    assert.equal(status.capabilities.imageStorageEnabled, false);
-  } finally {
-    ym09.apiClient.defaults.adapter = originalAdapter;
-  }
-
-  const selectorDisabledHtml = renderDetailsElement(ym09.ProduceImageSelector, {
-    mode: 'create',
-    imageStorageEnabled: false,
-    selectedFile: null,
-    hasExistingImage: false,
-    imageError: null,
-    uploadProgress: null,
-    isUploading: false,
-    isRemoving: false,
-    onSelectFile: () => {},
-    onClearSelectedFile: () => {},
-    onRemoveExistingImage: async () => {},
-  });
-  assert.match(selectorDisabledHtml, /Temporarily unavailable/);
-  assert.match(selectorDisabledHtml, /Image cannot be shown/);
-  assert.match(selectorDisabledHtml, /Image upload is temporarily unavailable/);
-  assert.match(selectorDisabledHtml, /listings\.image_key/);
-  assert.match(selectorDisabledHtml, /Upload Unavailable/);
+  assert.equal('getYm09ModuleStatus' in ym09.produceApi, false);
+  assert.equal(/Temporarily unavailable|Upload Unavailable/.test(selectorEditHtml), false);
 });

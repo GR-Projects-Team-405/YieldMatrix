@@ -548,16 +548,6 @@ input.ym09-source-control:read-only:focus {
   line-height: 1.4;
 }
 
-.ym09-image-disabled-banner {
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid #fde68a;
-  background: #fffbeb;
-  color: #92400e;
-  font-size: 12px;
-  line-height: 1.45;
-}
-
 .ym09-image-confirm-remove {
   display: grid;
   gap: 8px;
