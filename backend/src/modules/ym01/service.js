@@ -15,10 +15,7 @@ const ELIGIBLE_LISTING = `
   AND g.active = true
   AND b.status IN ('harvested', 'ready')
   AND ba.available_kg > 0
-  AND b.id NOT IN (
-    'b1111111-1111-4111-8111-111111111105'::uuid,
-    'b1111111-1111-4111-8111-111111111106'::uuid
-  )`;
+`;
 
 const LISTING_FROM = `
   FROM listings l
