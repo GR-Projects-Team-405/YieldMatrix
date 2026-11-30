@@ -8,7 +8,7 @@ import { ErrorState, LoadingState, NoRecords } from '../components/DataState';
 import PageFrame from '../components/PageFrame';
 
 const dateOnly = (value: string) => new Date(`${value.slice(0, 10)}T12:00:00`);
-const startToday = () => { const date = new Date(); date.setHours(0, 0, 0, 0); return date; };
+const startToday = () => { const date = new Date(); date.setHours(12, 0, 0, 0); return date; };
 const cropEmoji = (crop: string) => /tomato/i.test(crop) ? '🍅' : /carrot/i.test(crop) ? '🥕' : /cabbage/i.test(crop) ? '🥬' : /pepper/i.test(crop) ? '🫑' : '🌱';
 const daysUntil = (date: string) => Math.ceil((dateOnly(date).getTime() - startToday().getTime()) / 86400000);
 
