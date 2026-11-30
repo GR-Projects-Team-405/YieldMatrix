@@ -1,7 +1,9 @@
 import api from '../../services/api';
 import type { AxiosRequestConfig } from 'axios';
 
-export const YM01_API_BASE = import.meta.env.VITE_YM01_API_URL || 'http://localhost:5001/api';
+export const YM01_API_BASE = import.meta.env.DEV
+  ? '/api'
+  : (import.meta.env.VITE_YM01_API_URL || import.meta.env.VITE_API_URL || '/api');
 
 export type ApiEnvelope<T> = {
   success: boolean;
