@@ -191,8 +191,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN orders o ON o.id = a.order_id
         JOIN harvest_batches hb ON hb.id = a.batch_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
       `, [farmerId, days, cropId]),
@@ -205,8 +205,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN orders o ON o.id = a.order_id
         JOIN harvest_batches hb ON hb.id = a.batch_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
         GROUP BY period_start ORDER BY period_start
@@ -221,8 +221,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN crops c ON c.id = hb.crop_id
         JOIN grades g ON g.id = hb.grade_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
         GROUP BY c.id, c.name, g.name ORDER BY SUM(ROUND(a.accepted_kg * a.agreed_unit_price_cents)) DESC
@@ -241,8 +241,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN crops c ON c.id = hb.crop_id
         JOIN grades g ON g.id = hb.grade_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
         ORDER BY COALESCE(accepted.accepted_at, o.updated_at) DESC LIMIT 100
