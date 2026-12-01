@@ -74,6 +74,7 @@ export default function WorkspaceLayout() {
   if (!user) return null;
   const items = navigation[user.role];
   const path = pathname.split('/').slice(2).join('/') || 'overview';
+  const isTraceDetailPage = /^trace\/(history|preview|qr|verify)\/[^/]+\/?$/.test(path);
   const page = items.find((item) => item.path === path)?.label || items.find((item) => item.path === path.split('/')[0])?.label || path.replaceAll('-', ' ');
   return <div className="workspace">
     <a className="skip-link" href="#workspace-content">Skip to content</a>

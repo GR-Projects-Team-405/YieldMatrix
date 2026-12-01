@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, BadgeCheck, Eye, EyeOff, Leaf, LockKeyhole, ShieldCheck, ShoppingBasket, Sprout, Truck } from 'lucide-react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth, type Role } from '../../context/AuthContext';
+import { loginWithYm03 } from '../ym03/services/loginApi';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import yieldMatrixLogo from '../../assets/yieldmatrix-logo.webp';
@@ -14,7 +15,7 @@ const demoAccounts: { role: Exclude<Role, 'buyer'>; label: string; name: string 
 ];
 const accountIcons = { farmer: Leaf, buyer: ShoppingBasket, driver: Truck, admin: ShieldCheck } as const;
 export default function LoginPage() {
-  const { user, loading, demoLogin, loginWithPassword, logout } = useAuth();
+  const { user, loading, demoLogin, completePasswordLogin, logout } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [pending, setPending] = useState<Role | null>(null);
@@ -40,7 +41,8 @@ export default function LoginPage() {
     setPending('buyer');
     setError('');
     try {
-      await loginWithPassword(email.trim(), password, 'buyer');
+      const result = await loginWithYm03({ email: email.trim(), password }, 'buyer');
+      completePasswordLogin(result.token, result.user, 'buyer');
       navigate(returnTo ?? '/catalogue', { replace: true });
     } catch (cause) {
       const message = (cause as { response?: { data?: { error?: string } } })?.response?.data?.error;
@@ -92,7 +94,7 @@ export default function LoginPage() {
             </Button>;
           })}</div>
           {error && <Alert type="error">{error}</Alert>}
-          {buyerSignIn && <p className="login-create-account">Need a Buyer / Shop account? <Link to={createAccountHref}>Create account</Link></p>}
+          <p className="login-create-account">Buyer / Shop account? <Link to="/login?role=buyer">Sign in as Buyer</Link> · <Link to={createAccountHref}>Create account</Link></p>
         </>}
         <div className="login-workspace-footer"><span><LockKeyhole size={14} aria-hidden="true" /> Passwords are protected</span><Link to="/catalogue">Return to marketplace</Link></div>
       </div>
