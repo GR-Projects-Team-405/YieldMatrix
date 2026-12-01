@@ -7,10 +7,8 @@ import HarvestCard from '../components/HarvestCard';
 import HarvestSkeleton from '../components/HarvestSkeleton';
 import PublicFooter from '../components/PublicFooter';
 import PublicNavbar from '../components/PublicNavbar';
-import { sampleHarvests } from '../sampleHarvests';
 
 const PAGE_SIZE_OPTIONS = [6, 12, 15, 24, 50];
-const useSampleCatalogue = import.meta.env.DEV;
 
 export default function HarvestCatalogue() {
   const [searchParams] = useSearchParams();
@@ -35,11 +33,6 @@ export default function HarvestCatalogue() {
 
   useEffect(() => {
     const controller = new AbortController();
-    if (useSampleCatalogue) {
-      setCrops([...new Set(sampleHarvests.map((harvest) => harvest.cropName))].sort());
-      setDistricts([...new Set(sampleHarvests.map((harvest) => harvest.district))].sort());
-      return () => controller.abort();
-    }
     Promise.allSettled([
       ym01Get<string[]>('categories', { signal: controller.signal }),
       ym01Get<string[]>('districts', { signal: controller.signal }),
@@ -53,32 +46,6 @@ export default function HarvestCatalogue() {
 
   useEffect(() => {
     const controller = new AbortController();
-    if (useSampleCatalogue) {
-      let filtered = sampleHarvests.filter((harvest) => {
-        const searchMatches = !search.trim() || harvest.cropName.toLowerCase().includes(search.trim().toLowerCase());
-        const cropMatches = !crop || harvest.cropName === crop;
-        const districtMatches = !district || harvest.district === district;
-        const gradeMatches = !grade.trim() || harvest.grade.toLowerCase().includes(grade.trim().toLowerCase());
-        const price = harvest.unitPriceLkrPerKg;
-        const minPriceMatches = minPrice === '' || price >= Number(minPrice);
-        const maxPriceMatches = maxPrice === '' || price <= Number(maxPrice);
-        return searchMatches && cropMatches && districtMatches && gradeMatches && minPriceMatches && maxPriceMatches;
-      });
-      filtered = filtered.sort((left, right) => {
-        if (sort === 'price_asc') return left.unitPriceLkrPerKg - right.unitPriceLkrPerKg;
-        if (sort === 'price_desc') return right.unitPriceLkrPerKg - left.unitPriceLkrPerKg;
-        if (sort === 'harvest_date_asc') return Date.parse(left.harvestDate ?? '') - Date.parse(right.harvestDate ?? '');
-        if (sort === 'harvest_date_desc') return Date.parse(right.harvestDate ?? '') - Date.parse(left.harvestDate ?? '');
-        return right.id.localeCompare(left.id);
-      });
-      const resultCount = filtered.length;
-      setRows(filtered.slice((page - 1) * pageSize, page * pageSize));
-      setTotalRecords(resultCount);
-      setTotalPages(Math.ceil(resultCount / pageSize));
-      setState('ready');
-      setErrorMessage('');
-      return () => controller.abort();
-    }
     const params: Record<string, string | number> = { page, limit: pageSize, sort };
     if (search.trim()) params.search = search.trim();
     if (crop) params.crop = crop;
@@ -112,8 +79,8 @@ export default function HarvestCatalogue() {
   return <div className="ym-public-site">
     <PublicNavbar />
     <main className="catalogue-page">
-      <section className="catalogue-hero"><div className="ym-container catalogue-hero-content"><div className="catalogue-breadcrumb"><Link to="/">Home</Link><span>/</span><span>Marketplace</span></div><div className="catalogue-title-row"><div><span className="eyebrow"><span className="eyebrow-dot" /> {useSampleCatalogue ? 'DEVELOPMENT SAMPLE CATALOGUE' : 'PUBLIC HARVEST MARKETPLACE'}</span><h1>Explore fresh harvests.</h1><p>{useSampleCatalogue ? 'Browse 24 illustrative harvest listings for development.' : 'Find available produce from approved farms across the network.'}</p></div><div className="catalogue-status"><span className="status-live-dot" /> {useSampleCatalogue ? 'Sample listings' : 'Live public listings'}</div></div>
-        <div className="catalogue-stat-strip"><div><span>{useSampleCatalogue ? 'SAMPLE HARVESTS' : 'ELIGIBLE HARVESTS'}</span><strong>{state === 'loading' && !totalRecords ? '—' : formatNumber(totalRecords)}</strong></div><div><span>AVAILABLE DISTRICTS</span><strong>{districts.length || (state === 'ready' ? '0' : '—')}</strong></div><div><span>PER PAGE</span><strong>{pageSize}</strong></div></div>
+      <section className="catalogue-hero"><div className="ym-container catalogue-hero-content"><div className="catalogue-breadcrumb"><Link to="/">Home</Link><span>/</span><span>Marketplace</span></div><div className="catalogue-title-row"><div><span className="eyebrow"><span className="eyebrow-dot" /> PUBLIC HARVEST MARKETPLACE</span><h1>Explore fresh harvests.</h1><p>Find available produce from approved farms across the network.</p></div><div className="catalogue-status"><span className="status-live-dot" /> Live public listings</div></div>
+        <div className="catalogue-stat-strip"><div><span>ELIGIBLE HARVESTS</span><strong>{state === 'loading' && !totalRecords ? '—' : formatNumber(totalRecords)}</strong></div><div><span>AVAILABLE DISTRICTS</span><strong>{districts.length || (state === 'ready' ? '0' : '—')}</strong></div><div><span>PER PAGE</span><strong>{pageSize}</strong></div></div>
       </div></section>
 
       <section className="ym-container catalogue-content">

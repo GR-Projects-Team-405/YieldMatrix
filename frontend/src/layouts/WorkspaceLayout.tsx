@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Bell, Boxes, CalendarDays, ChartNoAxesCombined, CircleHelp, ClipboardCheck, ClipboardList, LandPlot, LayoutDashboard, ListOrdered, LogOut, MapPin, Menu, Moon, Sun, Package, PackageCheck, Route, ScanLine, Search, Settings, ShieldCheck, Sprout, Store, TriangleAlert, Truck, UserRound, Users, Wallet, X, type LucideIcon } from 'lucide-react';
 import { useAuth, type Role } from '../context/AuthContext';
+import NotificationsPopup from '../features/ym05/NotificationsPopup';
 export const workspaceLabels: Record<Role, string> = { farmer: 'Farmer', buyer: 'Buyer / Shop', driver: 'Driver', admin: 'Admin' };
 const navigation: Record<Role, { label: string; path: string; icon: LucideIcon; end?: boolean }[]> = {
   farmer: [
@@ -58,6 +59,7 @@ export default function WorkspaceLayout() {
   const { pathname, search } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
     try { localStorage.setItem('yieldmatrix_theme', darkMode ? 'dark' : 'light'); } catch { /* Keep the toggle usable when storage is unavailable. */ }
@@ -84,7 +86,7 @@ export default function WorkspaceLayout() {
       <footer className="sidebar-footer"><div className="growing-card"><Sprout size={20} aria-hidden="true" /><strong>Growing better, together.</strong><p>One shared network, from harvest to handover.</p></div><NavLink className="sidebar-link" to={`/${user.role}/help`} onClick={() => setMenuOpen(false)}><CircleHelp size={16} aria-hidden="true" />Help &amp; support</NavLink><button className="sidebar-link logout-button" onClick={logout}><LogOut size={16} aria-hidden="true" />Switch Role / Logout</button></footer>
     </aside>
     <div className="workspace-body"><header className="workspace-topbar"><button className="mobile-menu icon-button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button><div className="workspace-breadcrumb"><span>WORKSPACE</span><span aria-hidden="true">/</span><strong>{page}</strong></div><div className="topbar-actions"><label className="workspace-search"><Search size={16} aria-hidden="true" /><input type="search" placeholder="Search your workspace" aria-label="Search your workspace (module implementation pending)" disabled /></label><NavLink className="icon-button" to={`/${user.role}/notifications`} aria-label="Notifications"><Bell size={18} /></NavLink><button type="button" className="icon-button theme-toggle" aria-label="Dark mode" aria-pressed={darkMode} title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDarkMode((current) => !current)}>{darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button><NavLink className="user-pill" to={`/${user.role}/profile`} aria-label={`My profile: ${user.name}`}><UserRound size={18} aria-hidden="true" /><span>{user.name}</span></NavLink></div></header>
-      <main id="workspace-content" className={`workspace-content ${user.role === 'farmer' && pathname.startsWith('/farmer/overview') ? 'workspace-content--ym06' : ''}`} tabIndex={-1}><div className="page-heading"><p>{workspaceLabels[user.role]} workspace</p><h1>{page}</h1></div><Outlet /></main>
+      <main id="workspace-content" className={`workspace-content ${user.role === 'farmer' && pathname.startsWith('/farmer/overview') ? 'workspace-content--ym06' : ''}`} tabIndex={-1}>{!isTraceDetailPage && <div className="page-heading"><p>{workspaceLabels[user.role]} workspace</p><h1>{page}</h1></div>}<Outlet /></main>
     </div>
   </div>;
 }
