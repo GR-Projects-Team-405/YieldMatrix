@@ -12,7 +12,8 @@ async function requireApprovedFarmer(req, res) {
 }
 
 const upcomingHarvestQuery = `
-  SELECT hb.id, hb.planned_harvest_date, hb.planned_kg::TEXT AS planned_kg,
+  SELECT hb.id, hb.planned_harvest_date::TEXT AS planned_harvest_date,
+         hb.planned_kg::TEXT AS planned_kg,
          hb.status, f.name AS farm, f.district, c.name AS crop, g.name AS grade
   FROM harvest_batches hb
   JOIN farms f ON f.id = hb.farm_id AND f.farmer_id = hb.farmer_id
@@ -103,9 +104,14 @@ export async function getOverview(req, res, next) {
         SELECT
           COALESCE((SELECT SUM(ROUND(a.accepted_kg * a.agreed_unit_price_cents))::TEXT
             FROM allocations a JOIN orders o ON o.id = a.order_id
+            LEFT JOIN LATERAL (
+              SELECT MAX(te.occurred_at) AS accepted_at
+              FROM trace_events te
+              WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
+            ) accepted ON true
             WHERE a.farmer_id = $1 AND a.accepted_kg > 0
               AND a.status IN ('accepted','partially_accepted','resolved')
-              AND o.updated_at >= now() - INTERVAL '30 days'), '0') AS accepted_sales_cents,
+              AND COALESCE(accepted.accepted_at, o.updated_at) >= CURRENT_DATE - INTERVAL '30 days'), '0') AS accepted_sales_cents,
           COALESCE((SELECT SUM(GREATEST(ba.available_kg, 0))::TEXT
             FROM harvest_batches hb JOIN batch_availability ba ON ba.batch_id = hb.id
             WHERE hb.farmer_id = $1 AND hb.status IN ('ready','harvested')), '0') AS available_kg,
@@ -182,7 +188,7 @@ export async function getSalesPerformance(req, res, next) {
       AND ($3::UUID IS NULL OR hb.crop_id = $3)`;
     const [summaryResult, trendResult, cropResult, transactionResult] = await Promise.all([
       pool.query(`
-        SELECT COUNT(DISTINCT a.order_id)::INTEGER AS completed_orders,
+        SELECT COUNT(DISTINCT a.order_id)::INTEGER AS accepted_orders,
                COALESCE(SUM(a.accepted_kg), 0)::TEXT AS accepted_kg,
                COALESCE(SUM(ROUND(a.accepted_kg * a.agreed_unit_price_cents)), 0)::BIGINT::TEXT AS sales_cents,
                COALESCE(SUM(a.settled_cents), 0)::BIGINT::TEXT AS settled_cents,
@@ -191,8 +197,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN orders o ON o.id = a.order_id
         JOIN harvest_batches hb ON hb.id = a.batch_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
       `, [farmerId, days, cropId]),
@@ -205,8 +211,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN orders o ON o.id = a.order_id
         JOIN harvest_batches hb ON hb.id = a.batch_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
         GROUP BY period_start ORDER BY period_start
@@ -221,8 +227,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN crops c ON c.id = hb.crop_id
         JOIN grades g ON g.id = hb.grade_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
         GROUP BY c.id, c.name, g.name ORDER BY SUM(ROUND(a.accepted_kg * a.agreed_unit_price_cents)) DESC
@@ -241,8 +247,8 @@ export async function getSalesPerformance(req, res, next) {
         JOIN crops c ON c.id = hb.crop_id
         JOIN grades g ON g.id = hb.grade_id
         LEFT JOIN LATERAL (
-          SELECT MAX(ce.occurred_at) AS accepted_at
-          FROM custody_events ce WHERE ce.allocation_id = a.id AND ce.event_type = 'acceptance'
+          SELECT MAX(te.occurred_at) AS accepted_at
+          FROM trace_events te WHERE te.allocation_id = a.id AND te.event_type = 'acceptance'
         ) accepted ON true
         WHERE ${filter}
         ORDER BY COALESCE(accepted.accepted_at, o.updated_at) DESC LIMIT 100

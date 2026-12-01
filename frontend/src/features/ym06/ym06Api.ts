@@ -95,12 +95,13 @@ export type Overview = {
 
 export type SalesTrend = { period_start: string; accepted_kg: string; sales_cents: string };
 export type SalesCrop = { crop_id: string; crop: string; grade: string; accepted_kg: string; sales_cents: string };
+export type SalesSummary = { accepted_orders: number; accepted_kg: string; sales_cents: string; settled_cents: string; active_crops: number };
 export type SalesTransaction = {
   order_id: string; destination_district: string; order_status: string; updated_at: string;
   buyer: string; crop: string; grade: string; accepted_kg: string;
   price_cents_per_kg: string; sales_cents: string; settled_cents: string;
 };
-export type SalesPerformanceData = { summary: Summary; trend: SalesTrend[]; crops: SalesCrop[]; transactions: SalesTransaction[]; days: number };
+export type SalesPerformanceData = { summary: SalesSummary; trend: SalesTrend[]; crops: SalesCrop[]; transactions: SalesTransaction[]; days: number };
 
 export type CompletedOrder = {
   order_id: string; order_status: string; destination_district: string; completed_at: string; batch_id: string;

@@ -1,9 +1,9 @@
 import api from '../../../services/api';
 import {
-  ENABLE_DEV_SAMPLE_DATA,
-  SAMPLE_HARVEST_BATCHES,
-} from '../constants/produceConstants';
-import { inferProduceCategory } from './produceApi';
+  extractApiErrorMessage,
+  inferProduceCategory,
+  isRequestAbortedError,
+} from './produceApi';
 import type {
   DependencyIntegrationState,
   FarmerFarmOption,
@@ -13,60 +13,86 @@ import type {
 /**
  * Dependency Integration Configuration for YM09 – Produce Listings
  *
- * YM07 (Farms, owner: Hathiff Haleem) and YM08 (Harvest Batches, owner: Imalka Deshan)
- * currently expose only health routes (`GET /api/ym07/status`, `GET /api/ym08/status`).
- *
- * Enable these flags once each upstream module exposes its verified endpoint, or override
- * base paths via environment/module constants documented in DEPENDENCY_INTEGRATION.md.
+ * - YM07 (Farms, owner: Hathiff Haleem): Live API `GET /api/ym07/farms` supplies active farms.
+ * - YM09 Eligible Batches: Live read-only endpoint `GET /api/ym09/eligible-batches` supplies
+ *   eligible harvested batches scoped to the authenticated farmer (optionally filtered by farmId)
+ *   using canonical DR-01 stock rules.
  */
 export const YM07_FARMS_ENDPOINT = '/ym07/farms';
-export const YM08_HARVEST_BATCHES_ENDPOINT = '/ym08/harvest-batches';
+export const YM07_FARMS_PAGE_LIMIT = 100;
+export const YM09_ELIGIBLE_BATCHES_ENDPOINT = '/ym09/eligible-batches';
 
-export const IS_YM07_FARMS_API_AVAILABLE = false;
-export const IS_YM08_BATCHES_API_AVAILABLE = false;
-
-/**
- * YM04 (Reference Data: crops & grades) does not require a separate runtime call from
- * YM09 listing forms because crop and grade are already joined on YM08 harvest batches
- * and YM09 listing responses.
- */
-export const YM04_INTEGRATION_NOTE =
-  'Crop and grade metadata are derived directly from YM08 harvest batches and YM09 listing payloads.';
+const VALID_BATCH_STATUSES: ReadonlySet<HarvestBatchOption['status']> = new Set([
+  'planned',
+  'ready',
+  'harvested',
+  'depleted',
+  'cancelled',
+]);
 
 export interface DependencyFetchOptions {
   signal?: AbortSignal;
-  useSampleData?: boolean;
   farmId?: string;
 }
 
 export function isEligibleCreateBatch(batch: HarvestBatchOption): boolean {
   return (
     batch.status === 'harvested' &&
+    batch.actualKg > 0 &&
+    batch.sellableKg > 0 &&
     batch.availableStockKg > 0 &&
     !batch.hasActiveListing
   );
 }
 
-function extractResponseArray(payload: unknown): Record<string, unknown>[] {
-  if (Array.isArray(payload)) {
-    return payload as Record<string, unknown>[];
+function extractResponseRows(
+  payload: unknown,
+  arrayKey: 'farms' | 'data'
+): Record<string, unknown>[] {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new Error(`Invalid API response payload: expected an object containing '${arrayKey}'.`);
   }
-  if (payload && typeof payload === 'object') {
-    const obj = payload as Record<string, unknown>;
-    if (Array.isArray(obj.data)) {
-      return obj.data as Record<string, unknown>[];
-    }
-    if (Array.isArray(obj.items)) {
-      return obj.items as Record<string, unknown>[];
-    }
-    if (Array.isArray(obj.farms)) {
-      return obj.farms as Record<string, unknown>[];
-    }
-    if (Array.isArray(obj.batches)) {
-      return obj.batches as Record<string, unknown>[];
-    }
+  const rows = (payload as Record<string, unknown>)[arrayKey];
+  if (!Array.isArray(rows)) {
+    throw new Error(`Invalid API response payload: '${arrayKey}' must be an array.`);
   }
-  return [];
+  return rows as Record<string, unknown>[];
+}
+
+function requireNonEmptyString(value: unknown, fieldName: string): string {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`Invalid eligible batch API data: missing or empty '${fieldName}'.`);
+  }
+  return value.trim();
+}
+
+function requireNonNegativeNumber(value: unknown, fieldName: string): number {
+  if (value === null || value === undefined || value === '' || typeof value === 'boolean') {
+    throw new Error(`Invalid eligible batch API data: missing '${fieldName}'.`);
+  }
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    throw new Error(`Invalid eligible batch API data: '${fieldName}' must be a non-negative number.`);
+  }
+  return parsed;
+}
+
+function requireBoolean(value: unknown, fieldName: string): boolean {
+  if (typeof value !== 'boolean') {
+    throw new Error(`Invalid eligible batch API data: '${fieldName}' must be a boolean.`);
+  }
+  return value;
+}
+
+function requireBatchStatus(value: unknown): HarvestBatchOption['status'] {
+  if (typeof value !== 'string') {
+    throw new Error("Invalid eligible batch API data: missing 'status'.");
+  }
+  const normalized = value.trim() as HarvestBatchOption['status'];
+  if (!VALID_BATCH_STATUSES.has(normalized)) {
+    throw new Error(`Invalid eligible batch API data: unsupported status '${value}'.`);
+  }
+  return normalized;
 }
 
 function normalizeFarmOption(raw: Record<string, unknown>): FarmerFarmOption {
@@ -78,134 +104,161 @@ function normalizeFarmOption(raw: Record<string, unknown>): FarmerFarmOption {
   };
 }
 
-function normalizeHarvestBatchOption(raw: Record<string, unknown>): HarvestBatchOption {
-  const actualKg = Number(raw.actualKg ?? raw.actual_kg) || 0;
-  const sellableKg = Number(raw.sellableKg ?? raw.sellable_kg) || 0;
-  const activeReservedKg = Number(raw.activeReservedKg ?? raw.reservedKg ?? raw.reserved_kg) || 0;
-  const committedKg = Number(raw.committedKg ?? raw.committed_kg) || 0;
-  const computedAvailable = Math.max(0, sellableKg - (activeReservedKg + committedKg));
-  const rawAvailable = raw.availableStockKg ?? raw.available_stock_kg;
-  const availableStockKg =
-    rawAvailable !== undefined && rawAvailable !== null
-      ? Math.max(0, Number(rawAvailable) || 0)
-      : computedAvailable;
-  const cropName = String(raw.cropName ?? raw.crop_name ?? '');
-  const batchId = String(raw.id ?? '');
+export function normalizeHarvestBatchOption(raw: Record<string, unknown>): HarvestBatchOption {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('Invalid eligible batch API data: expected batch object.');
+  }
+
+  const batchId = requireNonEmptyString(raw.id, 'id');
+  const displayId = requireNonEmptyString(raw.displayId, 'displayId');
+  const farmId = requireNonEmptyString(raw.farmId, 'farmId');
+  const farmName = requireNonEmptyString(raw.farmName, 'farmName');
+  const cropId = requireNonEmptyString(raw.cropId, 'cropId');
+  const cropName = requireNonEmptyString(raw.cropName, 'cropName');
+  const gradeId = requireNonEmptyString(raw.gradeId, 'gradeId');
+  const gradeName = requireNonEmptyString(raw.gradeName, 'gradeName');
+  const status = requireBatchStatus(raw.status);
+
+  const actualKg = requireNonNegativeNumber(raw.actualKg, 'actualKg');
+  const sellableKg = requireNonNegativeNumber(raw.sellableKg, 'sellableKg');
+  const reservedKg = requireNonNegativeNumber(raw.reservedKg, 'reservedKg');
+  const committedKg = requireNonNegativeNumber(raw.committedKg, 'committedKg');
+  const availableStockKg = requireNonNegativeNumber(raw.availableStockKg, 'availableStockKg');
+  const hasActiveListing = requireBoolean(raw.hasActiveListing, 'hasActiveListing');
 
   return {
     id: batchId,
-    batchNumber: String(
-      raw.batchNumber ??
-        raw.batch_number ??
-        `HB-${batchId.slice(0, 8).toUpperCase()}`
-    ),
-    farmId: String(raw.farmId ?? raw.farm_id ?? ''),
-    farmName: String(raw.farmName ?? raw.farm_name ?? ''),
-    cropId: String(raw.cropId ?? raw.crop_id ?? ''),
-    cropName,
-    category: inferProduceCategory(
-      cropName,
-      typeof raw.category === 'string' ? raw.category : undefined
-    ),
-    gradeId: String(raw.gradeId ?? raw.grade_id ?? ''),
-    gradeName: String(raw.gradeName ?? raw.grade_name ?? ''),
-    harvestDate:
-      typeof (raw.harvestDate ?? raw.harvest_date) === 'string'
-        ? String(raw.harvestDate ?? raw.harvest_date)
+    displayId,
+    batchNumber: displayId,
+    farmId,
+    farmName,
+    farmDistrict:
+      typeof raw.farmDistrict === 'string' && raw.farmDistrict.trim()
+        ? raw.farmDistrict.trim()
         : undefined,
-    status: (raw.status as HarvestBatchOption['status']) || 'harvested',
+    cropId,
+    cropName,
+    category: inferProduceCategory(cropName),
+    gradeId,
+    gradeName,
+    harvestDate:
+      typeof raw.harvestDate === 'string' && raw.harvestDate.trim()
+        ? raw.harvestDate.trim()
+        : undefined,
+    status,
     actualKg,
     sellableKg,
-    activeReservedKg,
+    activeReservedKg: reservedKg,
     committedKg,
     availableStockKg,
-    hasActiveListing: Boolean(raw.hasActiveListing ?? raw.has_active_listing),
+    hasActiveListing,
   };
 }
 
+function extractYm07TotalPages(payload: unknown): number {
+  if (!payload || typeof payload !== 'object') return 1;
+  const pagination = (payload as { pagination?: { totalPages?: unknown } }).pagination;
+  const totalPages = Number(pagination?.totalPages);
+  return Number.isInteger(totalPages) && totalPages > 1 ? totalPages : 1;
+}
+
 /**
- * Fetches active certified farms for the authenticated farmer from YM07.
- * Never fabricates live farms when YM07 is unavailable.
+ * Fetches active farms for the authenticated farmer directly from YM07 (`GET /api/ym07/farms`).
+ * Requests max page limit (`100`) and paginates remaining pages when totalPages > 1.
  */
 export async function fetchFarmerFarms(
   options: DependencyFetchOptions = {}
 ): Promise<DependencyIntegrationState<FarmerFarmOption>> {
-  const useSample = options.useSampleData ?? ENABLE_DEV_SAMPLE_DATA;
-
-  if (useSample) {
-    const farmMap = new Map<string, FarmerFarmOption>();
-    SAMPLE_HARVEST_BATCHES.forEach((batch) => {
-      if (!farmMap.has(batch.farmId)) {
-        farmMap.set(batch.farmId, {
-          id: batch.farmId,
-          name: batch.farmName,
-          status: 'active',
-        });
-      }
+  try {
+    const firstResponse = await api.get<unknown>(YM07_FARMS_ENDPOINT, {
+      params: { status: 'active', page: 1, limit: YM07_FARMS_PAGE_LIMIT },
+      signal: options.signal,
     });
-    return { status: 'ready', items: Array.from(farmMap.values()), isSampleData: true };
-  }
 
-  if (!IS_YM07_FARMS_API_AVAILABLE) {
+    const firstPayload = firstResponse?.data;
+    const totalPages = extractYm07TotalPages(firstPayload);
+    const collectedRows: Record<string, unknown>[] = [...extractResponseRows(firstPayload, 'farms')];
+
+    if (totalPages > 1) {
+      const remainingPages = Array.from({ length: totalPages - 1 }, (_, idx) => idx + 2);
+      const extraResponses = await Promise.all(
+        remainingPages.map((page) =>
+          api.get<unknown>(YM07_FARMS_ENDPOINT, {
+            params: { status: 'active', page, limit: YM07_FARMS_PAGE_LIMIT },
+            signal: options.signal,
+          })
+        )
+      );
+      for (const extra of extraResponses) {
+        collectedRows.push(...extractResponseRows(extra?.data, 'farms'));
+      }
+    }
+
+    const seenIds = new Set<string>();
+    const farms: FarmerFarmOption[] = [];
+    for (const raw of collectedRows) {
+      const farm = normalizeFarmOption(raw);
+      if (!farm.id || seenIds.has(farm.id)) continue;
+      if (farm.status && farm.status !== 'active') continue;
+      seenIds.add(farm.id);
+      farms.push(farm);
+    }
+
     return {
-      status: 'pending',
-      items: [],
-      isSampleData: false,
+      status: 'ready',
+      items: farms,
       message:
-        'Farm selection awaits YM07 Farm & Land Management API integration (GET /api/ym07/farms).',
+        farms.length === 0
+          ? 'No active farms found for your account. Add or reactivate a farm in Farm Management before listing produce.'
+          : undefined,
     };
+  } catch (err: unknown) {
+    if (isRequestAbortedError(err)) {
+      throw err;
+    }
+    throw new Error(extractApiErrorMessage(err, 'Failed to load certified farms from YM07.'));
   }
-
-  const response = await api.get<unknown>(YM07_FARMS_ENDPOINT, {
-    params: { status: 'active' },
-    signal: options.signal,
-  });
-
-  const farms = extractResponseArray(response?.data)
-    .map(normalizeFarmOption)
-    .filter((farm) => farm.id && (!farm.status || farm.status === 'active'));
-
-  return { status: 'ready', items: farms, isSampleData: false };
 }
 
 /**
- * Fetches harvest batches eligible for listing creation from YM08.
- * Never fabricates live batches when YM08 is unavailable.
+ * Fetches eligible harvested batches for the authenticated farmer from
+ * `GET /api/ym09/eligible-batches`, optionally scoped to a selected `farmId`.
  */
 export async function fetchEligibleHarvestBatches(
   options: DependencyFetchOptions = {}
 ): Promise<DependencyIntegrationState<HarvestBatchOption>> {
-  const useSample = options.useSampleData ?? ENABLE_DEV_SAMPLE_DATA;
+  try {
+    const response = await api.get<unknown>(YM09_ELIGIBLE_BATCHES_ENDPOINT, {
+      params: options.farmId ? { farmId: options.farmId } : undefined,
+      signal: options.signal,
+    });
 
-  if (useSample) {
-    const filtered = options.farmId
-      ? SAMPLE_HARVEST_BATCHES.filter((batch) => batch.farmId === options.farmId)
-      : [...SAMPLE_HARVEST_BATCHES];
-    return { status: 'ready', items: filtered, isSampleData: true };
-  }
+    const seenIds = new Set<string>();
+    const batches: HarvestBatchOption[] = [];
 
-  if (!IS_YM08_BATCHES_API_AVAILABLE) {
+    for (const raw of extractResponseRows(response?.data, 'data')) {
+      const batch = normalizeHarvestBatchOption(raw);
+      if (seenIds.has(batch.id)) continue;
+      if (!isEligibleCreateBatch(batch)) continue;
+      if (options.farmId && batch.farmId !== options.farmId) continue;
+      seenIds.add(batch.id);
+      batches.push(batch);
+    }
+
     return {
-      status: 'pending',
-      items: [],
-      isSampleData: false,
+      status: 'ready',
+      items: batches,
       message:
-        'Harvest batch selection awaits YM08 Harvest Batches API integration (GET /api/ym08/harvest-batches).',
+        batches.length === 0
+          ? options.farmId
+            ? 'No eligible harvested batches with available stock were found for the selected farm.'
+            : 'No eligible harvested batches with available stock are currently ready to list.'
+          : undefined,
     };
+  } catch (err: unknown) {
+    if (isRequestAbortedError(err)) {
+      throw err;
+    }
+    throw new Error(extractApiErrorMessage(err, 'Failed to load eligible harvest batches.'));
   }
-
-  const response = await api.get<unknown>(YM08_HARVEST_BATCHES_ENDPOINT, {
-    params: {
-      farmId: options.farmId || undefined,
-      status: 'harvested',
-      eligibleForListing: true,
-    },
-    signal: options.signal,
-  });
-
-  const batches = extractResponseArray(response?.data)
-    .map(normalizeHarvestBatchOption)
-    .filter((batch) => batch.id && (!options.farmId || batch.farmId === options.farmId));
-
-  return { status: 'ready', items: batches, isSampleData: false };
 }

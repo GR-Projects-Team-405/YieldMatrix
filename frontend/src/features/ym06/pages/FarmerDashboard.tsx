@@ -39,7 +39,7 @@ export default function FarmerDashboard() {
       <StatCard label="Accepted sales" value={formatLkr(summary.accepted_sales_cents)} subtext="Accepted produce value · 30 days"/>
       <StatCard label="Available harvest" value={formatKg(summary.available_kg)} subtext={`${summary.active_listings || 0} active produce listings`}/>
       <StatCard label="Pending allocations" value={String(summary.pending_allocations).padStart(2, '0')} subtext="Items requiring follow-up"/>
-      <StatCard label="Completed orders" value={String(summary.completed_orders)} subtext="Accepted in the last 30 days"/>
+      <StatCard label="Completed orders" value={String(summary.completed_orders)} subtext="Completed in the last 30 days"/>
     </section>
     <div className="ym06-dashboard-grid">
       <div className="ym06-dashboard-main">

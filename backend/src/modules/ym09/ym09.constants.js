@@ -128,10 +128,6 @@ export const ALLOWED_IMAGE_CONFIRM_FIELDS = Object.freeze(['publicId']);
 export const DEFAULT_MAX_IMAGE_FILE_BYTES = 5 * 1024 * 1024;
 export const CLOUDINARY_BASE_FOLDER = 'yieldmatrix/produce';
 
-export function isYm09ImageStorageEnabled() {
-  return String(process.env.YM09_IMAGE_STORAGE_ENABLED ?? 'false').trim().toLowerCase() === 'true';
-}
-
 export function getMaxImageFileSizeBytes() {
   const configured = Number(process.env.YM09_IMAGE_MAX_BYTES);
   if (Number.isInteger(configured) && configured > 0) {

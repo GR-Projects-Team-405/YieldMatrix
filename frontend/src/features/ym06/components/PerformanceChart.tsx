@@ -3,7 +3,7 @@ export type ChartPoint = { label: string; value: number };
 export default function PerformanceChart({ points, label, valueLabel = 'kg', showGrid = true, showYAxis = true, showAllLabels = false }: { points: ChartPoint[]; label: string; valueLabel?: string; showGrid?: boolean; showYAxis?: boolean; showAllLabels?: boolean }) {
   const width = 680;
   const height = 220;
-  const left = showYAxis ? 48 : 16;
+  const left = showYAxis ? 62 : 16;
   const right = 18;
   const top = 18;
   const bottom = 34;
