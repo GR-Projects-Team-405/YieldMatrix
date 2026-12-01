@@ -53,6 +53,25 @@ export function createYm09Controller(service = defaultService) {
     }
   }
 
+  async function getEligibleBatches(req, res, next) {
+    try {
+      const result = await service.listFarmerEligibleBatches({
+        farmerId: req.user?.id,
+        userRole: req.user?.role,
+        query: req.query,
+      });
+
+      return res.json({
+        success: true,
+        data: result.data,
+        total: result.total,
+        requestId: req.requestId,
+      });
+    } catch (error) {
+      return handleControllerError(error, req, res, next);
+    }
+  }
+
   async function getProduceListingById(req, res, next) {
     try {
       const data = await service.getFarmerProduceListingById({
@@ -209,6 +228,7 @@ export function createYm09Controller(service = defaultService) {
   return {
     getStatus,
     getProduceListings,
+    getEligibleBatches,
     getProduceListingById,
     getProduceListingDetails,
     createProduceListing,
@@ -225,6 +245,7 @@ const defaultController = createYm09Controller();
 export const {
   getStatus,
   getProduceListings,
+  getEligibleBatches,
   getProduceListingById,
   getProduceListingDetails,
   createProduceListing,

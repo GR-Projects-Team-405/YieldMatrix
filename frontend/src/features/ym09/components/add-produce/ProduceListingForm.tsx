@@ -47,7 +47,6 @@ export function ProduceListingForm({
     submitError,
     showSuccessModal,
     activeImageUrl,
-    imageStorageEnabled,
     selectedImageFile,
     hasExistingImage,
     imageError,
@@ -56,9 +55,11 @@ export function ProduceListingForm({
     isRemovingImage,
     availableFarms,
     harvestBatches,
+    farmsLoading,
+    batchesLoading,
     dependenciesLoading,
     dependencyNotice,
-    isSampleDependencies,
+    dependencyError,
     isSourceLocked,
     lockReason,
     minAvailableKg,
@@ -140,9 +141,11 @@ export function ProduceListingForm({
               errors={errors}
               farms={availableFarms}
               harvestBatches={harvestBatches}
+              farmsLoading={farmsLoading}
+              batchesLoading={batchesLoading}
               dependenciesLoading={dependenciesLoading}
               dependencyNotice={dependencyNotice}
-              isSamplePreview={isSampleDependencies}
+              dependencyError={dependencyError}
               isSourceLocked={isSourceLocked}
               lockReason={lockReason}
               onFarmChange={handleFarmChange}
@@ -178,7 +181,6 @@ export function ProduceListingForm({
             <ProduceImageSelector
               mode={mode}
               imageUrl={activeImageUrl}
-              imageStorageEnabled={imageStorageEnabled}
               selectedFile={selectedImageFile}
               hasExistingImage={hasExistingImage}
               imageError={imageError}

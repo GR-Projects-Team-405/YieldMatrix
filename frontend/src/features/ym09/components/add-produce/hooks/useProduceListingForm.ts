@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   createProduceListing,
   deleteProduceImage,
-  getYm09ModuleStatus,
+  isRequestAbortedError,
   updateProduceListing,
   uploadProduceImageWorkflow,
   validateProduceImageFile,
@@ -10,6 +10,7 @@ import {
 import {
   fetchEligibleHarvestBatches,
   fetchFarmerFarms,
+  isEligibleCreateBatch,
 } from '../../../services/produceDependenciesApi';
 import {
   areProduceFormStatesEqual,
@@ -41,7 +42,6 @@ export interface UseProduceListingFormReturn {
   submitError: string | null;
   showSuccessModal: boolean;
   activeImageUrl?: string;
-  imageStorageEnabled: boolean;
   selectedImageFile: File | null;
   hasExistingImage: boolean;
   imageError: string | null;
@@ -50,9 +50,11 @@ export interface UseProduceListingFormReturn {
   isRemovingImage: boolean;
   availableFarms: FarmerFarmOption[];
   harvestBatches: HarvestBatchOption[];
+  farmsLoading: boolean;
+  batchesLoading: boolean;
   dependenciesLoading: boolean;
   dependencyNotice: string | null;
-  isSampleDependencies: boolean;
+  dependencyError: string | null;
   isSourceLocked: boolean;
   lockReason?: string;
   minAvailableKg: number;
@@ -83,9 +85,12 @@ export function useProduceListingForm({
 }: UseProduceListingFormParams): UseProduceListingFormReturn {
   const [availableFarms, setAvailableFarms] = useState<FarmerFarmOption[]>([]);
   const [harvestBatches, setHarvestBatches] = useState<HarvestBatchOption[]>([]);
-  const [dependenciesLoading, setDependenciesLoading] = useState<boolean>(mode === 'create');
-  const [dependencyNotice, setDependencyNotice] = useState<string | null>(null);
-  const [isSampleDependencies, setIsSampleDependencies] = useState<boolean>(false);
+  const [farmsLoading, setFarmsLoading] = useState<boolean>(mode === 'create');
+  const [batchesLoading, setBatchesLoading] = useState<boolean>(mode === 'create');
+  const [farmsNotice, setFarmsNotice] = useState<string | null>(null);
+  const [batchesNotice, setBatchesNotice] = useState<string | null>(null);
+  const [farmsError, setFarmsError] = useState<string | null>(null);
+  const [batchesError, setBatchesError] = useState<string | null>(null);
 
   const [formState, setFormState] = useState<ProduceListingFormState>(() =>
     getInitialProduceFormState(mode, [], initialData)
@@ -103,7 +108,6 @@ export function useProduceListingForm({
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [isRemovingImage, setIsRemovingImage] = useState(false);
-  const [imageStorageEnabled, setImageStorageEnabled] = useState(true);
 
   const isDirtyRef = useRef(false);
   const isSubmittingRef = useRef(false);
@@ -119,65 +123,107 @@ export function useProduceListingForm({
     initialData,
   });
 
-  // Load YM07 farms and YM08 eligible harvest batches in create mode
+  // Load active farms from YM07 in create mode
   useEffect(() => {
     if (mode !== 'create') {
-      setDependenciesLoading(false);
-      setDependencyNotice(null);
-      setIsSampleDependencies(false);
+      setFarmsLoading(false);
+      setFarmsNotice(null);
+      setFarmsError(null);
       return;
     }
 
     const controller = new AbortController();
     let active = true;
 
-    async function loadDependencies() {
-      setDependenciesLoading(true);
+    async function loadFarms() {
+      setFarmsLoading(true);
+      setFarmsError(null);
       try {
-        const [farmsResult, batchesResult] = await Promise.all([
-          fetchFarmerFarms({ signal: controller.signal }),
-          fetchEligibleHarvestBatches({ signal: controller.signal }),
-        ]);
-
+        const result = await fetchFarmerFarms({ signal: controller.signal });
         if (!active || controller.signal.aborted) {
           return;
         }
-
-        setAvailableFarms(farmsResult.items);
-        setHarvestBatches(batchesResult.items);
-        setIsSampleDependencies(
-          Boolean(farmsResult.isSampleData || batchesResult.isSampleData)
-        );
-
-        const messages = [farmsResult.message, batchesResult.message].filter(
-          (msg): msg is string => Boolean(msg)
-        );
-        setDependencyNotice(messages.length > 0 ? messages.join(' ') : null);
+        setAvailableFarms(result.items);
+        setFarmsNotice(result.message ?? null);
       } catch (err: unknown) {
-        if (!active || controller.signal.aborted) {
+        if (!active || controller.signal.aborted || isRequestAbortedError(err)) {
           return;
         }
-        const message =
+        setAvailableFarms([]);
+        setFarmsNotice(null);
+        setFarmsError(
           err instanceof Error && err.message
             ? err.message
-            : 'Failed to load certified farms and harvest batches.';
-        setAvailableFarms([]);
-        setHarvestBatches([]);
-        setIsSampleDependencies(false);
-        setDependencyNotice(message);
+            : 'Failed to load active farms from YM07.'
+        );
       } finally {
         if (active && !controller.signal.aborted) {
-          setDependenciesLoading(false);
+          setFarmsLoading(false);
         }
       }
     }
 
-    loadDependencies();
+    loadFarms();
     return () => {
       active = false;
       controller.abort();
     };
   }, [mode]);
+
+  // Load eligible harvest batches from GET /api/ym09/eligible-batches, filtered by selected farmId
+  useEffect(() => {
+    if (mode !== 'create') {
+      setBatchesLoading(false);
+      setBatchesNotice(null);
+      setBatchesError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    let active = true;
+
+    async function loadEligibleBatches() {
+      setBatchesLoading(true);
+      setBatchesError(null);
+      setBatchesNotice(null);
+      try {
+        const result = await fetchEligibleHarvestBatches({
+          farmId: formState.farmId || undefined,
+          signal: controller.signal,
+        });
+        if (!active || controller.signal.aborted) {
+          return;
+        }
+        setHarvestBatches(result.items);
+        setBatchesNotice(result.message ?? null);
+      } catch (err: unknown) {
+        if (!active || controller.signal.aborted || isRequestAbortedError(err)) {
+          return;
+        }
+        setHarvestBatches([]);
+        setBatchesNotice(null);
+        setBatchesError(
+          err instanceof Error && err.message
+            ? err.message
+            : 'Failed to load eligible harvest batches.'
+        );
+      } finally {
+        if (active && !controller.signal.aborted) {
+          setBatchesLoading(false);
+        }
+      }
+    }
+
+    loadEligibleBatches();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [mode, formState.farmId]);
+
+  const dependenciesLoading = farmsLoading || batchesLoading;
+  const dependencyNotice = [farmsNotice, batchesNotice].filter(Boolean).join(' ') || null;
+  const dependencyError = [farmsError, batchesError].filter(Boolean).join(' ') || null;
 
   useEffect(() => {
     const prev = syncedContextRef.current;
@@ -222,34 +268,6 @@ export function useProduceListingForm({
   useEffect(() => {
     setPersistedImageUrl(existingListing?.imageUrl);
   }, [existingListing?.id, existingListing?.imageUrl]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    let active = true;
-
-    async function loadModuleCapabilities() {
-      try {
-        const status = await getYm09ModuleStatus({ signal: controller.signal });
-        if (!active || controller.signal.aborted) {
-          return;
-        }
-        const enabled = status.capabilities?.imageStorageEnabled ?? true;
-        setImageStorageEnabled(enabled);
-        if (!enabled) {
-          setSelectedImageFile(null);
-          setLocalPreviewUrl(undefined);
-        }
-      } catch {
-        // Keep form operational even if capability probe fails (server still guards image endpoints).
-      }
-    }
-
-    loadModuleCapabilities();
-    return () => {
-      active = false;
-      controller.abort();
-    };
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -317,6 +335,27 @@ export function useProduceListingForm({
 
   const handleBatchChange = (batch: HarvestBatchOption) => {
     if (isSourceLocked) return;
+    if (!isEligibleCreateBatch(batch)) {
+      setErrors((prev) => ({
+        ...prev,
+        batchId: 'Selected harvest batch is not eligible for listing.',
+      }));
+      return;
+    }
+    if (formState.farmId && batch.farmId !== formState.farmId) {
+      setErrors((prev) => ({
+        ...prev,
+        batchId: 'Selected harvest batch belongs to a different farm.',
+      }));
+      return;
+    }
+    if (availableFarms.length > 0 && !availableFarms.some((farm) => farm.id === batch.farmId)) {
+      setErrors((prev) => ({
+        ...prev,
+        batchId: 'Selected harvest batch does not belong to an active farm on your account.',
+      }));
+      return;
+    }
     isDirtyRef.current = true;
 
     setFormState((prev) => ({
@@ -335,7 +374,7 @@ export function useProduceListingForm({
           ? prev.totalQuantity
           : batch.availableStockKg,
     }));
-    clearErrorFields(['batchId', 'cropId', 'gradeId', 'totalQuantity']);
+    clearErrorFields(['batchId', 'farmId', 'cropId', 'gradeId', 'totalQuantity']);
   };
 
   const handleQuantityChange = (totalQuantity: number | '') => {
@@ -370,14 +409,6 @@ export function useProduceListingForm({
 
   const handleImageFileSelect = (file: File | null) => {
     if (!file) return;
-    if (!imageStorageEnabled) {
-      setSelectedImageFile(null);
-      setLocalPreviewUrl(undefined);
-      setImageError(
-        'Produce image uploads are temporarily unavailable until database support (listings.image_key) is enabled.'
-      );
-      return;
-    }
     const validationErr = validateProduceImageFile(file);
     if (validationErr) {
       setSelectedImageFile(null);
@@ -404,7 +435,7 @@ export function useProduceListingForm({
   const handleRemoveExistingImage = async () => {
     const targetListingId =
       mode === 'edit' ? existingListing?.id : pendingCreatedListingIdRef.current;
-    if (!targetListingId || !imageStorageEnabled || isRemovingImage || isSubmittingRef.current) {
+    if (!targetListingId || isRemovingImage || isSubmittingRef.current) {
       return;
     }
 
@@ -459,7 +490,7 @@ export function useProduceListingForm({
         pendingCreatedListingIdRef.current = savedListing.id;
       }
 
-      if (selectedImageFile && imageStorageEnabled) {
+      if (selectedImageFile) {
         setIsUploadingImage(true);
         setUploadProgress(0);
         try {
@@ -513,7 +544,6 @@ export function useProduceListingForm({
     submitError,
     showSuccessModal,
     activeImageUrl,
-    imageStorageEnabled,
     selectedImageFile,
     hasExistingImage,
     imageError,
@@ -522,9 +552,11 @@ export function useProduceListingForm({
     isRemovingImage,
     availableFarms,
     harvestBatches,
+    farmsLoading,
+    batchesLoading,
     dependenciesLoading,
     dependencyNotice,
-    isSampleDependencies,
+    dependencyError,
     isSourceLocked,
     lockReason,
     minAvailableKg,
