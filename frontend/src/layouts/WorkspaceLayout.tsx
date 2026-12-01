@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Bell, Boxes, CalendarDays, ChartNoAxesCombined, CircleHelp, ClipboardCheck, ClipboardList, LandPlot, LayoutDashboard, ListOrdered, LogOut, MapPin, Menu, Moon, Sun, Package, PackageCheck, Route, ScanLine, Search, Settings, ShieldCheck, Sprout, Store, TriangleAlert, Truck, UserRound, Users, Wallet, X, type LucideIcon } from 'lucide-react';
 import { useAuth, type Role } from '../context/AuthContext';
+import NotificationsPopup from '../features/ym05/NotificationsPopup';
 export const workspaceLabels: Record<Role, string> = { farmer: 'Farmer', buyer: 'Buyer / Shop', driver: 'Driver', admin: 'Admin' };
 const navigation: Record<Role, { label: string; path: string; icon: LucideIcon; end?: boolean }[]> = {
   farmer: [
@@ -58,6 +59,7 @@ export default function WorkspaceLayout() {
   const { pathname, search } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
     try { localStorage.setItem('yieldmatrix_theme', darkMode ? 'dark' : 'light'); } catch { /* Keep the toggle usable when storage is unavailable. */ }
