@@ -92,9 +92,13 @@ export default function LoginPage() {
             return <Button key={role} variant={isSelected ? 'secondary' : 'outline'} className={`login-role-option${isSelected ? ' is-selected' : ''}`} disabled={pending !== null} onClick={() => void loginDemoRole(role)} aria-pressed={isSelected}>
               <span className="login-role-icon"><Icon size={19} /></span><span className="login-role-copy"><strong>{pending === role ? 'Signing you in…' : `Continue as ${label}`}</strong><small>{name} · Development sample</small></span><ArrowRight className="login-role-arrow" size={17} />
             </Button>;
-          })}</div>
+          })}
+            <Button variant="outline" className="login-role-option" disabled={pending !== null} onClick={() => navigate('/login?role=buyer')}>
+              <span className="login-role-icon"><ShoppingBasket size={19} /></span><span className="login-role-copy"><strong>Continue as Buyer</strong><small>Buyer / Shop · Sign in to your account</small></span><ArrowRight className="login-role-arrow" size={17} />
+            </Button>
+          </div>
           {error && <Alert type="error">{error}</Alert>}
-          <p className="login-create-account">Buyer / Shop account? <Link to="/login?role=buyer">Sign in as Buyer</Link> · <Link to={createAccountHref}>Create account</Link></p>
+          <p className="login-create-account">New Buyer / Shop? <Link to={createAccountHref}>Create account</Link></p>
         </>}
         <div className="login-workspace-footer"><span><LockKeyhole size={14} aria-hidden="true" /> Passwords are protected</span><Link to="/catalogue">Return to marketplace</Link></div>
       </div>
