@@ -2,6 +2,8 @@ import {
   AUDIT_TARGET_TYPE_LISTING,
   COMMITTED_ALLOCATION_STATUSES,
   ENCUMBERED_ALLOCATION_STATUSES,
+  FARM_ACTIVE_STATUS,
+  HARVEST_BATCH_ELIGIBLE_STATUS,
   LISTING_STATUS,
 } from './ym09.constants.js';
 
@@ -30,11 +32,11 @@ export function buildEncumberedKgCaseSql(alias = 'a') {
  * Reserved kg = active holds (held, supplier_accepted) + uncollected commitments/disputes.
  * Cancelled, declined, expired, and already picked-up quantities contribute 0.
  */
-function buildListingReservedSubquery() {
+function buildBatchReservedSubquery(batchIdExpr = 'l.batch_id') {
   return `COALESCE((
     SELECT ${buildEncumberedKgCaseSql('a')}
     FROM allocations a
-    WHERE a.batch_id = l.batch_id
+    WHERE a.batch_id = ${batchIdExpr}
       AND a.status IN (${ENCUMBERED_STATUS_LIST_SQL})
   ), 0)`;
 }
@@ -43,11 +45,11 @@ function buildListingReservedSubquery() {
  * Builds the canonical SQL subquery calculating uncollected committed stock (DR-01):
  * Always subtracts picked_up_kg so collected quantities are never counted twice.
  */
-function buildListingCommittedSubquery() {
+function buildBatchCommittedSubquery(batchIdExpr = 'l.batch_id') {
   return `COALESCE((
     SELECT SUM(GREATEST(0, a.committed_kg - a.picked_up_kg))
     FROM allocations a
-    WHERE a.batch_id = l.batch_id
+    WHERE a.batch_id = ${batchIdExpr}
       AND a.status IN (${COMMITTED_STATUS_LIST_SQL})
   ), 0)`;
 }
@@ -58,24 +60,23 @@ export const SQL_FIND_APPROVED_USER = `
   WHERE id = $1 AND role = $2 AND approval_status = $3
 `;
 
-export function buildFindListingsByFarmerSql(includeImageKey = true) {
-  const imageSelect = includeImageKey ? `\n         l.image_key AS "imageKey",` : '';
-  return `
+export const SQL_FIND_LISTINGS_BY_FARMER = `
   SELECT l.id,
          l.batch_id AS "batchId",
          l.offered_kg AS "offeredKg",
          l.unit_price_cents AS "unitPriceCents",
          l.valid_from AS "validFrom",
          l.valid_until AS "validUntil",
-         l.status,${imageSelect}
+         l.status,
+         l.image_key AS "imageKey",
          l.created_at AS "createdAt",
          c.name AS "cropName",
          g.name AS "gradeName",
          f.name AS "farmName",
          f.id AS "farmId",
          f.district,
-         ${buildListingReservedSubquery(false)} AS "reservedKg",
-         ${buildListingCommittedSubquery(false)} AS "committedKg"
+         ${buildBatchReservedSubquery()} AS "reservedKg",
+         ${buildBatchCommittedSubquery()} AS "committedKg"
   FROM listings l
   JOIN harvest_batches hb ON l.batch_id = hb.id
   JOIN crops c ON hb.crop_id = c.id
@@ -84,21 +85,59 @@ export function buildFindListingsByFarmerSql(includeImageKey = true) {
   WHERE hb.farmer_id = $1
   ORDER BY l.created_at DESC
 `;
-}
 
-export const SQL_FIND_LISTINGS_BY_FARMER = buildFindListingsByFarmerSql(true);
-export const SQL_FIND_LISTINGS_BY_FARMER_NO_IMAGE = buildFindListingsByFarmerSql(false);
+export const SQL_FIND_ELIGIBLE_BATCHES = `
+  SELECT hb.id,
+         COALESCE(hb.display_id, 'HB-' || UPPER(SUBSTRING(hb.id::text, 1, 8))) AS "displayId",
+         hb.farm_id AS "farmId",
+         f.name AS "farmName",
+         f.district AS "farmDistrict",
+         hb.crop_id AS "cropId",
+         c.name AS "cropName",
+         hb.grade_id AS "gradeId",
+         g.name AS "gradeName",
+         COALESCE(hb.actual_harvest_date, hb.planned_harvest_date) AS "harvestDate",
+         hb.status,
+         hb.actual_kg AS "actualKg",
+         hb.sellable_kg AS "sellableKg",
+         ${buildBatchReservedSubquery('hb.id')} AS "reservedKg",
+         ${buildBatchCommittedSubquery('hb.id')} AS "committedKg",
+         GREATEST(0, hb.sellable_kg - (${buildBatchReservedSubquery('hb.id')})) AS "availableStockKg",
+         EXISTS (
+           SELECT 1
+           FROM listings l
+           WHERE l.batch_id = hb.id
+             AND l.status = '${LISTING_STATUS.ACTIVE}'
+         ) AS "hasActiveListing"
+  FROM harvest_batches hb
+  JOIN farms f ON hb.farm_id = f.id
+  JOIN crops c ON hb.crop_id = c.id
+  JOIN grades g ON hb.grade_id = g.id
+  WHERE hb.farmer_id = $1
+    AND f.status = '${FARM_ACTIVE_STATUS}'
+    AND hb.status = '${HARVEST_BATCH_ELIGIBLE_STATUS}'
+    AND hb.actual_kg > 0
+    AND hb.sellable_kg > 0
+    AND ($2::uuid IS NULL OR hb.farm_id = $2)
+    AND GREATEST(0, hb.sellable_kg - (${buildBatchReservedSubquery('hb.id')})) > 0
+    AND NOT EXISTS (
+      SELECT 1
+      FROM listings l
+      WHERE l.batch_id = hb.id
+        AND l.status = '${LISTING_STATUS.ACTIVE}'
+    )
+  ORDER BY hb.actual_harvest_date DESC NULLS LAST, hb.created_at DESC
+`;
 
-export function buildFindListingByIdSql(includeImageKey = true) {
-  const imageSelect = includeImageKey ? `\n         l.image_key AS "imageKey",` : '';
-  return `
+export const SQL_FIND_LISTING_BY_ID = `
   SELECT l.id,
          l.batch_id AS "batchId",
          l.offered_kg AS "offeredKg",
          l.unit_price_cents AS "unitPriceCents",
          l.valid_from AS "validFrom",
          l.valid_until AS "validUntil",
-         l.status,${imageSelect}
+         l.status,
+         l.image_key AS "imageKey",
          l.created_at AS "createdAt",
          c.name AS "cropName",
          g.name AS "gradeName",
@@ -109,8 +148,8 @@ export function buildFindListingByIdSql(includeImageKey = true) {
          COALESCE('HB-' || UPPER(SUBSTRING(hb.id::text, 1, 8)), 'HB-UNKNOWN') AS "batchNumber",
          hb.actual_kg AS "actualKg",
          hb.sellable_kg AS "sellableKg",
-         ${buildListingReservedSubquery(false)} AS "reservedKg",
-         ${buildListingCommittedSubquery(false)} AS "committedKg"
+         ${buildBatchReservedSubquery()} AS "reservedKg",
+         ${buildBatchCommittedSubquery()} AS "committedKg"
   FROM listings l
   JOIN harvest_batches hb ON l.batch_id = hb.id
   JOIN crops c ON hb.crop_id = c.id
@@ -118,21 +157,16 @@ export function buildFindListingByIdSql(includeImageKey = true) {
   JOIN farms f ON hb.farm_id = f.id
   WHERE l.id = $1 AND hb.farmer_id = $2
 `;
-}
 
-export const SQL_FIND_LISTING_BY_ID = buildFindListingByIdSql(true);
-export const SQL_FIND_LISTING_BY_ID_NO_IMAGE = buildFindListingByIdSql(false);
-
-export function buildFindListingDetailsHeaderSql(includeImageKey = true) {
-  const imageSelect = includeImageKey ? `\n         l.image_key AS "imageKey",` : '';
-  return `
+export const SQL_FIND_LISTING_DETAILS_HEADER = `
   SELECT l.id,
          l.batch_id AS "batchId",
          l.offered_kg AS "offeredKg",
          l.unit_price_cents AS "unitPriceCents",
          l.valid_from AS "validFrom",
          l.valid_until AS "validUntil",
-         l.status,${imageSelect}
+         l.status,
+         l.image_key AS "imageKey",
          l.created_at AS "createdAt",
          c.name AS "cropName",
          g.name AS "gradeName",
@@ -143,8 +177,8 @@ export function buildFindListingDetailsHeaderSql(includeImageKey = true) {
          COALESCE('HB-' || UPPER(SUBSTRING(hb.id::text, 1, 8)), 'HB-UNKNOWN') AS "batchNumber",
          hb.actual_kg AS "actualKg",
          hb.sellable_kg AS "sellableKg",
-         ${buildListingReservedSubquery()} AS "reservedKg",
-         ${buildListingCommittedSubquery()} AS "committedKg"
+         ${buildBatchReservedSubquery()} AS "reservedKg",
+         ${buildBatchCommittedSubquery()} AS "committedKg"
   FROM listings l
   JOIN harvest_batches hb ON l.batch_id = hb.id
   JOIN crops c ON hb.crop_id = c.id
@@ -152,10 +186,6 @@ export function buildFindListingDetailsHeaderSql(includeImageKey = true) {
   JOIN farms f ON hb.farm_id = f.id
   WHERE l.id = $1 AND hb.farmer_id = $2
 `;
-}
-
-export const SQL_FIND_LISTING_DETAILS_HEADER = buildFindListingDetailsHeaderSql(true);
-export const SQL_FIND_LISTING_DETAILS_HEADER_NO_IMAGE = buildFindListingDetailsHeaderSql(false);
 
 export const SQL_FIND_LISTING_ALLOCATIONS = `
   SELECT a.id,
@@ -206,16 +236,15 @@ export const SQL_FIND_LISTING_AUDIT_LOGS = `
   ORDER BY al.occurred_at DESC
 `;
 
-export function buildLockListingForUpdateSql(includeImageKey = true) {
-  const imageSelect = includeImageKey ? `\n         l.image_key,` : '';
-  return `
+export const SQL_LOCK_LISTING_FOR_UPDATE = `
   SELECT l.id,
          l.batch_id,
          l.offered_kg,
          l.unit_price_cents,
          l.valid_from,
          l.valid_until,
-         l.status,${imageSelect}
+         l.status,
+         l.image_key,
          hb.farmer_id,
          hb.farm_id
   FROM listings l
@@ -223,25 +252,16 @@ export function buildLockListingForUpdateSql(includeImageKey = true) {
   WHERE l.id = $1
   FOR UPDATE OF l
 `;
-}
 
-export const SQL_LOCK_LISTING_FOR_UPDATE = buildLockListingForUpdateSql(true);
-export const SQL_LOCK_LISTING_FOR_UPDATE_NO_IMAGE = buildLockListingForUpdateSql(false);
-
-export function buildFindListingOwnerStatusSql(includeImageKey = true) {
-  const imageSelect = includeImageKey ? `\n         l.image_key,` : '';
-  return `
+export const SQL_FIND_LISTING_OWNER_STATUS = `
   SELECT l.id,
-         l.status,${imageSelect}
+         l.status,
+         l.image_key,
          hb.farmer_id
   FROM listings l
   JOIN harvest_batches hb ON l.batch_id = hb.id
   WHERE l.id = $1
 `;
-}
-
-export const SQL_FIND_LISTING_OWNER_STATUS = buildFindListingOwnerStatusSql(true);
-export const SQL_FIND_LISTING_OWNER_STATUS_NO_IMAGE = buildFindListingOwnerStatusSql(false);
 
 export const SQL_FIND_BATCH_ENCUMBRANCE = `
   SELECT
@@ -283,9 +303,7 @@ export const SQL_FIND_OTHER_ACTIVE_LISTING_ON_BATCH = `
     AND id <> $2
 `;
 
-export function buildUpdateListingInPlaceSql(includeImageKey = true) {
-  const imageReturn = includeImageKey ? `\n            image_key AS "imageKey",` : '';
-  return `
+export const SQL_UPDATE_LISTING_IN_PLACE = `
   UPDATE listings
   SET batch_id = $1,
       offered_kg = $2,
@@ -300,13 +318,10 @@ export function buildUpdateListingInPlaceSql(includeImageKey = true) {
             unit_price_cents AS "unitPriceCents",
             valid_from AS "validFrom",
             valid_until AS "validUntil",
-            status,${imageReturn}
+            status,
+            image_key AS "imageKey",
             created_at AS "createdAt"
 `;
-}
-
-export const SQL_UPDATE_LISTING_IN_PLACE = buildUpdateListingInPlaceSql(true);
-export const SQL_UPDATE_LISTING_IN_PLACE_NO_IMAGE = buildUpdateListingInPlaceSql(false);
 
 export const SQL_INSERT_LISTING = `
   INSERT INTO listings (
@@ -321,9 +336,7 @@ export const SQL_INSERT_LISTING = `
   RETURNING id
 `;
 
-export function buildUpdateListingStatusSql(includeImageKey = true) {
-  const imageReturn = includeImageKey ? `\n            image_key AS "imageKey",` : '';
-  return `
+export const SQL_UPDATE_LISTING_STATUS = `
   UPDATE listings
   SET status = $1
   WHERE id = $2
@@ -333,13 +346,10 @@ export function buildUpdateListingStatusSql(includeImageKey = true) {
             unit_price_cents AS "unitPriceCents",
             valid_from AS "validFrom",
             valid_until AS "validUntil",
-            status,${imageReturn}
+            status,
+            image_key AS "imageKey",
             created_at AS "createdAt"
 `;
-}
-
-export const SQL_UPDATE_LISTING_STATUS = buildUpdateListingStatusSql(true);
-export const SQL_UPDATE_LISTING_STATUS_NO_IMAGE = buildUpdateListingStatusSql(false);
 
 export const SQL_UPDATE_LISTING_IMAGE_KEY = `
   UPDATE listings

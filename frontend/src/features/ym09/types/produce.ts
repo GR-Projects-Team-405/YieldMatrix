@@ -116,18 +116,24 @@ export interface ProduceApiResponse {
 
 /**
  * Harvest batch candidate for produce listing creation.
- * Reflects schema.sql table harvest_batches with computed available sellable stock:
- * availableStockKg = sellable_kg - (activeReservedKg + committedKg)
+ * Reflects GET /api/ym09/eligible-batches and schema.sql `harvest_batches`
+ * with canonical DR-01 available sellable stock:
+ * availableStockKg = sellableKg - activeReservedKg
+ * (where activeReservedKg is total encumbered holds + uncollected committed/disputed).
  */
 export interface HarvestBatchOption {
   /** Harvest batch UUID from harvest_batches.id */
   id: string;
-  /** Human-readable batch identifier / code, e.g. "HB-2026-001 (Tomato)" */
+  /** Database display identifier (e.g. "BM-11") */
+  displayId?: string;
+  /** Human-readable batch identifier / display code (e.g. "BM-11") */
   batchNumber: string;
   /** Farm UUID from harvest_batches.farm_id */
   farmId: string;
   /** Farm name from farms.name */
   farmName: string;
+  /** Farm district from farms.district */
+  farmDistrict?: string;
   /** Crop UUID from harvest_batches.crop_id */
   cropId: string;
   /** Crop name from crops.name */
@@ -138,7 +144,7 @@ export interface HarvestBatchOption {
   gradeId: string;
   /** Grade name from grades.name, e.g. "Grade A" */
   gradeName: string;
-  /** Harvest date recorded in YM08 harvest batch (ISO string or YYYY-MM-DD) */
+  /** Harvest date recorded on harvest batch (ISO string or YYYY-MM-DD) */
   harvestDate?: string;
   /** Batch lifecycle status from harvest_batches.status */
   status: 'planned' | 'ready' | 'harvested' | 'depleted' | 'cancelled';
@@ -146,11 +152,11 @@ export interface HarvestBatchOption {
   actualKg: number;
   /** Net sellable weight in kg after grading/spoilage from harvest_batches.sellable_kg */
   sellableKg: number;
-  /** Weight held in active reservations from reservations.held_kg */
+  /** Total encumbered weight in kg under DR-01 (held + supplier_accepted + uncollected committed/disputed) */
   activeReservedKg: number;
-  /** Weight committed to accepted buyer contracts from allocations.committed_kg */
+  /** Uncollected committed weight subset from allocations WHERE status = 'committed' */
   committedKg: number;
-  /** Available unencumbered weight: sellableKg - (activeReservedKg + committedKg) */
+  /** Available unencumbered weight: Math.max(0, sellableKg - activeReservedKg) */
   availableStockKg: number;
   /** Flag indicating if the batch already has an active trade listing (one_active_listing_per_batch) */
   hasActiveListing?: boolean;
@@ -164,12 +170,11 @@ export interface FarmerFarmOption {
   status?: string;
 }
 
-/** Explicit state for external YM07 / YM08 dependency adapters */
+/** Explicit state for external YM07 / YM09 dependency adapters */
 export interface DependencyIntegrationState<T> {
-  status: 'ready' | 'pending' | 'error';
+  status: 'ready' | 'error';
   items: T[];
   message?: string;
-  isSampleData?: boolean;
 }
 
 /**
@@ -319,15 +324,4 @@ export interface ProduceImageDeleteResponse {
   id: string;
   imageUrl: null;
   removed: boolean;
-}
-
-export interface Ym09ModuleCapabilities {
-  imageStorageEnabled: boolean;
-}
-
-export interface Ym09ModuleStatusResponse {
-  module: string;
-  owner: string;
-  status: string;
-  capabilities?: Ym09ModuleCapabilities;
 }

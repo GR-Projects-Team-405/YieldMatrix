@@ -3,6 +3,7 @@ import { verifyToken, authorizeRoles } from '../../middleware/authMiddleware.js'
 import {
   getStatus,
   getProduceListings,
+  getEligibleBatches,
   getProduceListingById,
   getProduceListingDetails,
   createProduceListing,
@@ -17,6 +18,7 @@ import {
 const router = Router();
 
 router.get('/status', verifyToken, authorizeRoles('farmer'), getStatus);
+router.get('/eligible-batches', verifyToken, authorizeRoles('farmer'), getEligibleBatches);
 router.get('/produce', verifyToken, authorizeRoles('farmer'), getProduceListings);
 router.post('/produce', verifyToken, authorizeRoles('farmer'), createProduceListing);
 router.get('/produce/:id/details', verifyToken, authorizeRoles('farmer'), getProduceListingDetails);

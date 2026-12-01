@@ -42,6 +42,43 @@ export function mapProduceListingRow(row, resolveImageUrl) {
   };
 }
 
+export function mapEligibleBatchRow(row) {
+  const actualKg = parseFloat(row.actualKg ?? row.actual_kg ?? '0');
+  const sellableKg = parseFloat(row.sellableKg ?? row.sellable_kg ?? '0');
+  const reservedKg = parseFloat(row.reservedKg ?? row.reserved_kg ?? '0');
+  const committedKg = parseFloat(row.committedKg ?? row.committed_kg ?? '0');
+  const rawAvailable = row.availableStockKg ?? row.available_stock_kg;
+  const availableStockKg =
+    rawAvailable !== undefined && rawAvailable !== null
+      ? Math.max(0, parseFloat(rawAvailable))
+      : Math.max(0, sellableKg - reservedKg);
+  const displayId =
+    row.displayId ??
+    row.display_id ??
+    (row.id ? `HB-${String(row.id).slice(0, 8).toUpperCase()}` : '');
+
+  return {
+    id: row.id,
+    displayId,
+    batchNumber: displayId,
+    farmId: row.farmId ?? row.farm_id,
+    farmName: row.farmName ?? row.farm_name,
+    ...(row.farmDistrict ? { farmDistrict: row.farmDistrict } : {}),
+    cropId: row.cropId ?? row.crop_id,
+    cropName: row.cropName ?? row.crop_name,
+    gradeId: row.gradeId ?? row.grade_id,
+    gradeName: row.gradeName ?? row.grade_name,
+    harvestDate: row.harvestDate ?? row.harvest_date ?? null,
+    status: row.status,
+    actualKg,
+    sellableKg,
+    reservedKg,
+    committedKg,
+    availableStockKg,
+    hasActiveListing: Boolean(row.hasActiveListing ?? row.has_active_listing),
+  };
+}
+
 export function mapProduceListingByIdRow(row, resolveImageUrl) {
   return {
     ...stripInternalImageKey(row),

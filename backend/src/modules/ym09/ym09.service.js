@@ -15,13 +15,12 @@ import {
   createConflictError,
   createForbiddenError,
   createNotFoundError,
-  createServiceUnavailableError,
   createUnauthorizedError,
   createValidationError,
   getMaxImageFileSizeBytes,
-  isYm09ImageStorageEnabled,
 } from './ym09.constants.js';
 import {
+  mapEligibleBatchRow,
   mapListingDetailsResponse,
   mapProduceListingByIdRow,
   mapProduceListingRow,
@@ -34,6 +33,7 @@ import {
   isValidListingTransition,
   validateCreateListingPayload,
   validateDateRange,
+  validateEligibleBatchesQueryParams,
   validateImageConfirmPayload,
   validateImageUploadRequestPayload,
   validateListQueryParams,
@@ -58,31 +58,12 @@ function buildReassignmentBlockMessage(blockingKg, disputedCount) {
 export function createYm09Service({
   repository = defaultRepository,
   cloudinaryStorage = defaultCloudinaryStorage,
-  imageStorageEnabled = undefined,
 } = {}) {
-  function isImageStorageActive() {
-    if (typeof imageStorageEnabled === 'boolean') {
-      return imageStorageEnabled;
-    }
-    if (typeof repository.isImageStorageEnabled === 'function') {
-      return repository.isImageStorageEnabled();
-    }
-    return isYm09ImageStorageEnabled();
-  }
-
   function resolveListingImageUrl(imageKey) {
-    if (!isImageStorageActive() || !imageKey) {
+    if (!imageKey) {
       return null;
     }
     return cloudinaryStorage.buildPublicImageUrl(imageKey);
-  }
-
-  function assertImageStorageAvailable() {
-    if (!isImageStorageActive()) {
-      throw createServiceUnavailableError(
-        'Produce image uploads are temporarily unavailable until database support (listings.image_key) is enabled.'
-      );
-    }
   }
   async function assertApprovedFarmer(
     userId,
@@ -116,9 +97,6 @@ export function createYm09Service({
       module: YM09_MODULE_META.module,
       owner: YM09_MODULE_META.owner,
       status: YM09_MODULE_META.status,
-      capabilities: {
-        imageStorageEnabled: isImageStorageActive(),
-      },
       user: {
         id: user.id,
         name: user.name,
@@ -138,6 +116,40 @@ export function createYm09Service({
     return {
       data: listings,
       total: listings.length,
+    };
+  }
+
+  async function listFarmerEligibleBatches({
+    farmerId,
+    userRole = YM09_MODULE_META.farmerRole,
+    query,
+  }) {
+    await assertApprovedFarmer(farmerId, userRole, 'Account is not approved');
+    const { farmId } = validateEligibleBatchesQueryParams(query);
+    const rows = await repository.findEligibleBatchesByFarmer({ farmerId, farmId });
+
+    const batches = rows
+      .filter((row) => {
+        const rowFarmerId = row.farmerId ?? row.farmer_id;
+        if (rowFarmerId && rowFarmerId !== farmerId) return false;
+        const rowFarmStatus = row.farmStatus ?? row.farm_status;
+        if (rowFarmStatus && rowFarmStatus !== FARM_ACTIVE_STATUS) return false;
+        return true;
+      })
+      .map(mapEligibleBatchRow)
+      .filter(
+        (batch) =>
+          batch.status === HARVEST_BATCH_ELIGIBLE_STATUS &&
+          batch.actualKg > 0 &&
+          batch.sellableKg > 0 &&
+          batch.availableStockKg > 0 &&
+          !batch.hasActiveListing &&
+          (!farmId || batch.farmId === farmId)
+      );
+
+    return {
+      data: batches,
+      total: batches.length,
     };
   }
 
@@ -701,7 +713,6 @@ export function createYm09Service({
       userRole,
       'Account is not approved for farmer operations'
     );
-    assertImageStorageAvailable();
 
     const listing = await repository.findListingOwnerStatus(validId);
     if (!listing) {
@@ -739,7 +750,6 @@ export function createYm09Service({
       userRole,
       'Account is not approved for farmer operations'
     );
-    assertImageStorageAvailable();
 
     const existingMeta = await repository.findListingOwnerStatus(validId);
     if (!existingMeta) {
@@ -847,7 +857,6 @@ export function createYm09Service({
       userRole,
       'Account is not approved for farmer operations'
     );
-    assertImageStorageAvailable();
 
     return repository.runInTransaction(async (client) => {
       const currentListing = await repository.lockListingForUpdate(validId, client);
@@ -906,6 +915,7 @@ export function createYm09Service({
   return {
     getModuleStatus,
     listFarmerProduceListings,
+    listFarmerEligibleBatches,
     getFarmerProduceListingById,
     getFarmerProduceListingDetails,
     createFarmerProduceListing,
