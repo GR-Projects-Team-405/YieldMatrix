@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, BadgeCheck, Eye, EyeOff, Leaf, LockKeyhole, ShieldCheck, ShoppingBasket, Sprout, Truck } from 'lucide-react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth, type Role } from '../../context/AuthContext';
-import { loginWithYm03 } from '../ym03/services/loginApi';
+import { getLoginError, loginWithYm03 } from '../ym03/services/loginApi';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import yieldMatrixLogo from '../../assets/yieldmatrix-logo.webp';
@@ -45,8 +45,7 @@ export default function LoginPage() {
       completePasswordLogin(result.token, result.user, 'buyer');
       navigate(returnTo ?? '/catalogue', { replace: true });
     } catch (cause) {
-      const message = (cause as { response?: { data?: { error?: string } } })?.response?.data?.error;
-      setError(message || 'Unable to sign in. Check your email and password, then try again.');
+      setError(getLoginError(cause).message);
     } finally {
       setPending(null);
     }

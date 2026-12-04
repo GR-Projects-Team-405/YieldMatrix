@@ -25,6 +25,32 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS buyer_profiles (
+    user_id UUID PRIMARY KEY REFERENCES users(id),
+    buyer_type TEXT NOT NULL
+        CHECK (buyer_type IN ('individual', 'commercial')),
+    business_name TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    CHECK (
+        (buyer_type = 'individual'
+            AND business_name IS NULL)
+        OR
+        (buyer_type = 'commercial'
+            AND business_name IS NOT NULL
+            AND length(trim(business_name)) > 0)
+    )
+);
+
+CREATE TABLE IF NOT EXISTS driver_profiles (
+    user_id UUID PRIMARY KEY REFERENCES users(id),
+    operating_area TEXT NOT NULL
+        CHECK (length(trim(operating_area)) > 0),
+    licence_number TEXT NOT NULL
+        CHECK (length(trim(licence_number)) > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS password_reset_tokens (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(id),
