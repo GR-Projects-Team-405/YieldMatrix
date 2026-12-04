@@ -1,8 +1,12 @@
 import { Router } from 'express';
 import { verifyToken, authorizeRoles } from '../../middleware/authMiddleware.js';
-import { getStatus } from './controller.js';
+import { getStatus, createRequest, listRequests, updateRequest, retryEmail } from './controller.js';
 // YM31 · Ashen Lakmal · Help
 const router = Router();
-router.get('/status', verifyToken, authorizeRoles('farmer', 'buyer', 'driver', 'admin'), getStatus);
-// Add module endpoints here. Enforce ownership, assignment and state before private reads/writes.
+router.use(verifyToken, authorizeRoles('farmer', 'buyer', 'driver', 'admin'));
+router.get('/status', getStatus);
+router.get('/requests', listRequests);
+router.post('/requests', createRequest);
+router.patch('/requests/:id', authorizeRoles('admin'), updateRequest);
+router.post('/requests/:id/retry-email', authorizeRoles('admin'), retryEmail);
 export default router;
