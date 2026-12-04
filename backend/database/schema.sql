@@ -25,6 +25,29 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS support_requests (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id),
+  request_key UUID NOT NULL,
+  requester_name TEXT NOT NULL,
+  requester_email TEXT NOT NULL,
+  requester_role TEXT NOT NULL CHECK (requester_role IN ('farmer','buyer','driver','admin')),
+  subject TEXT NOT NULL CHECK (length(subject) BETWEEN 5 AND 120),
+  category TEXT NOT NULL CHECK (category IN ('account','workspace','payments','other')),
+  message TEXT NOT NULL CHECK (length(message) BETWEEN 20 AND 4000),
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','in_progress','resolved')),
+  response TEXT NOT NULL DEFAULT '' CHECK (length(response) <= 4000),
+  responded_by UUID REFERENCES users(id),
+  email_status TEXT NOT NULL DEFAULT 'pending' CHECK (email_status IN ('pending','accepted','failed','not_configured')),
+  email_attempted_at TIMESTAMPTZ,
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, request_key)
+);
+CREATE INDEX IF NOT EXISTS support_requests_user_created_idx ON support_requests(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS support_requests_created_idx ON support_requests(created_at DESC);
+
 CREATE TABLE IF NOT EXISTS password_reset_tokens (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(id),
