@@ -1,0 +1,2601 @@
+crop,grade,district,date,demand_kg,price_per_kg,source
+Tomato,Grade A,Badulla,2026-10-03,541.828,214.38,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-03,432.509,229.24,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-03,570.941,263.25,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-03,617.654,219.02,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-03,476.577,214.73,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-03,332.473,200.32,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-03,286.369,181.93,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-03,435.972,202.70,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-03,332.906,205.36,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-03,474.263,170.39,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-03,414.222,339.02,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-03,316.453,286.93,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-03,446.015,304.31,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-03,264.477,281.28,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-03,422.974,329.96,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-03,331.598,273.64,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-03,286.086,292.34,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-03,259.594,260.00,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-03,335.340,265.10,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-03,340.767,261.94,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-03,673.646,241.85,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-03,502.043,262.31,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-03,448.725,257.55,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-03,456.361,261.35,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-03,648.846,268.65,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-03,442.612,204.48,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-03,412.890,253.34,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-03,522.634,231.33,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-03,385.288,239.40,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-03,383.060,215.90,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-03,517.486,187.56,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-03,413.668,189.97,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-03,482.284,194.90,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-03,334.972,154.73,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-03,355.709,167.46,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-03,264.509,163.13,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-03,392.263,135.99,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-03,349.844,139.49,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-03,399.593,142.22,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-03,274.857,133.05,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-04,518.410,232.21,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-04,525.376,279.84,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-04,469.820,228.95,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-04,649.261,250.71,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-04,377.273,216.03,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-04,306.316,207.65,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-04,470.099,195.33,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-04,295.247,192.90,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-04,519.069,201.75,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-04,513.059,221.65,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-04,247.411,341.19,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-04,388.159,323.55,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-04,301.033,333.53,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-04,268.426,313.74,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-04,340.282,363.57,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-04,343.143,237.83,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-04,280.098,231.32,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-04,349.321,284.46,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-04,246.139,266.67,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-04,298.307,229.34,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-04,694.504,283.31,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-04,700.306,282.55,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-04,420.206,265.23,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-04,427.012,316.04,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-04,736.340,307.86,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-04,424.564,194.29,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-04,588.867,254.04,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-04,360.668,223.06,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-04,355.933,241.51,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-04,556.560,199.03,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-04,394.068,182.69,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-04,343.614,200.11,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-04,381.553,164.44,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-04,409.431,192.42,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-04,328.276,169.83,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-04,415.069,150.47,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-04,308.115,144.76,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-04,247.233,132.11,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-04,288.912,147.81,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-04,268.182,131.91,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-05,371.298,259.83,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-05,418.683,280.41,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-05,607.891,217.81,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-05,421.401,262.67,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-05,414.271,222.42,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-05,504.523,204.26,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-05,393.441,217.08,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-05,473.799,181.42,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-05,303.263,195.86,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-05,381.659,198.02,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-05,398.106,336.64,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-05,451.675,281.45,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-05,329.550,304.57,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-05,425.951,295.87,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-05,284.944,315.07,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-05,266.876,238.99,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-05,237.967,288.51,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-05,270.446,283.75,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-05,288.455,221.49,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-05,363.879,281.81,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-05,768.839,315.81,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-05,725.530,251.97,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-05,594.831,255.95,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-05,564.375,242.93,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-05,556.430,320.77,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-05,412.378,243.09,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-05,467.042,218.83,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-05,611.707,257.29,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-05,496.061,238.68,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-05,380.581,210.34,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-05,512.490,184.28,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-05,410.127,193.39,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-05,293.720,184.55,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-05,400.684,199.05,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-05,317.784,204.88,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-05,239.381,130.43,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-05,338.247,151.57,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-05,269.159,127.58,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-05,394.935,133.04,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-05,338.148,149.16,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-06,475.767,256.28,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-06,506.835,282.60,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-06,411.278,266.21,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-06,421.606,242.18,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-06,551.507,235.00,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-06,355.883,215.11,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-06,297.410,197.50,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-06,519.629,229.77,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-06,297.583,182.79,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-06,343.648,226.00,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-06,429.981,356.41,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-06,322.601,287.14,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-06,420.086,339.54,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-06,373.452,366.77,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-06,382.335,272.75,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-06,333.273,240.59,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-06,307.449,289.71,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-06,218.561,226.46,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-06,213.982,260.09,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-06,241.754,264.05,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-06,678.340,255.10,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-06,648.326,260.17,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-06,595.871,314.05,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-06,724.597,245.75,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-06,572.487,261.24,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-06,337.021,242.22,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-06,519.489,208.00,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-06,549.475,227.47,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-06,459.174,191.05,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-06,357.670,249.74,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-06,496.943,182.46,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-06,480.303,184.46,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-06,315.543,159.88,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-06,353.982,201.55,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-06,471.069,199.48,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-06,396.594,131.48,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-06,271.910,126.84,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-06,373.782,160.59,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-06,302.024,149.21,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-06,253.674,162.57,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-07,609.382,285.72,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-07,593.232,278.61,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-07,357.436,267.74,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-07,449.656,282.31,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-07,590.671,277.30,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-07,474.580,186.01,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-07,468.970,176.49,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-07,489.320,221.52,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-07,333.384,219.00,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-07,390.473,188.31,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-07,412.023,293.85,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-07,249.970,290.54,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-07,313.935,354.98,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-07,448.047,298.80,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-07,379.711,310.37,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-07,360.833,258.78,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-07,353.792,226.46,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-07,359.027,231.31,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-07,357.706,237.99,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-07,214.212,250.97,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-07,682.276,264.35,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-07,638.235,280.96,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-07,558.670,286.43,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-07,511.700,297.54,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-07,420.609,315.75,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-07,491.074,238.75,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-07,549.682,235.47,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-07,440.896,195.10,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-07,527.300,212.59,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-07,426.408,247.39,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-07,452.741,169.22,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-07,354.228,175.05,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-07,376.576,168.97,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-07,310.549,175.70,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-07,505.687,189.58,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-07,397.339,148.99,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-07,281.782,146.07,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-07,224.078,134.79,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-07,306.539,147.46,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-07,349.703,142.49,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-08,482.648,228.53,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-08,491.956,280.09,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-08,588.807,225.23,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-08,375.439,251.16,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-08,539.882,237.64,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-08,476.422,215.07,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-08,441.471,183.48,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-08,327.791,171.47,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-08,338.762,198.51,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-08,483.937,174.37,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-08,332.033,332.46,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-08,285.831,338.85,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-08,348.819,295.42,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-08,382.772,272.53,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-08,402.703,345.92,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-08,213.907,250.25,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-08,225.549,291.17,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-08,283.017,221.46,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-08,237.865,282.75,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-08,272.686,279.15,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-08,660.328,320.98,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-08,634.363,317.80,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-08,740.913,289.46,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-08,678.939,280.40,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-08,719.005,284.02,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-08,594.396,240.37,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-08,472.706,207.82,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-08,407.205,233.25,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-08,556.554,225.43,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-08,516.504,208.85,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-08,298.596,168.43,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-08,345.212,170.26,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-08,409.637,160.47,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-08,335.503,190.47,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-08,449.541,156.47,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-08,302.259,145.84,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-08,303.829,131.34,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-08,304.668,161.49,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-08,336.143,152.45,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-08,388.493,155.47,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-09,464.114,212.94,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-09,455.528,269.01,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-09,606.034,284.01,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-09,475.706,268.56,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-09,513.840,257.74,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-09,332.929,183.17,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-09,384.601,171.74,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-09,360.671,210.75,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-09,377.036,179.90,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-09,392.174,177.66,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-09,375.674,274.59,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-09,327.744,326.18,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-09,250.691,333.70,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-09,273.497,316.32,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-09,255.560,308.39,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-09,231.559,242.70,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-09,323.887,246.72,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-09,322.338,281.49,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-09,238.382,223.89,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-09,199.256,259.03,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-09,779.967,267.40,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-09,654.052,303.62,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-09,654.632,301.36,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-09,761.860,254.75,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-09,427.337,250.80,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-09,372.352,235.39,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-09,498.423,205.05,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-09,537.446,241.94,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-09,384.323,231.21,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-09,551.403,198.10,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-09,476.632,205.09,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-09,305.944,154.39,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-09,354.870,189.58,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-09,509.961,174.42,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-09,451.604,157.10,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-09,356.598,149.50,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-09,243.565,155.77,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-09,387.256,148.34,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-09,247.243,164.90,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-09,374.266,137.40,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-10,478.513,240.29,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-10,501.788,238.09,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-10,604.873,274.17,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-10,381.662,284.56,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-10,540.676,274.65,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-10,449.754,196.13,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-10,456.111,227.93,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-10,344.820,218.49,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-10,409.161,199.01,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-10,384.538,213.86,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-10,301.363,353.76,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-10,419.454,280.32,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-10,430.143,295.41,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-10,342.589,330.59,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-10,324.588,274.76,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-10,338.960,231.57,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-10,231.636,278.87,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-10,253.177,285.21,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-10,313.799,238.82,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-10,197.705,290.41,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-10,450.821,298.49,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-10,595.888,301.69,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-10,668.619,292.26,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-10,596.696,304.61,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-10,453.499,256.61,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-10,535.235,210.98,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-10,503.488,222.20,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-10,488.906,218.99,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-10,550.829,212.63,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-10,538.422,208.61,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-10,340.337,159.52,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-10,326.220,159.46,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-10,408.607,194.16,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-10,324.436,164.68,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-10,396.208,192.13,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-10,411.509,145.06,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-10,278.336,126.74,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-10,261.271,132.23,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-10,258.453,123.01,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-10,326.554,134.25,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-11,642.288,254.00,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-11,559.225,221.97,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-11,610.538,249.32,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-11,611.816,255.55,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-11,490.819,245.54,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-11,324.247,173.08,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-11,505.855,198.66,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-11,477.308,194.04,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-11,297.780,207.77,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-11,292.866,178.95,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-11,363.196,301.17,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-11,453.723,283.37,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-11,405.533,330.21,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-11,411.056,293.67,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-11,354.740,315.25,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-11,270.377,283.66,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-11,362.325,241.05,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-11,300.333,264.42,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-11,320.335,290.37,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-11,230.908,233.81,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-11,657.754,251.19,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-11,482.573,244.31,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-11,420.963,275.84,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-11,633.772,262.47,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-11,503.331,297.38,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-11,538.460,220.91,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-11,533.967,252.49,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-11,562.894,232.40,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-11,526.421,253.14,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-11,458.440,226.99,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-11,435.432,202.05,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-11,478.391,156.86,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-11,319.821,169.61,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-11,459.750,183.74,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-11,349.267,159.72,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-11,356.226,152.63,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-11,404.994,144.02,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-11,318.809,125.88,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-11,231.653,141.06,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-11,285.886,133.22,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-12,377.398,284.64,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-12,600.788,255.64,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-12,635.236,287.47,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-12,551.684,232.71,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-12,362.070,269.22,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-12,392.920,209.09,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-12,499.857,180.89,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-12,420.479,208.09,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-12,398.014,175.47,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-12,363.511,190.00,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-12,385.728,354.34,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-12,314.259,338.59,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-12,305.526,362.74,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-12,415.849,324.81,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-12,340.513,302.19,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-12,250.310,292.11,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-12,263.901,257.12,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-12,362.004,268.11,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-12,287.156,249.34,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-12,227.514,245.38,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-12,692.320,290.53,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-12,693.597,255.10,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-12,617.719,315.92,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-12,577.722,296.65,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-12,463.713,319.74,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-12,511.355,206.48,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-12,381.613,227.42,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-12,495.048,196.66,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-12,621.770,251.75,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-12,468.897,198.29,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-12,479.714,179.91,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-12,451.985,180.48,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-12,345.622,198.08,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-12,515.259,166.16,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-12,412.304,173.71,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-12,400.999,144.36,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-12,392.831,159.73,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-12,277.040,156.53,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-12,303.669,162.76,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-12,321.486,157.85,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-13,434.852,234.89,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-13,526.081,287.42,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-13,496.892,223.64,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-13,511.574,238.38,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-13,515.575,253.26,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-13,389.283,189.31,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-13,325.277,211.85,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-13,417.231,184.01,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-13,466.131,172.62,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-13,458.729,212.31,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-13,415.396,309.06,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-13,384.375,350.79,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-13,450.972,319.55,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-13,252.774,320.22,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-13,368.938,355.49,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-13,342.864,251.42,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-13,284.360,252.69,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-13,317.371,249.09,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-13,306.003,229.45,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-13,274.874,292.03,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-13,541.882,296.19,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-13,653.941,309.55,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-13,726.843,310.18,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-13,556.803,264.60,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-13,678.738,301.79,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-13,587.246,192.81,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-13,355.705,232.81,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-13,601.228,257.43,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-13,551.069,219.56,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-13,364.352,232.99,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-13,489.419,176.96,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-13,446.560,201.78,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-13,291.038,195.99,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-13,350.408,173.24,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-13,314.937,181.68,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-13,332.658,156.64,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-13,256.637,125.81,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-13,391.201,149.17,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-13,270.239,161.83,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-13,251.479,142.32,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-14,426.193,231.65,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-14,352.819,272.85,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-14,620.363,263.32,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-14,397.393,245.63,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-14,453.670,256.57,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-14,433.345,195.46,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-14,340.024,220.72,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-14,327.812,193.08,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-14,395.970,184.23,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-14,417.261,204.49,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-14,453.465,300.34,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-14,450.368,335.19,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-14,302.641,326.33,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-14,389.018,343.49,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-14,255.299,330.22,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-14,279.450,287.04,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-14,244.081,278.95,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-14,297.987,244.66,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-14,302.952,265.28,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-14,309.864,272.97,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-14,657.305,308.42,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-14,646.169,313.89,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-14,652.683,263.95,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-14,578.696,286.68,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-14,683.650,245.57,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-14,420.992,240.63,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-14,386.584,199.28,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-14,491.349,255.68,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-14,488.885,251.79,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-14,575.176,207.67,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-14,477.926,179.02,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-14,473.557,193.31,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-14,361.292,159.22,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-14,511.094,160.60,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-14,511.960,199.45,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-14,363.050,164.73,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-14,409.716,157.16,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-14,294.229,156.56,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-14,226.672,145.58,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-14,311.319,151.47,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-15,551.702,256.34,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-15,596.725,283.02,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-15,382.504,230.04,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-15,357.507,278.82,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-15,518.422,281.14,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-15,333.128,173.79,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-15,477.725,224.56,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-15,352.526,194.50,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-15,313.546,226.78,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-15,353.048,199.56,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-15,265.410,357.18,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-15,273.489,315.55,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-15,385.802,343.34,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-15,443.655,312.24,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-15,400.876,286.83,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-15,265.701,225.20,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-15,278.210,248.94,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-15,355.856,220.11,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-15,258.249,251.65,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-15,355.693,283.30,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-15,455.768,295.60,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-15,616.008,320.14,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-15,549.123,271.44,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-15,488.331,248.26,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-15,725.292,276.20,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-15,526.877,233.52,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-15,507.978,191.84,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-15,562.597,206.77,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-15,372.266,228.34,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-15,355.760,241.82,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-15,329.718,164.66,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-15,488.727,170.74,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-15,315.413,201.63,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-15,280.681,199.35,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-15,314.725,160.02,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-15,272.126,129.94,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-15,350.923,123.51,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-15,226.853,156.53,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-15,269.683,136.39,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-15,257.455,124.66,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-16,572.515,251.96,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-16,573.700,248.22,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-16,583.405,250.99,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-16,382.716,250.29,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-16,633.625,215.75,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-16,467.974,222.02,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-16,405.148,197.48,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-16,511.366,173.65,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-16,394.956,194.10,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-16,444.663,199.42,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-16,436.037,279.06,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-16,261.966,330.40,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-16,258.793,298.40,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-16,377.946,324.64,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-16,313.289,367.48,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-16,285.134,252.45,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-16,297.712,225.22,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-16,313.899,283.09,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-16,305.354,276.66,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-16,317.101,234.11,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-16,582.560,257.19,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-16,542.015,276.09,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-16,569.756,245.99,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-16,573.635,293.87,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-16,554.748,250.82,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-16,601.820,194.91,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-16,575.550,196.67,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-16,363.811,240.05,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-16,569.790,227.79,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-16,504.902,228.14,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-16,359.115,159.60,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-16,364.864,188.93,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-16,460.068,199.88,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-16,453.055,205.29,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-16,424.098,171.99,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-16,334.960,131.59,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-16,350.093,132.09,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-16,244.778,158.92,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-16,294.572,155.34,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-16,334.227,157.27,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-17,603.547,285.59,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-17,595.528,258.52,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-17,542.810,214.47,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-17,628.725,274.71,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-17,430.234,226.03,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-17,448.648,188.54,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-17,361.558,170.37,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-17,488.767,203.98,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-17,376.188,178.51,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-17,431.961,171.84,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-17,401.683,292.65,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-17,333.165,304.73,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-17,322.711,341.27,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-17,408.135,326.49,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-17,262.841,277.05,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-17,222.445,265.05,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-17,309.227,238.50,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-17,307.206,254.90,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-17,270.263,238.58,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-17,322.830,226.34,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-17,574.769,261.79,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-17,664.255,278.88,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-17,660.168,241.82,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-17,562.295,288.34,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-17,422.767,263.32,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-17,396.835,199.62,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-17,409.590,212.45,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-17,338.226,240.60,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-17,386.600,215.95,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-17,538.657,224.02,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-17,480.005,196.53,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-17,297.298,199.54,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-17,290.153,154.01,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-17,501.079,199.55,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-17,418.182,183.96,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-17,360.224,140.44,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-17,246.113,123.30,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-17,286.355,157.02,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-17,342.680,158.34,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-17,400.596,126.21,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-18,603.345,230.75,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-18,526.661,251.80,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-18,468.730,235.77,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-18,451.854,237.48,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-18,400.440,250.79,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-18,307.366,200.60,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-18,497.421,190.96,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-18,454.571,219.14,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-18,475.609,184.18,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-18,315.147,181.84,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-18,371.504,344.98,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-18,382.657,289.01,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-18,407.298,319.44,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-18,403.434,344.95,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-18,339.270,360.72,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-18,290.835,266.39,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-18,300.920,283.97,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-18,301.373,229.19,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-18,207.472,251.56,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-18,246.874,238.69,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-18,440.222,280.62,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-18,531.747,275.96,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-18,440.480,307.86,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-18,447.623,310.60,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-18,727.906,289.66,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-18,482.036,221.49,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-18,495.643,243.61,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-18,594.013,220.62,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-18,569.227,234.20,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-18,428.600,222.36,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-18,316.207,156.34,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-18,304.840,201.55,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-18,362.425,191.57,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-18,401.092,162.32,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-18,339.458,176.64,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-18,308.369,144.98,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-18,254.479,138.51,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-18,278.316,140.06,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-18,288.966,148.23,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-18,375.532,150.36,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-19,369.774,219.59,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-19,553.514,233.81,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-19,567.120,261.74,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-19,621.903,278.00,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-19,450.009,256.21,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-19,313.943,190.99,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-19,512.247,211.91,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-19,374.070,205.70,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-19,505.121,188.57,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-19,370.403,217.50,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-19,415.769,336.33,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-19,419.081,342.92,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-19,388.937,322.53,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-19,380.665,312.65,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-19,320.984,306.81,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-19,226.284,234.05,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-19,355.208,254.95,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-19,234.059,228.17,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-19,208.964,282.45,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-19,212.992,276.80,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-19,720.643,312.23,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-19,433.589,266.29,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-19,695.871,249.01,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-19,555.619,251.63,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-19,719.284,302.77,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-19,569.005,201.52,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-19,462.050,218.01,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-19,530.793,206.36,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-19,463.929,209.55,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-19,551.579,220.57,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-19,408.163,169.71,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-19,474.070,178.33,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-19,480.427,172.86,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-19,507.311,206.16,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-19,390.803,168.22,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-19,297.320,145.19,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-19,409.523,157.69,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-19,377.842,128.38,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-19,272.001,150.10,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-19,391.830,146.36,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-20,380.777,275.94,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-20,605.350,233.88,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-20,578.935,232.96,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-20,621.592,223.55,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-20,481.242,283.48,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-20,333.289,197.07,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-20,363.900,171.60,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-20,292.782,200.12,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-20,336.587,229.67,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-20,369.979,171.69,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-20,440.473,352.56,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-20,381.492,347.97,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-20,273.896,299.54,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-20,419.250,338.82,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-20,274.146,339.73,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-20,271.365,218.00,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-20,209.310,237.25,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-20,336.274,259.75,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-20,318.175,258.13,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-20,214.679,239.73,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-20,528.414,242.01,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-20,571.137,304.69,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-20,584.561,247.31,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-20,745.853,288.13,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-20,425.917,281.29,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-20,405.678,200.05,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-20,459.621,231.72,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-20,405.283,218.39,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-20,527.339,196.15,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-20,616.700,194.95,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-20,406.254,180.40,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-20,517.200,182.92,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-20,373.709,178.39,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-20,432.561,205.98,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-20,340.876,153.88,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-20,375.396,137.30,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-20,364.725,149.54,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-20,372.128,154.16,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-20,287.844,124.32,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-20,328.835,157.54,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-21,402.527,270.94,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-21,489.387,264.65,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-21,539.521,273.36,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-21,368.930,270.71,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-21,487.304,234.51,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-21,290.514,181.97,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-21,290.057,226.00,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-21,403.692,229.35,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-21,410.327,185.20,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-21,460.790,181.47,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-21,319.965,346.96,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-21,426.818,303.86,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-21,271.140,307.33,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-21,431.792,343.36,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-21,432.874,309.12,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-21,359.586,255.71,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-21,279.584,288.59,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-21,283.238,279.13,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-21,318.150,223.66,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-21,297.212,280.76,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-21,616.371,264.98,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-21,448.825,293.52,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-21,530.339,288.62,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-21,573.402,295.94,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-21,546.557,241.56,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-21,586.571,214.09,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-21,623.467,208.85,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-21,618.248,254.10,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-21,357.612,233.24,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-21,440.634,244.23,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-21,443.059,204.45,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-21,314.267,185.81,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-21,467.515,154.88,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-21,296.136,195.04,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-21,367.919,173.67,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-21,332.911,148.54,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-21,354.380,163.39,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-21,295.427,155.37,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-21,334.193,145.27,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-21,300.423,150.46,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-22,424.883,221.01,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-22,570.702,249.93,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-22,466.096,254.63,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-22,428.533,232.02,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-22,483.882,287.23,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-22,348.538,224.99,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-22,397.888,177.36,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-22,484.678,197.12,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-22,495.683,196.71,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-22,301.070,210.92,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-22,422.559,302.68,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-22,317.959,278.23,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-22,358.856,357.57,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-22,423.786,340.33,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-22,439.738,333.22,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-22,329.341,256.67,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-22,216.389,233.04,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-22,219.331,278.30,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-22,200.416,260.15,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-22,257.977,279.32,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-22,618.593,289.40,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-22,451.038,263.98,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-22,779.854,298.39,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-22,609.250,302.61,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-22,716.402,244.20,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-22,616.045,233.57,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-22,465.593,236.10,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-22,435.220,249.40,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-22,560.716,233.39,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-22,388.405,255.33,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-22,383.828,202.18,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-22,293.299,159.70,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-22,316.724,161.89,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-22,357.439,191.30,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-22,363.046,203.81,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-22,395.826,158.94,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-22,272.116,149.83,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-22,329.762,127.81,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-22,282.142,145.45,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-22,320.494,129.69,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-23,632.482,224.06,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-23,547.620,266.55,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-23,531.542,275.69,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-23,519.085,274.39,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-23,358.512,215.91,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-23,433.949,204.61,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-23,436.271,216.02,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-23,379.981,208.34,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-23,399.529,207.63,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-23,349.521,227.40,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-23,346.418,349.25,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-23,388.848,300.55,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-23,260.324,277.75,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-23,337.317,318.49,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-23,287.845,330.24,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-23,248.514,272.77,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-23,319.346,283.71,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-23,359.863,227.64,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-23,258.251,260.73,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-23,249.611,253.43,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-23,516.290,258.83,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-23,454.852,262.38,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-23,558.294,289.69,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-23,509.377,310.69,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-23,477.492,265.50,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-23,502.374,211.41,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-23,555.779,223.88,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-23,484.241,223.92,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-23,424.860,191.96,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-23,608.227,224.37,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-23,512.005,164.62,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-23,364.695,155.73,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-23,398.775,200.65,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-23,437.022,178.41,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-23,408.806,198.75,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-23,306.738,160.52,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-23,363.682,155.40,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-23,294.260,139.71,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-23,333.494,130.81,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-23,330.219,125.58,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-24,501.277,269.83,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-24,433.916,286.68,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-24,554.120,221.41,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-24,642.525,242.04,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-24,588.469,237.93,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-24,505.348,215.30,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-24,327.774,200.55,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-24,400.019,172.72,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-24,312.889,189.98,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-24,393.699,197.42,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-24,372.315,321.49,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-24,313.873,330.85,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-24,279.125,367.10,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-24,400.257,300.73,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-24,315.638,351.52,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-24,285.433,272.03,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-24,246.365,280.25,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-24,257.884,269.35,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-24,360.623,262.43,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-24,329.855,273.30,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-24,667.696,240.24,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-24,590.852,319.23,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-24,701.845,303.20,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-24,627.948,298.60,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-24,630.068,252.32,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-24,517.159,232.05,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-24,578.256,200.33,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-24,532.049,192.52,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-24,609.083,197.78,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-24,341.454,211.48,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-24,316.344,190.29,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-24,378.491,194.85,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-24,500.925,200.13,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-24,456.601,156.36,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-24,313.140,164.20,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-24,286.410,151.01,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-24,324.892,135.95,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-24,257.251,161.80,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-24,289.727,137.71,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-24,372.222,153.54,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-25,542.993,264.50,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-25,533.023,226.92,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-25,423.956,254.36,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-25,417.460,285.47,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-25,439.284,234.18,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-25,329.747,212.30,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-25,356.090,190.93,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-25,504.088,217.72,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-25,345.630,177.31,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-25,442.389,192.78,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-25,450.834,350.56,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-25,445.468,349.24,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-25,305.995,299.61,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-25,394.970,305.25,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-25,337.899,296.62,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-25,276.485,233.12,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-25,286.481,289.26,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-25,312.957,228.14,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-25,299.434,262.67,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-25,236.733,269.04,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-25,611.175,291.59,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-25,438.897,272.72,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-25,678.249,246.45,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-25,697.476,238.44,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-25,618.127,316.04,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-25,453.189,253.23,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-25,588.979,222.48,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-25,393.443,255.18,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-25,428.496,233.80,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-25,597.486,196.41,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-25,417.792,181.90,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-25,453.548,203.58,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-25,499.175,162.45,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-25,491.739,162.49,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-25,500.712,206.85,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-25,300.223,143.80,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-25,403.829,163.96,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-25,401.800,160.28,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-25,225.779,146.94,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-25,244.602,164.87,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-26,435.368,286.68,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-26,512.990,249.54,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-26,631.568,276.33,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-26,490.406,226.96,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-26,383.794,224.69,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-26,390.139,185.44,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-26,324.688,214.20,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-26,469.784,204.07,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-26,461.748,180.53,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-26,485.475,223.82,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-26,418.668,321.47,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-26,263.215,336.25,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-26,283.804,285.50,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-26,312.956,295.81,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-26,299.765,294.61,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-26,322.631,290.87,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-26,246.727,273.12,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-26,197.921,267.80,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-26,312.385,222.37,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-26,215.862,241.16,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-26,565.950,280.21,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-26,742.243,297.10,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-26,531.952,247.86,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-26,749.807,262.78,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-26,641.265,256.41,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-26,374.468,200.69,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-26,551.348,231.11,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-26,455.764,227.31,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-26,471.598,226.52,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-26,527.259,205.08,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-26,339.392,193.76,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-26,489.552,157.42,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-26,387.220,191.00,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-26,298.745,183.47,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-26,294.822,182.57,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-26,321.054,147.14,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-26,252.772,136.57,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-26,323.906,127.42,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-26,263.437,147.59,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-26,241.461,144.45,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-27,592.608,246.51,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-27,503.974,246.76,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-27,367.321,247.18,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-27,592.075,266.75,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-27,468.785,273.73,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-27,458.993,204.70,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-27,290.870,190.67,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-27,295.302,229.65,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-27,504.300,174.14,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-27,504.106,171.90,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-27,330.862,345.82,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-27,405.824,365.92,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-27,380.635,312.35,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-27,453.500,308.72,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-27,427.620,359.05,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-27,259.108,270.03,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-27,307.181,259.02,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-27,305.794,244.31,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-27,225.984,258.86,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-27,284.846,273.50,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-27,500.168,238.29,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-27,428.185,263.06,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-27,662.460,283.73,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-27,611.496,307.16,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-27,509.104,267.08,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-27,415.387,253.39,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-27,544.807,197.98,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-27,569.130,218.57,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-27,556.623,249.79,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-27,340.506,204.25,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-27,304.215,154.81,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-27,423.468,190.98,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-27,291.682,192.99,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-27,376.544,165.65,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-27,332.145,199.64,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-27,234.837,144.17,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-27,279.539,157.64,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-27,364.451,136.18,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-27,338.800,151.45,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-27,285.568,135.44,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-28,392.978,262.02,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-28,416.313,235.04,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-28,368.287,283.64,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-28,613.914,280.87,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-28,537.798,244.54,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-28,398.949,228.34,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-28,505.981,210.28,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-28,468.593,189.12,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-28,379.918,178.95,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-28,370.350,215.26,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-28,344.439,353.54,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-28,308.155,339.93,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-28,414.213,359.82,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-28,363.101,364.91,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-28,362.030,284.87,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-28,236.800,233.22,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-28,304.647,288.43,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-28,338.318,224.70,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-28,317.730,232.23,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-28,241.102,269.34,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-28,637.052,311.38,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-28,487.739,301.98,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-28,680.750,284.94,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-28,592.582,311.04,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-28,539.867,318.39,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-28,340.416,253.38,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-28,613.078,198.28,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-28,623.877,222.58,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-28,405.867,231.02,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-28,394.900,251.90,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-28,412.499,194.88,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-28,371.359,181.82,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-28,366.222,167.12,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-28,403.076,179.85,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-28,303.666,205.99,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-28,314.142,158.68,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-28,399.551,138.41,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-28,303.475,146.70,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-28,266.485,128.70,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-28,274.069,162.78,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-29,523.743,243.82,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-29,395.723,237.24,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-29,463.952,275.00,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-29,499.790,261.60,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-29,555.454,231.80,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-29,477.182,227.99,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-29,434.007,199.44,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-29,320.376,217.70,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-29,320.624,213.22,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-29,397.196,225.01,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-29,358.849,333.61,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-29,257.334,275.25,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-29,422.806,362.74,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-29,385.325,345.38,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-29,331.602,352.88,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-29,234.881,271.91,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-29,197.536,256.44,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-29,258.698,265.05,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-29,308.015,264.95,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-29,277.178,255.07,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-29,422.380,284.34,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-29,424.266,282.47,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-29,518.907,320.11,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-29,426.171,306.31,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-29,662.652,305.72,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-29,598.015,197.59,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-29,363.738,200.41,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-29,391.276,225.78,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-29,570.782,208.36,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-29,450.306,215.47,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-29,377.447,183.51,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-29,517.656,165.20,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-29,444.170,198.78,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-29,436.897,199.34,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-29,462.301,158.05,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-29,296.819,146.28,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-29,234.774,122.81,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-29,256.906,143.99,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-29,307.311,156.29,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-29,332.644,159.46,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-30,378.609,252.11,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-30,362.766,228.36,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-30,610.435,279.07,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-30,492.650,215.99,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-30,372.304,281.92,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-30,495.835,203.81,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-30,287.896,225.73,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-30,355.476,227.69,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-30,420.889,215.14,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-30,451.051,193.90,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-30,261.157,287.60,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-30,295.499,352.13,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-30,326.723,358.07,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-30,314.663,344.54,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-30,274.390,366.89,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-30,317.659,256.06,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-30,359.686,221.72,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-30,269.431,282.01,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-30,253.220,276.66,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-30,356.416,248.07,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-30,698.480,240.49,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-30,518.398,321.38,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-30,596.617,267.89,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-30,758.811,274.28,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-30,664.690,293.50,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-30,360.680,231.97,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-30,565.840,238.32,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-30,359.627,200.76,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-30,540.963,233.00,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-30,549.021,211.68,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-30,305.572,153.28,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-30,353.984,172.44,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-30,344.744,160.16,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-30,324.974,177.24,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-30,413.138,175.03,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-30,229.042,137.69,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-30,241.868,148.24,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-30,286.291,139.04,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-30,280.035,139.15,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-30,240.262,161.33,Synthetic sample data
+Tomato,Grade A,Badulla,2026-10-31,621.562,285.86,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-10-31,521.588,225.22,Synthetic sample data
+Tomato,Grade A,Kandy,2026-10-31,464.220,222.91,Synthetic sample data
+Tomato,Grade A,Colombo,2026-10-31,440.339,249.48,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-10-31,368.980,245.10,Synthetic sample data
+Tomato,Grade B,Badulla,2026-10-31,381.065,199.05,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-10-31,298.461,185.10,Synthetic sample data
+Tomato,Grade B,Kandy,2026-10-31,339.182,207.50,Synthetic sample data
+Tomato,Grade B,Colombo,2026-10-31,422.514,181.73,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-10-31,305.673,188.28,Synthetic sample data
+Carrot,Grade A,Badulla,2026-10-31,444.253,303.89,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-10-31,375.240,349.19,Synthetic sample data
+Carrot,Grade A,Kandy,2026-10-31,314.204,304.13,Synthetic sample data
+Carrot,Grade A,Colombo,2026-10-31,416.250,354.51,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-10-31,449.587,285.07,Synthetic sample data
+Carrot,Grade B,Badulla,2026-10-31,249.872,290.35,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-10-31,229.743,241.73,Synthetic sample data
+Carrot,Grade B,Kandy,2026-10-31,358.049,292.00,Synthetic sample data
+Carrot,Grade B,Colombo,2026-10-31,244.963,270.97,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-10-31,278.489,261.83,Synthetic sample data
+Potato,Grade A,Badulla,2026-10-31,507.273,269.59,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-10-31,713.938,271.01,Synthetic sample data
+Potato,Grade A,Kandy,2026-10-31,461.000,285.36,Synthetic sample data
+Potato,Grade A,Colombo,2026-10-31,633.202,283.83,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-10-31,665.417,284.21,Synthetic sample data
+Potato,Grade B,Badulla,2026-10-31,610.465,221.42,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-10-31,540.010,219.86,Synthetic sample data
+Potato,Grade B,Kandy,2026-10-31,419.903,236.96,Synthetic sample data
+Potato,Grade B,Colombo,2026-10-31,571.862,243.87,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-10-31,453.833,223.95,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-10-31,432.001,166.07,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-10-31,438.079,191.62,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-10-31,469.378,156.99,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-10-31,517.768,178.88,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-10-31,376.193,180.36,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-10-31,400.715,152.28,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-10-31,328.380,156.56,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-10-31,293.030,161.09,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-10-31,327.086,149.97,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-10-31,240.317,155.62,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-01,547.280,239.13,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-01,544.100,215.82,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-01,645.082,263.31,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-01,469.885,268.95,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-01,639.715,244.78,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-01,282.531,185.52,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-01,402.562,201.13,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-01,419.324,204.51,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-01,386.987,193.47,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-01,465.362,205.32,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-01,350.098,305.12,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-01,250.158,282.04,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-01,332.355,364.33,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-01,269.375,362.30,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-01,274.752,301.94,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-01,272.496,233.49,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-01,277.132,254.17,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-01,269.612,271.11,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-01,249.577,240.66,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-01,332.111,226.44,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-01,725.705,292.43,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-01,663.770,251.81,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-01,774.204,258.49,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-01,482.803,251.45,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-01,621.546,318.51,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-01,402.774,217.62,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-01,389.122,233.44,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-01,460.455,192.36,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-01,512.863,203.66,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-01,506.555,216.53,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-01,449.137,164.11,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-01,460.558,196.67,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-01,295.015,158.49,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-01,489.275,163.10,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-01,358.236,177.71,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-01,274.372,159.67,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-01,325.321,150.01,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-01,338.618,148.81,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-01,336.705,137.43,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-01,386.339,149.07,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-02,594.121,265.45,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-02,439.233,258.59,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-02,375.426,222.55,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-02,385.358,235.40,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-02,404.913,264.51,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-02,402.598,195.09,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-02,313.088,193.02,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-02,324.581,208.13,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-02,446.424,208.72,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-02,519.976,203.29,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-02,347.825,285.47,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-02,311.062,315.30,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-02,256.258,306.47,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-02,247.013,285.11,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-02,416.195,364.53,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-02,280.914,255.61,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-02,311.029,249.52,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-02,337.102,255.13,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-02,209.889,219.97,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-02,323.858,240.03,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-02,518.947,283.16,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-02,480.555,276.41,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-02,687.307,302.34,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-02,617.901,247.51,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-02,461.114,303.11,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-02,573.105,215.05,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-02,572.912,193.20,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-02,543.066,227.11,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-02,621.055,197.28,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-02,575.060,240.89,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-02,351.450,206.96,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-02,387.936,171.82,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-02,476.015,176.71,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-02,518.550,194.88,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-02,336.867,196.78,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-02,336.881,137.55,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-02,360.465,149.74,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-02,255.868,128.41,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-02,263.671,131.34,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-02,235.397,137.56,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-03,434.326,252.91,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-03,447.096,265.30,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-03,436.800,232.55,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-03,607.405,286.41,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-03,553.790,219.64,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-03,511.065,217.14,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-03,500.504,229.55,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-03,488.091,177.61,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-03,487.859,184.98,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-03,450.735,219.71,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-03,404.909,336.92,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-03,347.786,327.43,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-03,301.431,311.77,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-03,339.918,332.83,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-03,429.826,280.94,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-03,282.623,238.97,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-03,353.304,245.94,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-03,355.643,242.74,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-03,196.415,277.05,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-03,319.098,273.74,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-03,585.042,293.79,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-03,548.960,243.32,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-03,612.393,256.30,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-03,574.672,255.80,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-03,516.673,307.58,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-03,433.273,229.24,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-03,499.049,223.01,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-03,434.997,236.27,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-03,349.942,197.09,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-03,561.760,221.28,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-03,309.817,199.31,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-03,385.909,153.04,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-03,509.928,163.93,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-03,445.262,160.12,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-03,435.999,161.58,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-03,403.083,134.24,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-03,349.681,133.22,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-03,295.394,161.44,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-03,255.781,139.52,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-03,282.658,152.62,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-04,420.243,261.66,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-04,561.109,212.58,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-04,493.042,222.45,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-04,417.857,263.50,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-04,352.786,264.67,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-04,476.106,229.29,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-04,381.355,177.93,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-04,296.999,192.98,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-04,455.383,176.15,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-04,355.204,222.86,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-04,273.797,346.25,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-04,403.163,284.78,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-04,453.517,285.71,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-04,356.407,272.81,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-04,381.504,314.25,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-04,317.369,265.84,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-04,221.431,249.22,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-04,311.343,283.65,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-04,210.564,225.32,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-04,322.411,262.88,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-04,558.251,318.91,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-04,533.221,249.75,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-04,519.708,245.08,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-04,619.223,288.40,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-04,638.734,303.43,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-04,534.857,247.38,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-04,525.621,210.67,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-04,485.112,224.64,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-04,551.379,210.26,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-04,351.716,250.74,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-04,509.121,179.72,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-04,307.058,179.98,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-04,422.543,181.53,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-04,514.647,206.29,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-04,504.142,160.13,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-04,389.276,146.95,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-04,294.159,151.90,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-04,370.443,163.63,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-04,371.910,123.12,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-04,236.966,133.73,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-05,361.948,217.04,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-05,586.787,250.50,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-05,538.571,250.08,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-05,474.630,265.14,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-05,374.728,252.74,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-05,427.851,186.65,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-05,354.378,200.68,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-05,328.767,218.48,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-05,408.734,193.44,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-05,432.231,220.07,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-05,388.022,278.35,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-05,391.722,342.08,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-05,422.758,277.56,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-05,263.105,313.71,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-05,340.208,330.45,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-05,247.961,274.56,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-05,320.431,226.77,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-05,314.927,271.48,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-05,223.524,290.79,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-05,283.865,277.73,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-05,679.476,252.02,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-05,465.695,303.61,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-05,516.755,312.46,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-05,697.715,240.47,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-05,710.559,260.85,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-05,354.395,238.27,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-05,502.076,195.58,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-05,467.097,214.60,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-05,479.888,228.49,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-05,441.894,207.54,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-05,304.697,183.99,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-05,453.467,165.33,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-05,402.118,155.38,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-05,487.103,166.21,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-05,393.224,173.68,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-05,252.816,162.63,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-05,388.637,146.28,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-05,399.478,154.40,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-05,304.519,136.30,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-05,303.921,153.52,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-06,431.377,218.34,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-06,461.842,250.15,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-06,620.582,225.95,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-06,591.301,286.11,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-06,636.224,217.67,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-06,391.623,186.94,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-06,482.763,189.64,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-06,412.742,170.48,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-06,328.161,203.83,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-06,352.938,207.36,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-06,342.425,328.80,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-06,348.606,346.17,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-06,286.039,358.44,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-06,404.701,295.53,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-06,246.339,311.36,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-06,235.144,244.21,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-06,337.048,284.97,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-06,355.766,217.71,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-06,306.427,282.80,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-06,318.172,225.58,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-06,610.733,258.01,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-06,597.130,243.03,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-06,778.905,297.78,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-06,453.490,315.39,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-06,743.023,281.66,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-06,537.844,215.43,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-06,616.672,196.11,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-06,363.526,199.37,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-06,572.149,195.43,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-06,499.532,219.63,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-06,511.412,165.79,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-06,342.638,170.01,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-06,472.196,190.84,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-06,456.485,170.18,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-06,345.269,157.03,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-06,262.921,156.09,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-06,336.264,129.11,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-06,255.560,142.53,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-06,302.050,145.55,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-06,409.210,131.37,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-07,442.492,232.38,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-07,385.974,224.32,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-07,555.816,274.48,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-07,559.063,215.52,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-07,600.777,237.08,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-07,301.891,184.89,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-07,365.378,200.81,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-07,442.524,185.61,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-07,517.762,171.86,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-07,377.054,197.13,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-07,402.096,295.99,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-07,342.029,349.17,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-07,274.357,273.15,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-07,419.378,366.33,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-07,272.450,351.07,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-07,258.536,266.01,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-07,304.307,262.32,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-07,239.482,280.02,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-07,199.662,222.55,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-07,347.619,251.66,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-07,466.365,314.03,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-07,718.568,265.85,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-07,435.371,276.72,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-07,480.476,286.21,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-07,715.807,271.18,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-07,344.491,236.31,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-07,385.768,204.83,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-07,389.900,209.21,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-07,590.426,192.73,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-07,514.323,206.92,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-07,350.825,175.25,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-07,412.165,156.29,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-07,347.146,160.41,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-07,327.870,200.77,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-07,406.195,187.06,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-07,378.016,156.74,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-07,413.965,156.18,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-07,292.950,145.92,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-07,317.058,161.83,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-07,320.460,139.18,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-08,403.945,236.42,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-08,415.706,279.68,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-08,583.561,216.89,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-08,647.459,252.21,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-08,580.053,287.47,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-08,513.755,176.01,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-08,437.647,185.99,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-08,475.908,225.04,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-08,293.418,229.78,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-08,332.659,220.79,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-08,412.452,306.06,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-08,421.237,353.14,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-08,281.981,328.88,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-08,414.304,338.97,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-08,436.936,274.71,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-08,313.694,290.37,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-08,290.686,260.85,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-08,227.623,293.48,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-08,344.113,255.40,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-08,247.921,255.27,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-08,452.493,257.54,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-08,498.771,282.22,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-08,420.246,315.10,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-08,492.527,248.96,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-08,678.098,315.18,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-08,579.154,212.15,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-08,342.311,229.82,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-08,600.161,242.44,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-08,579.786,248.24,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-08,612.641,215.51,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-08,506.062,174.36,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-08,304.248,169.30,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-08,312.748,161.51,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-08,507.686,195.76,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-08,510.559,188.06,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-08,257.447,164.25,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-08,357.164,162.53,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-08,375.102,132.04,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-08,337.078,129.98,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-08,282.910,152.14,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-09,388.205,267.16,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-09,634.636,283.65,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-09,467.480,287.07,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-09,639.555,214.93,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-09,530.717,281.58,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-09,512.208,183.25,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-09,415.732,226.20,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-09,313.754,214.72,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-09,337.119,228.94,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-09,320.293,223.12,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-09,263.632,340.06,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-09,379.212,357.12,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-09,338.792,297.46,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-09,297.404,278.51,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-09,298.898,282.37,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-09,196.215,247.24,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-09,319.074,292.03,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-09,344.605,255.47,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-09,259.624,259.53,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-09,213.040,254.42,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-09,731.058,292.68,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-09,667.378,251.66,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-09,446.535,309.04,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-09,526.167,264.77,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-09,762.598,244.23,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-09,384.990,215.63,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-09,546.812,227.16,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-09,594.660,196.66,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-09,507.081,231.64,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-09,475.028,192.48,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-09,506.186,161.91,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-09,493.541,161.48,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-09,304.302,164.10,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-09,325.596,190.65,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-09,453.289,192.42,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-09,274.931,134.56,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-09,269.609,124.54,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-09,333.780,158.68,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-09,253.489,137.99,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-09,306.100,135.12,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-10,548.606,257.52,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-10,409.902,214.43,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-10,401.250,234.39,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-10,374.581,275.78,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-10,442.506,242.31,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-10,397.383,209.66,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-10,301.873,202.65,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-10,324.371,223.13,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-10,368.656,196.75,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-10,343.191,197.90,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-10,292.511,297.78,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-10,257.944,344.21,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-10,385.168,280.23,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-10,317.196,323.98,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-10,448.848,328.61,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-10,289.005,282.17,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-10,333.492,249.75,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-10,285.966,284.18,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-10,275.770,285.31,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-10,276.012,223.66,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-10,745.000,298.00,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-10,600.757,313.64,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-10,708.162,294.91,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-10,643.298,248.10,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-10,692.588,252.52,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-10,619.498,255.73,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-10,568.837,198.88,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-10,457.932,256.81,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-10,461.393,257.42,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-10,516.641,246.45,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-10,341.893,202.18,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-10,499.402,156.62,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-10,373.144,174.46,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-10,358.270,167.91,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-10,389.958,200.17,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-10,375.018,149.32,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-10,324.332,140.53,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-10,303.573,128.80,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-10,336.883,155.16,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-10,404.413,162.36,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-11,518.805,220.07,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-11,435.828,252.67,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-11,453.161,243.32,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-11,464.913,248.92,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-11,532.689,215.31,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-11,346.099,178.63,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-11,426.077,211.62,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-11,289.308,223.37,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-11,359.559,184.25,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-11,458.980,225.25,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-11,433.377,273.94,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-11,416.651,301.09,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-11,303.873,319.20,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-11,391.198,281.43,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-11,427.469,284.90,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-11,359.669,251.63,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-11,334.738,238.29,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-11,266.018,267.18,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-11,227.573,233.83,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-11,334.427,274.50,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-11,693.418,310.84,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-11,715.566,281.28,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-11,477.230,264.13,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-11,602.446,249.39,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-11,726.466,311.86,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-11,344.337,203.35,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-11,575.884,246.64,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-11,407.853,221.07,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-11,600.393,237.75,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-11,414.906,245.74,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-11,401.230,187.31,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-11,309.729,154.65,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-11,369.392,185.08,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-11,322.620,200.01,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-11,420.851,171.89,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-11,255.395,161.04,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-11,367.801,152.16,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-11,278.733,139.10,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-11,255.278,147.12,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-11,409.264,159.43,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-12,544.214,263.33,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-12,430.725,243.21,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-12,356.016,271.02,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-12,580.272,213.17,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-12,623.455,261.05,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-12,424.274,170.51,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-12,340.574,218.31,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-12,353.310,228.02,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-12,434.258,195.43,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-12,370.354,190.92,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-12,297.920,316.80,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-12,387.211,351.13,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-12,328.402,281.82,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-12,352.418,335.59,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-12,422.090,307.93,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-12,304.753,264.38,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-12,246.144,225.90,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-12,206.725,293.51,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-12,303.620,283.76,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-12,239.873,272.21,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-12,741.255,263.10,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-12,473.975,302.30,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-12,743.887,305.66,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-12,708.851,288.40,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-12,657.791,295.18,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-12,543.730,234.44,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-12,623.271,207.83,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-12,456.547,216.49,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-12,346.172,237.98,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-12,500.748,203.16,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-12,454.372,165.01,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-12,408.312,195.38,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-12,497.566,189.28,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-12,401.756,198.65,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-12,481.753,200.33,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-12,258.778,126.62,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-12,248.565,133.57,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-12,379.202,155.36,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-12,259.149,151.76,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-12,288.441,126.26,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-13,456.585,268.32,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-13,442.126,271.61,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-13,449.395,232.04,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-13,438.215,276.34,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-13,491.161,277.48,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-13,420.058,226.66,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-13,297.092,223.37,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-13,400.115,222.05,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-13,371.601,187.90,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-13,292.975,221.25,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-13,273.847,291.23,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-13,330.930,326.66,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-13,435.390,315.93,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-13,311.441,340.70,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-13,408.578,318.81,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-13,302.014,231.18,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-13,302.596,217.96,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-13,241.953,276.06,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-13,224.326,276.31,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-13,278.249,276.24,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-13,451.695,289.62,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-13,648.056,271.89,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-13,767.518,270.20,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-13,433.581,254.75,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-13,554.317,239.18,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-13,428.797,246.39,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-13,390.886,235.88,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-13,516.486,207.12,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-13,535.735,213.54,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-13,373.132,216.17,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-13,421.281,162.02,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-13,477.723,169.10,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-13,349.799,192.30,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-13,423.129,171.24,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-13,493.114,206.76,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-13,289.805,161.34,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-13,292.976,130.54,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-13,406.032,162.07,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-13,301.451,132.27,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-13,363.616,128.07,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-14,570.223,256.73,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-14,400.695,239.99,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-14,545.162,215.30,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-14,612.963,231.68,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-14,510.420,216.14,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-14,518.723,209.72,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-14,436.856,171.18,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-14,445.540,195.01,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-14,371.261,202.84,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-14,393.855,179.19,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-14,390.990,332.51,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-14,308.234,335.52,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-14,384.121,297.92,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-14,372.183,285.17,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-14,419.437,282.07,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-14,316.753,226.64,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-14,215.154,225.76,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-14,229.373,232.94,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-14,240.183,257.78,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-14,229.881,271.62,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-14,526.326,241.31,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-14,598.688,255.45,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-14,755.925,265.77,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-14,420.986,294.42,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-14,746.477,308.16,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-14,528.678,200.42,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-14,361.944,224.79,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-14,544.386,197.21,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-14,409.697,205.93,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-14,620.736,210.29,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-14,391.427,158.39,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-14,321.928,155.13,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-14,349.736,196.29,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-14,355.050,192.88,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-14,302.800,193.94,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-14,232.811,159.21,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-14,351.364,129.77,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-14,292.645,141.31,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-14,343.387,160.35,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-14,241.847,157.61,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-15,404.861,242.56,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-15,638.693,232.89,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-15,465.715,276.30,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-15,589.970,261.16,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-15,589.073,220.98,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-15,447.081,173.52,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-15,506.192,179.56,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-15,379.847,205.45,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-15,472.544,210.70,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-15,323.503,192.79,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-15,320.306,274.77,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-15,388.737,352.50,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-15,449.423,284.54,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-15,438.284,282.84,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-15,331.370,276.41,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-15,239.951,241.73,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-15,314.367,269.66,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-15,324.945,261.89,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-15,290.922,292.70,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-15,308.534,243.58,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-15,608.317,296.85,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-15,454.287,293.58,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-15,509.488,267.04,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-15,663.466,270.33,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-15,722.052,284.90,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-15,620.484,194.07,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-15,521.299,200.95,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-15,580.468,247.65,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-15,586.392,195.43,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-15,477.595,206.59,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-15,512.835,155.72,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-15,333.450,187.74,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-15,376.786,165.69,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-15,390.183,196.27,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-15,387.544,199.26,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-15,309.837,127.53,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-15,319.496,150.63,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-15,243.708,140.21,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-15,330.969,122.41,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-15,241.452,148.50,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-16,535.720,235.34,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-16,502.501,228.01,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-16,551.442,283.78,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-16,459.003,216.57,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-16,416.875,246.58,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-16,414.436,207.19,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-16,393.552,209.43,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-16,451.819,176.84,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-16,462.237,183.30,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-16,361.926,219.79,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-16,447.531,300.03,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-16,354.617,339.40,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-16,254.613,287.76,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-16,274.494,340.82,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-16,396.527,282.27,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-16,298.623,232.00,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-16,352.276,247.77,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-16,272.784,277.61,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-16,316.420,225.88,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-16,265.631,288.76,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-16,721.488,287.46,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-16,697.972,275.84,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-16,657.044,318.32,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-16,468.469,279.90,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-16,610.931,242.08,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-16,605.369,246.77,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-16,475.084,224.56,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-16,601.295,202.31,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-16,502.624,239.49,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-16,372.974,216.43,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-16,424.131,200.67,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-16,400.986,173.77,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-16,515.080,202.46,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-16,462.970,167.77,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-16,511.262,205.41,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-16,310.946,128.16,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-16,303.247,152.64,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-16,367.698,135.31,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-16,358.687,159.58,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-16,360.680,162.81,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-17,539.775,227.57,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-17,537.250,234.29,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-17,453.588,262.93,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-17,644.401,261.26,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-17,637.498,250.29,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-17,446.635,189.34,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-17,307.697,191.13,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-17,395.289,204.24,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-17,440.118,195.05,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-17,459.488,220.48,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-17,305.045,353.34,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-17,414.744,322.18,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-17,250.307,285.95,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-17,385.753,291.19,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-17,402.539,287.45,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-17,244.151,236.84,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-17,337.016,270.64,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-17,245.584,275.48,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-17,201.427,280.12,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-17,213.217,284.27,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-17,686.217,310.65,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-17,687.269,285.15,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-17,505.534,303.88,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-17,707.576,262.16,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-17,659.218,315.82,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-17,447.616,254.69,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-17,617.037,211.41,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-17,495.012,191.27,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-17,408.386,232.10,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-17,560.906,248.87,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-17,479.196,202.22,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-17,449.111,187.97,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-17,461.226,182.52,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-17,424.813,194.91,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-17,511.430,168.89,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-17,258.066,151.89,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-17,259.900,129.91,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-17,322.659,138.69,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-17,306.274,146.45,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-17,248.973,147.63,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-18,426.505,237.29,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-18,562.907,224.11,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-18,396.111,236.70,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-18,365.257,282.43,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-18,534.683,262.14,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-18,397.732,204.36,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-18,365.941,217.04,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-18,356.286,183.20,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-18,324.129,174.09,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-18,401.234,194.96,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-18,357.778,280.83,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-18,291.452,292.48,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-18,314.696,306.64,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-18,290.874,344.25,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-18,356.405,367.68,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-18,334.380,292.95,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-18,197.479,268.97,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-18,270.872,287.07,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-18,299.102,265.30,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-18,357.095,270.02,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-18,535.537,314.94,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-18,760.196,270.41,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-18,614.485,261.76,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-18,748.081,307.06,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-18,554.985,305.44,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-18,464.320,193.35,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-18,594.705,203.34,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-18,484.002,254.12,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-18,384.210,254.66,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-18,490.937,190.89,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-18,295.713,189.20,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-18,465.660,199.71,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-18,381.810,158.61,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-18,409.061,190.95,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-18,514.294,194.86,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-18,348.140,163.00,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-18,367.403,129.04,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-18,312.171,136.73,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-18,240.804,124.74,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-18,376.489,146.51,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-19,522.489,229.57,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-19,427.594,241.60,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-19,539.065,244.98,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-19,355.067,263.00,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-19,510.450,260.61,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-19,428.404,215.36,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-19,420.546,212.05,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-19,297.421,225.68,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-19,305.473,217.21,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-19,352.324,175.19,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-19,405.708,314.02,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-19,327.974,335.43,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-19,344.537,323.21,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-19,273.640,309.54,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-19,412.472,324.39,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-19,357.303,228.67,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-19,309.785,287.81,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-19,329.563,273.61,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-19,258.686,290.52,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-19,288.992,260.23,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-19,464.365,238.42,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-19,634.796,283.12,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-19,760.913,263.59,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-19,689.387,313.90,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-19,543.787,272.66,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-19,522.028,224.84,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-19,382.355,205.24,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-19,576.408,203.46,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-19,388.231,244.14,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-19,581.448,247.61,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-19,503.769,206.69,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-19,390.704,182.68,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-19,349.757,156.64,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-19,303.569,192.18,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-19,396.926,170.87,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-19,248.617,150.72,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-19,243.209,149.16,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-19,396.823,136.13,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-19,310.524,149.03,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-19,282.690,147.64,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-20,519.666,239.84,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-20,444.900,244.62,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-20,351.450,230.96,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-20,416.458,267.99,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-20,480.837,275.51,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-20,312.233,213.98,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-20,490.693,197.77,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-20,366.098,188.33,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-20,412.401,180.55,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-20,425.591,220.51,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-20,425.330,285.44,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-20,358.110,297.27,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-20,431.131,279.34,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-20,260.834,273.79,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-20,351.507,274.99,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-20,293.758,248.71,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-20,295.126,287.20,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-20,288.668,259.34,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-20,363.786,253.86,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-20,326.233,245.69,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-20,500.390,302.86,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-20,683.962,262.44,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-20,587.292,280.87,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-20,562.843,280.18,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-20,658.564,309.23,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-20,568.284,231.66,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-20,383.763,224.95,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-20,464.511,202.44,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-20,609.229,234.71,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-20,614.708,239.85,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-20,396.041,172.37,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-20,332.517,179.33,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-20,295.087,172.95,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-20,290.274,164.17,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-20,497.854,172.51,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-20,314.177,142.04,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-20,232.916,164.76,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-20,286.222,152.80,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-20,324.104,158.24,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-20,384.295,133.78,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-21,513.305,225.54,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-21,546.103,239.90,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-21,546.001,275.16,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-21,504.999,240.72,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-21,622.173,251.23,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-21,364.696,222.06,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-21,396.847,198.93,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-21,425.011,200.11,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-21,313.352,179.94,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-21,298.501,208.61,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-21,289.419,289.94,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-21,321.067,340.86,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-21,269.849,294.11,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-21,415.346,341.14,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-21,346.118,317.97,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-21,231.398,229.98,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-21,336.005,219.32,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-21,203.248,261.64,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-21,223.070,265.95,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-21,202.584,261.55,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-21,440.128,259.69,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-21,484.814,318.49,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-21,635.769,285.34,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-21,426.703,298.44,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-21,658.228,261.81,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-21,360.696,220.59,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-21,621.919,248.68,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-21,385.123,246.20,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-21,509.042,243.80,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-21,572.291,202.62,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-21,438.316,167.28,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-21,453.805,171.50,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-21,388.833,184.89,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-21,335.155,173.81,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-21,306.057,163.93,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-21,389.042,144.19,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-21,304.601,128.86,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-21,242.489,142.96,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-21,342.032,124.09,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-21,374.503,144.14,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-22,385.255,248.67,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-22,389.099,257.76,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-22,598.257,279.77,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-22,582.461,261.19,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-22,506.613,240.28,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-22,290.425,201.79,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-22,335.077,218.14,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-22,469.493,192.87,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-22,421.372,214.48,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-22,462.769,211.80,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-22,265.521,284.85,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-22,345.200,294.32,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-22,425.401,299.19,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-22,429.121,311.23,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-22,284.694,340.08,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-22,328.623,261.99,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-22,215.795,218.15,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-22,305.964,270.42,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-22,249.071,245.42,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-22,222.003,267.64,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-22,511.308,309.82,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-22,572.482,268.71,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-22,519.202,295.17,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-22,691.790,272.71,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-22,702.164,278.53,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-22,442.621,227.69,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-22,409.088,211.01,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-22,435.175,237.81,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-22,547.905,247.86,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-22,525.873,240.65,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-22,387.183,190.76,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-22,318.831,164.58,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-22,376.135,171.28,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-22,412.138,190.64,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-22,449.630,161.68,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-22,409.197,122.63,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-22,241.489,128.68,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-22,401.765,141.21,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-22,236.303,131.98,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-22,239.368,124.03,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-23,465.298,286.33,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-23,534.190,251.58,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-23,563.482,257.31,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-23,633.715,274.02,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-23,542.087,245.42,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-23,328.410,209.41,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-23,472.938,187.16,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-23,288.066,205.97,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-23,403.795,183.90,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-23,320.676,172.16,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-23,295.244,272.03,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-23,278.063,367.69,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-23,408.731,305.90,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-23,327.980,328.26,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-23,353.726,342.74,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-23,207.528,224.52,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-23,243.795,281.33,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-23,349.722,244.33,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-23,357.832,238.84,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-23,297.869,232.54,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-23,754.697,286.29,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-23,513.999,272.20,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-23,458.327,244.08,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-23,525.931,317.55,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-23,709.059,318.36,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-23,588.321,245.04,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-23,501.569,237.05,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-23,614.224,228.24,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-23,557.751,241.30,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-23,612.837,221.23,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-23,390.573,184.69,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-23,286.564,159.28,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-23,296.213,187.22,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-23,518.608,189.55,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-23,335.183,170.05,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-23,407.446,144.71,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-23,225.867,158.35,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-23,271.665,126.42,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-23,353.350,157.87,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-23,238.598,162.64,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-24,492.967,239.02,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-24,618.295,232.68,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-24,634.135,263.73,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-24,622.978,249.92,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-24,409.900,267.66,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-24,489.458,182.41,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-24,328.664,184.98,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-24,428.463,179.36,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-24,305.605,225.21,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-24,442.195,209.81,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-24,373.904,345.37,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-24,358.710,276.06,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-24,346.281,331.58,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-24,348.391,366.59,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-24,433.370,355.40,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-24,278.455,293.20,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-24,349.889,239.12,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-24,233.312,261.89,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-24,205.097,278.98,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-24,276.358,259.13,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-24,600.891,271.07,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-24,667.082,252.68,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-24,771.543,296.65,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-24,585.625,295.89,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-24,424.255,255.70,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-24,503.330,212.27,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-24,512.480,207.85,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-24,493.986,206.34,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-24,471.747,231.60,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-24,441.386,223.92,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-24,330.528,190.84,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-24,369.354,199.13,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-24,347.111,162.71,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-24,311.473,184.10,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-24,334.856,158.39,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-24,275.830,132.59,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-24,306.986,138.85,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-24,252.002,163.84,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-24,252.713,157.20,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-24,257.909,143.98,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-25,648.669,276.20,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-25,505.102,266.54,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-25,585.600,235.00,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-25,518.642,255.09,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-25,469.521,264.29,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-25,294.409,218.83,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-25,394.369,207.79,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-25,387.965,190.08,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-25,366.631,203.62,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-25,503.643,185.46,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-25,249.165,283.64,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-25,427.147,364.46,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-25,286.781,327.29,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-25,381.317,288.76,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-25,408.865,306.09,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-25,309.096,255.04,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-25,319.736,285.92,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-25,260.020,239.61,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-25,302.128,228.72,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-25,224.153,279.63,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-25,541.460,291.03,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-25,625.790,309.31,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-25,445.684,251.61,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-25,502.158,264.62,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-25,524.888,260.47,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-25,521.658,208.63,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-25,464.131,248.38,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-25,440.591,229.84,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-25,614.071,218.22,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-25,388.959,191.95,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-25,454.665,188.75,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-25,505.705,190.84,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-25,299.216,162.01,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-25,304.722,156.44,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-25,490.886,182.62,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-25,229.062,139.55,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-25,370.879,126.00,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-25,274.391,129.11,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-25,349.728,160.65,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-25,283.399,133.09,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-26,435.253,259.49,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-26,389.383,275.39,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-26,358.571,262.27,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-26,608.111,236.89,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-26,492.846,285.62,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-26,409.740,186.34,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-26,386.763,228.17,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-26,447.429,180.62,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-26,423.420,207.86,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-26,432.604,203.84,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-26,354.927,333.39,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-26,310.029,305.33,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-26,358.330,349.25,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-26,337.791,307.12,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-26,299.559,301.14,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-26,196.016,280.22,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-26,338.455,244.01,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-26,274.825,218.24,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-26,350.911,290.33,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-26,276.147,218.30,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-26,574.957,262.61,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-26,503.238,238.61,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-26,554.512,272.59,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-26,621.800,271.16,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-26,478.777,299.92,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-26,448.240,215.83,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-26,411.738,218.77,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-26,404.994,241.78,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-26,598.067,244.67,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-26,533.176,209.53,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-26,458.302,196.68,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-26,379.097,199.09,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-26,323.778,168.64,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-26,432.854,186.36,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-26,345.312,186.63,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-26,260.056,123.24,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-26,233.529,145.51,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-26,259.700,126.82,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-26,275.685,153.30,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-26,363.605,132.46,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-27,395.205,249.52,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-27,452.574,235.87,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-27,589.839,287.35,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-27,489.105,271.86,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-27,449.075,275.77,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-27,508.395,173.36,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-27,466.157,174.28,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-27,392.835,181.53,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-27,481.969,219.04,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-27,478.780,177.32,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-27,406.311,295.90,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-27,406.957,314.52,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-27,399.900,275.22,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-27,341.775,346.02,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-27,354.439,366.28,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-27,275.435,269.93,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-27,248.434,242.41,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-27,301.700,220.84,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-27,353.487,257.61,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-27,238.557,266.64,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-27,491.541,312.55,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-27,730.917,256.29,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-27,460.654,291.16,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-27,536.825,252.06,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-27,519.396,248.05,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-27,563.273,191.00,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-27,348.094,243.05,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-27,472.878,230.47,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-27,442.963,196.41,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-27,381.417,196.54,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-27,428.475,203.27,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-27,519.274,186.76,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-27,294.346,187.81,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-27,448.319,195.74,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-27,310.199,165.56,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-27,412.482,156.47,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-27,369.286,157.20,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-27,308.234,130.74,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-27,356.336,137.87,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-27,249.869,161.22,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-28,495.591,245.31,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-28,438.414,264.78,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-28,406.933,226.50,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-28,454.299,267.43,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-28,432.597,274.85,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-28,499.474,203.27,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-28,296.530,179.30,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-28,350.961,185.80,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-28,368.107,170.04,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-28,433.126,192.74,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-28,283.962,273.80,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-28,424.934,346.50,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-28,295.145,341.22,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-28,383.241,323.74,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-28,326.373,322.31,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-28,279.588,259.95,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-28,298.991,242.38,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-28,303.672,226.08,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-28,283.898,222.72,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-28,336.312,227.57,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-28,734.457,254.97,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-28,594.733,246.30,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-28,625.564,308.25,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-28,656.852,282.17,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-28,672.473,259.50,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-28,441.510,231.12,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-28,356.412,252.91,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-28,396.117,223.42,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-28,592.253,195.77,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-28,566.694,194.48,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-28,413.925,203.67,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-28,379.829,172.93,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-28,450.024,197.48,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-28,343.796,155.20,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-28,296.893,169.41,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-28,405.364,163.90,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-28,242.647,153.73,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-28,326.079,130.58,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-28,325.029,133.15,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-28,344.062,130.13,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-29,574.758,243.64,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-29,381.654,260.40,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-29,457.389,246.90,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-29,549.573,278.71,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-29,400.043,226.03,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-29,376.374,190.25,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-29,317.962,229.91,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-29,386.323,191.14,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-29,355.637,229.49,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-29,357.917,192.30,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-29,405.479,313.34,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-29,397.432,330.41,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-29,363.260,292.54,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-29,405.799,360.91,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-29,298.359,364.32,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-29,271.180,248.10,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-29,318.021,293.09,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-29,296.088,257.35,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-29,362.893,240.78,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-29,246.456,234.64,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-29,728.059,239.82,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-29,715.898,295.94,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-29,519.345,284.51,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-29,620.276,315.78,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-29,475.697,241.17,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-29,438.429,199.70,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-29,441.720,229.52,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-29,403.102,244.90,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-29,362.469,217.27,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-29,600.350,239.74,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-29,453.659,195.82,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-29,321.497,197.59,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-29,445.503,184.12,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-29,497.837,185.14,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-29,352.094,192.46,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-29,334.646,125.79,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-29,234.737,155.70,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-29,290.803,157.70,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-29,303.972,159.89,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-29,390.999,132.19,Synthetic sample data
+Tomato,Grade A,Badulla,2026-11-30,545.834,257.67,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-11-30,353.430,270.81,Synthetic sample data
+Tomato,Grade A,Kandy,2026-11-30,464.746,235.36,Synthetic sample data
+Tomato,Grade A,Colombo,2026-11-30,362.355,252.99,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-11-30,394.874,250.18,Synthetic sample data
+Tomato,Grade B,Badulla,2026-11-30,332.991,173.03,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-11-30,455.579,193.57,Synthetic sample data
+Tomato,Grade B,Kandy,2026-11-30,386.948,205.71,Synthetic sample data
+Tomato,Grade B,Colombo,2026-11-30,401.135,183.33,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-11-30,349.548,193.66,Synthetic sample data
+Carrot,Grade A,Badulla,2026-11-30,272.760,279.92,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-11-30,365.003,276.73,Synthetic sample data
+Carrot,Grade A,Kandy,2026-11-30,328.830,280.17,Synthetic sample data
+Carrot,Grade A,Colombo,2026-11-30,350.383,346.29,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-11-30,272.379,284.95,Synthetic sample data
+Carrot,Grade B,Badulla,2026-11-30,289.962,255.07,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-11-30,305.578,232.66,Synthetic sample data
+Carrot,Grade B,Kandy,2026-11-30,299.487,274.10,Synthetic sample data
+Carrot,Grade B,Colombo,2026-11-30,237.369,223.10,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-11-30,326.498,242.44,Synthetic sample data
+Potato,Grade A,Badulla,2026-11-30,752.690,245.53,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-11-30,661.829,273.58,Synthetic sample data
+Potato,Grade A,Kandy,2026-11-30,545.391,264.94,Synthetic sample data
+Potato,Grade A,Colombo,2026-11-30,633.796,240.03,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-11-30,529.735,320.96,Synthetic sample data
+Potato,Grade B,Badulla,2026-11-30,513.472,256.94,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-11-30,463.357,200.20,Synthetic sample data
+Potato,Grade B,Kandy,2026-11-30,348.925,245.38,Synthetic sample data
+Potato,Grade B,Colombo,2026-11-30,393.509,215.52,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-11-30,554.227,247.71,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-11-30,306.969,155.95,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-11-30,507.746,203.04,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-11-30,488.501,197.29,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-11-30,283.296,190.46,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-11-30,306.707,177.30,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-11-30,228.368,131.43,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-11-30,327.297,131.20,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-11-30,324.467,133.57,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-11-30,316.741,153.93,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-11-30,251.139,152.59,Synthetic sample data
+Tomato,Grade A,Badulla,2026-12-01,355.517,256.23,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-12-01,549.059,215.76,Synthetic sample data
+Tomato,Grade A,Kandy,2026-12-01,401.096,233.80,Synthetic sample data
+Tomato,Grade A,Colombo,2026-12-01,586.757,258.85,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-12-01,365.926,261.61,Synthetic sample data
+Tomato,Grade B,Badulla,2026-12-01,282.000,193.32,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-12-01,345.114,221.12,Synthetic sample data
+Tomato,Grade B,Kandy,2026-12-01,438.424,221.86,Synthetic sample data
+Tomato,Grade B,Colombo,2026-12-01,284.579,222.04,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-12-01,435.859,183.87,Synthetic sample data
+Carrot,Grade A,Badulla,2026-12-01,324.947,365.75,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-12-01,265.917,302.28,Synthetic sample data
+Carrot,Grade A,Kandy,2026-12-01,427.022,323.03,Synthetic sample data
+Carrot,Grade A,Colombo,2026-12-01,284.148,320.06,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-12-01,341.177,360.93,Synthetic sample data
+Carrot,Grade B,Badulla,2026-12-01,199.610,236.60,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-12-01,284.942,243.22,Synthetic sample data
+Carrot,Grade B,Kandy,2026-12-01,262.091,229.66,Synthetic sample data
+Carrot,Grade B,Colombo,2026-12-01,254.259,244.63,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-12-01,301.039,235.74,Synthetic sample data
+Potato,Grade A,Badulla,2026-12-01,772.168,280.11,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-12-01,712.281,290.57,Synthetic sample data
+Potato,Grade A,Kandy,2026-12-01,736.324,312.79,Synthetic sample data
+Potato,Grade A,Colombo,2026-12-01,713.349,240.48,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-12-01,619.778,261.54,Synthetic sample data
+Potato,Grade B,Badulla,2026-12-01,379.692,250.69,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-12-01,525.196,196.30,Synthetic sample data
+Potato,Grade B,Kandy,2026-12-01,446.076,254.95,Synthetic sample data
+Potato,Grade B,Colombo,2026-12-01,512.385,232.44,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-12-01,401.499,206.55,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-12-01,316.660,205.41,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-12-01,498.336,170.78,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-12-01,410.136,164.16,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-12-01,313.258,182.23,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-12-01,472.025,199.58,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-12-01,283.328,152.86,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-12-01,324.571,128.24,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-12-01,415.172,164.55,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-12-01,251.869,162.71,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-12-01,400.086,136.12,Synthetic sample data
+Tomato,Grade A,Badulla,2026-12-02,517.202,283.65,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-12-02,385.516,236.32,Synthetic sample data
+Tomato,Grade A,Kandy,2026-12-02,613.891,267.03,Synthetic sample data
+Tomato,Grade A,Colombo,2026-12-02,579.631,278.51,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-12-02,474.212,243.34,Synthetic sample data
+Tomato,Grade B,Badulla,2026-12-02,386.321,226.03,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-12-02,494.591,226.00,Synthetic sample data
+Tomato,Grade B,Kandy,2026-12-02,345.711,216.75,Synthetic sample data
+Tomato,Grade B,Colombo,2026-12-02,305.625,181.08,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-12-02,462.987,206.72,Synthetic sample data
+Carrot,Grade A,Badulla,2026-12-02,301.041,326.44,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-12-02,293.491,294.29,Synthetic sample data
+Carrot,Grade A,Kandy,2026-12-02,389.349,306.49,Synthetic sample data
+Carrot,Grade A,Colombo,2026-12-02,389.510,317.75,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-12-02,350.488,330.05,Synthetic sample data
+Carrot,Grade B,Badulla,2026-12-02,315.619,246.32,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-12-02,339.158,255.34,Synthetic sample data
+Carrot,Grade B,Kandy,2026-12-02,219.102,232.44,Synthetic sample data
+Carrot,Grade B,Colombo,2026-12-02,201.415,276.32,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-12-02,198.522,238.33,Synthetic sample data
+Potato,Grade A,Badulla,2026-12-02,568.696,300.36,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-12-02,775.768,301.65,Synthetic sample data
+Potato,Grade A,Kandy,2026-12-02,443.809,315.88,Synthetic sample data
+Potato,Grade A,Colombo,2026-12-02,774.826,310.84,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-12-02,596.379,265.29,Synthetic sample data
+Potato,Grade B,Badulla,2026-12-02,467.773,206.98,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-12-02,452.602,193.21,Synthetic sample data
+Potato,Grade B,Kandy,2026-12-02,547.776,215.96,Synthetic sample data
+Potato,Grade B,Colombo,2026-12-02,426.114,231.49,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-12-02,549.831,230.30,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-12-02,406.055,200.29,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-12-02,468.861,181.12,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-12-02,388.386,197.66,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-12-02,290.180,206.78,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-12-02,404.489,174.36,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-12-02,365.153,146.49,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-12-02,323.096,149.64,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-12-02,233.465,134.98,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-12-02,300.424,135.56,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-12-02,382.903,142.33,Synthetic sample data
+Tomato,Grade A,Badulla,2026-12-03,476.739,258.49,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-12-03,366.364,251.27,Synthetic sample data
+Tomato,Grade A,Kandy,2026-12-03,392.672,274.74,Synthetic sample data
+Tomato,Grade A,Colombo,2026-12-03,485.509,266.70,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-12-03,383.951,270.90,Synthetic sample data
+Tomato,Grade B,Badulla,2026-12-03,505.082,211.77,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-12-03,312.474,194.81,Synthetic sample data
+Tomato,Grade B,Kandy,2026-12-03,388.213,180.73,Synthetic sample data
+Tomato,Grade B,Colombo,2026-12-03,421.676,212.76,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-12-03,328.464,197.28,Synthetic sample data
+Carrot,Grade A,Badulla,2026-12-03,297.517,338.40,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-12-03,435.504,348.46,Synthetic sample data
+Carrot,Grade A,Kandy,2026-12-03,395.859,283.86,Synthetic sample data
+Carrot,Grade A,Colombo,2026-12-03,268.975,315.14,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-12-03,321.218,322.29,Synthetic sample data
+Carrot,Grade B,Badulla,2026-12-03,260.527,278.35,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-12-03,281.960,290.54,Synthetic sample data
+Carrot,Grade B,Kandy,2026-12-03,259.618,246.83,Synthetic sample data
+Carrot,Grade B,Colombo,2026-12-03,325.068,287.66,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-12-03,291.003,268.25,Synthetic sample data
+Potato,Grade A,Badulla,2026-12-03,474.032,310.98,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-12-03,484.392,297.81,Synthetic sample data
+Potato,Grade A,Kandy,2026-12-03,571.049,264.00,Synthetic sample data
+Potato,Grade A,Colombo,2026-12-03,696.707,275.49,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-12-03,645.523,247.87,Synthetic sample data
+Potato,Grade B,Badulla,2026-12-03,373.892,204.03,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-12-03,515.297,207.41,Synthetic sample data
+Potato,Grade B,Kandy,2026-12-03,468.089,247.88,Synthetic sample data
+Potato,Grade B,Colombo,2026-12-03,492.528,190.79,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-12-03,590.218,206.39,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-12-03,421.327,178.69,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-12-03,378.436,157.29,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-12-03,424.025,166.21,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-12-03,411.362,186.47,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-12-03,413.812,197.56,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-12-03,233.392,128.80,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-12-03,349.429,123.99,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-12-03,387.935,151.21,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-12-03,384.899,135.29,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-12-03,400.714,124.52,Synthetic sample data
+Tomato,Grade A,Badulla,2026-12-04,475.087,225.87,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-12-04,551.627,258.33,Synthetic sample data
+Tomato,Grade A,Kandy,2026-12-04,557.454,257.12,Synthetic sample data
+Tomato,Grade A,Colombo,2026-12-04,586.192,225.81,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-12-04,486.601,255.92,Synthetic sample data
+Tomato,Grade B,Badulla,2026-12-04,503.555,175.59,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-12-04,351.831,192.11,Synthetic sample data
+Tomato,Grade B,Kandy,2026-12-04,370.945,174.06,Synthetic sample data
+Tomato,Grade B,Colombo,2026-12-04,382.558,203.03,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-12-04,350.280,178.07,Synthetic sample data
+Carrot,Grade A,Badulla,2026-12-04,390.870,298.34,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-12-04,355.681,322.37,Synthetic sample data
+Carrot,Grade A,Kandy,2026-12-04,391.124,330.76,Synthetic sample data
+Carrot,Grade A,Colombo,2026-12-04,267.953,342.05,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-12-04,377.086,366.77,Synthetic sample data
+Carrot,Grade B,Badulla,2026-12-04,277.255,270.49,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-12-04,352.894,293.35,Synthetic sample data
+Carrot,Grade B,Kandy,2026-12-04,244.247,264.36,Synthetic sample data
+Carrot,Grade B,Colombo,2026-12-04,249.170,257.95,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-12-04,363.164,244.78,Synthetic sample data
+Potato,Grade A,Badulla,2026-12-04,466.697,285.26,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-12-04,607.094,291.08,Synthetic sample data
+Potato,Grade A,Kandy,2026-12-04,597.302,253.11,Synthetic sample data
+Potato,Grade A,Colombo,2026-12-04,639.386,297.52,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-12-04,772.533,238.13,Synthetic sample data
+Potato,Grade B,Badulla,2026-12-04,342.908,232.43,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-12-04,369.963,247.39,Synthetic sample data
+Potato,Grade B,Kandy,2026-12-04,566.275,257.53,Synthetic sample data
+Potato,Grade B,Colombo,2026-12-04,455.244,212.83,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-12-04,497.400,233.24,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-12-04,282.711,163.86,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-12-04,347.590,195.67,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-12-04,353.865,180.36,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-12-04,357.742,153.33,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-12-04,444.601,171.43,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-12-04,363.084,149.01,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-12-04,229.591,129.99,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-12-04,287.459,137.00,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-12-04,353.115,161.98,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-12-04,377.073,150.29,Synthetic sample data
+Tomato,Grade A,Badulla,2026-12-05,494.449,259.54,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-12-05,617.617,252.77,Synthetic sample data
+Tomato,Grade A,Kandy,2026-12-05,450.533,271.30,Synthetic sample data
+Tomato,Grade A,Colombo,2026-12-05,474.186,268.19,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-12-05,600.532,234.95,Synthetic sample data
+Tomato,Grade B,Badulla,2026-12-05,453.991,188.93,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-12-05,408.613,182.50,Synthetic sample data
+Tomato,Grade B,Kandy,2026-12-05,444.518,217.97,Synthetic sample data
+Tomato,Grade B,Colombo,2026-12-05,493.127,191.22,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-12-05,512.707,186.83,Synthetic sample data
+Carrot,Grade A,Badulla,2026-12-05,251.546,366.43,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-12-05,376.567,352.87,Synthetic sample data
+Carrot,Grade A,Kandy,2026-12-05,364.906,309.40,Synthetic sample data
+Carrot,Grade A,Colombo,2026-12-05,369.990,355.00,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-12-05,402.823,339.71,Synthetic sample data
+Carrot,Grade B,Badulla,2026-12-05,248.836,220.03,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-12-05,265.530,255.77,Synthetic sample data
+Carrot,Grade B,Kandy,2026-12-05,235.924,252.31,Synthetic sample data
+Carrot,Grade B,Colombo,2026-12-05,355.722,234.20,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-12-05,246.789,226.22,Synthetic sample data
+Potato,Grade A,Badulla,2026-12-05,702.580,303.33,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-12-05,748.807,275.28,Synthetic sample data
+Potato,Grade A,Kandy,2026-12-05,428.977,278.54,Synthetic sample data
+Potato,Grade A,Colombo,2026-12-05,600.020,253.98,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-12-05,752.509,299.53,Synthetic sample data
+Potato,Grade B,Badulla,2026-12-05,486.805,242.52,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-12-05,377.269,248.98,Synthetic sample data
+Potato,Grade B,Kandy,2026-12-05,572.776,253.44,Synthetic sample data
+Potato,Grade B,Colombo,2026-12-05,530.895,199.32,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-12-05,544.676,221.27,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-12-05,451.283,181.21,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-12-05,280.986,203.35,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-12-05,444.893,185.09,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-12-05,300.898,178.21,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-12-05,291.074,181.11,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-12-05,350.525,135.90,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-12-05,334.891,135.88,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-12-05,395.290,136.26,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-12-05,260.969,134.35,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-12-05,285.277,141.46,Synthetic sample data
+Tomato,Grade A,Badulla,2026-12-06,385.295,223.70,Synthetic sample data
+Tomato,Grade A,Nuwara Eliya,2026-12-06,432.091,213.64,Synthetic sample data
+Tomato,Grade A,Kandy,2026-12-06,536.883,251.05,Synthetic sample data
+Tomato,Grade A,Colombo,2026-12-06,411.973,238.77,Synthetic sample data
+Tomato,Grade A,Kurunegala,2026-12-06,445.545,223.12,Synthetic sample data
+Tomato,Grade B,Badulla,2026-12-06,449.045,187.00,Synthetic sample data
+Tomato,Grade B,Nuwara Eliya,2026-12-06,338.758,174.27,Synthetic sample data
+Tomato,Grade B,Kandy,2026-12-06,427.183,190.32,Synthetic sample data
+Tomato,Grade B,Colombo,2026-12-06,386.475,177.80,Synthetic sample data
+Tomato,Grade B,Kurunegala,2026-12-06,392.977,210.53,Synthetic sample data
+Carrot,Grade A,Badulla,2026-12-06,267.245,277.16,Synthetic sample data
+Carrot,Grade A,Nuwara Eliya,2026-12-06,334.558,289.18,Synthetic sample data
+Carrot,Grade A,Kandy,2026-12-06,370.185,328.90,Synthetic sample data
+Carrot,Grade A,Colombo,2026-12-06,420.597,339.14,Synthetic sample data
+Carrot,Grade A,Kurunegala,2026-12-06,374.426,301.99,Synthetic sample data
+Carrot,Grade B,Badulla,2026-12-06,333.330,272.35,Synthetic sample data
+Carrot,Grade B,Nuwara Eliya,2026-12-06,308.706,258.57,Synthetic sample data
+Carrot,Grade B,Kandy,2026-12-06,359.579,275.64,Synthetic sample data
+Carrot,Grade B,Colombo,2026-12-06,274.237,227.72,Synthetic sample data
+Carrot,Grade B,Kurunegala,2026-12-06,332.559,288.23,Synthetic sample data
+Potato,Grade A,Badulla,2026-12-06,588.579,276.27,Synthetic sample data
+Potato,Grade A,Nuwara Eliya,2026-12-06,666.412,297.66,Synthetic sample data
+Potato,Grade A,Kandy,2026-12-06,587.543,257.46,Synthetic sample data
+Potato,Grade A,Colombo,2026-12-06,500.566,310.33,Synthetic sample data
+Potato,Grade A,Kurunegala,2026-12-06,642.099,314.68,Synthetic sample data
+Potato,Grade B,Badulla,2026-12-06,448.918,237.41,Synthetic sample data
+Potato,Grade B,Nuwara Eliya,2026-12-06,527.572,243.41,Synthetic sample data
+Potato,Grade B,Kandy,2026-12-06,590.132,220.86,Synthetic sample data
+Potato,Grade B,Colombo,2026-12-06,344.716,222.34,Synthetic sample data
+Potato,Grade B,Kurunegala,2026-12-06,437.215,221.40,Synthetic sample data
+Cabbage,Grade A,Badulla,2026-12-06,320.992,194.47,Synthetic sample data
+Cabbage,Grade A,Nuwara Eliya,2026-12-06,425.066,159.88,Synthetic sample data
+Cabbage,Grade A,Kandy,2026-12-06,304.704,197.15,Synthetic sample data
+Cabbage,Grade A,Colombo,2026-12-06,471.222,170.60,Synthetic sample data
+Cabbage,Grade A,Kurunegala,2026-12-06,435.868,195.79,Synthetic sample data
+Cabbage,Grade B,Badulla,2026-12-06,326.287,139.72,Synthetic sample data
+Cabbage,Grade B,Nuwara Eliya,2026-12-06,303.381,149.22,Synthetic sample data
+Cabbage,Grade B,Kandy,2026-12-06,329.206,164.47,Synthetic sample data
+Cabbage,Grade B,Colombo,2026-12-06,297.693,137.12,Synthetic sample data
+Cabbage,Grade B,Kurunegala,2026-12-06,380.272,147.93,Synthetic sample data
