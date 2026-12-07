@@ -408,6 +408,19 @@ CREATE TABLE IF NOT EXISTS market_observations (
   UNIQUE (crop_id, grade_id, district, observation_date, source, version)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS market_current_key ON market_observations(crop_id, grade_id, district, observation_date, source) WHERE is_current;
+CREATE TABLE IF NOT EXISTS market_records (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  crop TEXT NOT NULL CHECK (length(trim(crop)) > 0),
+  grade TEXT NOT NULL CHECK (length(trim(grade)) > 0),
+  district TEXT NOT NULL CHECK (length(trim(district)) > 0),
+  date DATE NOT NULL,
+  demand_kg NUMERIC(12,3) NOT NULL CHECK (demand_kg >= 0),
+  price_per_kg NUMERIC(12,2) NOT NULL CHECK (price_per_kg >= 0),
+  source TEXT NOT NULL CHECK (length(trim(source)) > 0),
+  dataset_version TEXT NOT NULL CHECK (length(trim(dataset_version)) > 0),
+  imported_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (crop, grade, district, date, source)
+);
 CREATE TABLE IF NOT EXISTS forecast_runs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   crop_id UUID NOT NULL REFERENCES crops(id),
@@ -689,4 +702,6 @@ CREATE INDEX IF NOT EXISTS trace_batch_idx ON trace_events(batch_id, occurred_at
 CREATE INDEX IF NOT EXISTS trace_retry_idx ON trace_events(next_retry_at) WHERE anchor_status IN ('unanchored','pending','failed');
 CREATE INDEX IF NOT EXISTS notifications_user_idx ON notifications(user_id, created_at);
 CREATE INDEX IF NOT EXISTS audit_target_idx ON audit_logs(target_type, target_id, occurred_at);
+CREATE INDEX IF NOT EXISTS market_records_crop_district_date_idx ON market_records(crop, district, date);
+CREATE INDEX IF NOT EXISTS market_records_crop_grade_district_date_idx ON market_records(crop, grade, district, date);
 COMMIT;

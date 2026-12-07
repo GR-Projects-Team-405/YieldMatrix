@@ -5,6 +5,7 @@ dist/
 !.env.example
 __pycache__/
 *.py[cod]
+venv/
 .venv/
 *.log
 .DS_Store

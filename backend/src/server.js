@@ -4,6 +4,7 @@ import cors from 'cors';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import authRoutes from './modules/auth/demoAuthRoutes.js';
+import insightsRoutes from './routes/insightsRoutes.js';
 import ym01Routes from './modules/ym01/routes.js';
 import ym02Routes from './modules/ym02/routes.js';
 import ym03Routes from './modules/ym03/routes.js';
@@ -45,6 +46,7 @@ app.use(express.json({ limit: '64kb' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'yieldmatrix-api', requestId: req.requestId }));
 app.get('/health', (req, res) => res.json({ status: 'ok', message: 'YieldMatrix API is running', requestId: req.requestId }));
 app.use('/api/auth', authRoutes);
+app.use('/api/insights', insightsRoutes);
 
 // YM01 - Aathil Hakam: Public pages. Add routes inside modules/ym01/routes.js.
 app.use('/api/ym01', ym01Routes);
