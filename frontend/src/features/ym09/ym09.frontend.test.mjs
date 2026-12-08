@@ -1,11 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { mkdtempSync, rmdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import esbuild from '../../../node_modules/esbuild/lib/main.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const bundleOutFile = '/tmp/ym09-frontend-test-bundle.mjs';
+const bundleDirectory = mkdtempSync(path.join(tmpdir(), 'ym09-frontend-'));
+const bundleOutFile = path.join(bundleDirectory, 'bundle.mjs');
+process.on('exit', () => {
+  rmSync(bundleOutFile, { force: true });
+  rmdirSync(bundleDirectory);
+});
 
 const entrySource = `
   export * as React from 'react';

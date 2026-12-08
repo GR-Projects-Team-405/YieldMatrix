@@ -6,6 +6,7 @@ Run: python -m uvicorn main:app --reload --port 8000
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from price_weather import router as price_weather_router
+from demand_forecast import router as demand_forecast_router
 
 
 app = FastAPI(title="YieldMatrix AI Service")
@@ -23,6 +24,7 @@ app.add_middleware(
 
 # Register Price Insights and Sample Weather endpoints.
 app.include_router(price_weather_router)
+app.include_router(demand_forecast_router)
 
 
 # Existing health endpoint.
@@ -31,5 +33,5 @@ def health():
     return {
         "status": "ok",
         "service": "yieldmatrix-ai",
-        "implementation": "Price insights and sample weather",
+        "implementation": "Demand forecasts, price insights and sample weather",
     }

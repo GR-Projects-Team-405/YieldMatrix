@@ -10,7 +10,7 @@ import { EmptyState } from '../../../components/EmptyState';
 import { StatCard } from '../../../components/StatCard';
 import { StatusBadge } from '../../../components/StatusBadge';
 import { Table, TableRow } from '../../../components/Table';
-import { fetchAdminDatasets, fetchAdminEvaluation, fetchReferenceData } from '../api';
+import { fetchAdminDatasets, fetchAdminEvaluation, fetchReferenceData, generateLiveForecasts } from '../api';
 import { InsightStatePanel } from '../components/InsightStatePanel';
 import { ProvenanceBar } from '../components/ProvenanceBar';
 import {
@@ -34,6 +34,26 @@ export default function AdminMarketDataPage() {
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<AuditFilter>('all');
   const [reloadTick, setReloadTick] = useState(0);
+  const [generating, setGenerating] = useState(false);
+  const [generationMessage, setGenerationMessage] = useState<string | null>(null);
+  const [generationError, setGenerationError] = useState<string | null>(null);
+
+  async function generateForecasts() {
+    setGenerating(true);
+    setGenerationError(null);
+    setGenerationMessage(null);
+    try {
+      const result = await generateLiveForecasts();
+      setGenerationMessage(result.available + result.insufficient_data + result.stale === 0
+        ? 'No recent live observations were found. Publish an observation CSV with sample data turned off.'
+        : `${result.available} ready, ${result.insufficient_data} with insufficient history, ${result.stale} stale. ${result.saved} new runs saved.`);
+      setReloadTick((tick) => tick + 1);
+    } catch (err) {
+      setGenerationError(extractApiError(err, 'Unable to generate forecasts.'));
+    } finally {
+      setGenerating(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -119,6 +139,11 @@ export default function AdminMarketDataPage() {
               Demo preview
             </button>
           </div>
+          {!demoMode && dbConnected && (
+            <Button variant="secondary" disabled={generating} onClick={() => void generateForecasts()}>
+              {generating ? 'Generating forecasts…' : 'Generate live forecasts'}
+            </Button>
+          )}
           {pendingUploads.length > 0 && (
             <Link to={`uploads/${encodeURIComponent(pendingUploads[0].id)}`}>
               <Button variant="secondary">
@@ -135,6 +160,9 @@ export default function AdminMarketDataPage() {
           </Link>
         </div>
       </div>
+
+      {generationMessage && <Alert type="info">{generationMessage}</Alert>}
+      {generationError && <Alert type="error">{generationError}</Alert>}
 
       {dbConnected === false && (
         <Alert type="warning">
@@ -244,8 +272,8 @@ export default function AdminMarketDataPage() {
               {evalRes.status === 'service_unavailable' ? (
                 <InsightStatePanel
                   status="service_unavailable"
-                  title="Awaiting Phase 2 ML pipeline"
-                  description="No forecast_runs records exist yet. Once the offline demand forecasting model runs, model MAE vs. weekday baseline MAE (in kg) and the published method will appear here automatically."
+                  title="No live evaluation yet"
+                  description="Publish recent market observations, then select Generate live forecasts. Forecasts with enough history will show model and baseline errors from the final 14 days."
                   actionLabel={!demoMode ? 'Preview Demo Evaluation' : undefined}
                   onAction={!demoMode ? () => setDemoMode(true) : undefined}
                 />

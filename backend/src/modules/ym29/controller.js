@@ -41,6 +41,7 @@ import {
   buildDemoAdminEvaluation,
 } from './demoFixtures.js';
 import { validateMarketCsv } from './csvValidator.js';
+import { refreshLiveForecasts } from './forecastService.js';
 import {
   createStagedUpload,
   getStagedUpload,
@@ -55,6 +56,48 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 function isDemoRequested(req) {
   return String(req.query.demo || '').toLowerCase() === 'true';
+}
+
+async function getDemoPriceAdvice(crop, grade, district) {
+  const serviceUrl = process.env.AI_SERVICE_URL?.trim();
+  if (serviceUrl) {
+    try {
+      const response = await fetch(new URL('/api/ai/price-insights', serviceUrl), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ crop, grade, district }),
+        signal: AbortSignal.timeout(3000),
+        redirect: 'error',
+      });
+      if (response.ok) {
+        const result = await response.json();
+        const { start_date: from, end_date: until } = result.date_window || {};
+        const prices = [result.suggested_min_lkr_per_kg, result.median_lkr_per_kg, result.suggested_max_lkr_per_kg];
+        const available = result.status === 'success' && prices.every((price) => Number.isFinite(price) && price >= 0);
+        if (result.is_sample_data === true && from && until && Number.isInteger(result.sample_count) &&
+            (available || result.status === 'insufficient_data')) {
+          return {
+            status: available ? 'available' : 'insufficient_data',
+            crop, grade, district,
+            p25_cents: available ? Math.round(prices[0] * 100) : null,
+            median_cents: available ? Math.round(prices[1] * 100) : null,
+            p75_cents: available ? Math.round(prices[2] * 100) : null,
+            observation_count: result.sample_count,
+            minimum_required: 5,
+            window_from: from,
+            window_until: until,
+            data_date: result.sample_count > 0 ? until : null,
+            source: 'AI service sample market data',
+            is_demo: true,
+            note: result.explanation,
+          };
+        }
+      }
+    } catch {
+      // The local demo remains usable when the optional AI service is down.
+    }
+  }
+  return buildDemoPriceStats(crop, grade, district);
 }
 
 function addDaysIso(isoDate, days) {
@@ -380,7 +423,9 @@ export async function getPriceWeatherAdvice(req, res, next) {
 
     if (demoMode || caller.offlineDemo) {
       const forecast = buildDemoForecast(crop.name, district);
-      const gradePrices = effectiveGrades.map((g) => buildDemoPriceStats(crop.name, g.name, district));
+      const gradePrices = await Promise.all(
+        effectiveGrades.map((g) => getDemoPriceAdvice(crop.name, g.name, district)),
+      );
       const selectedPrice = gradePrices.find((p) => p.grade === grade.name) || gradePrices[0];
       const reasons = buildAdvisoryReasons({
         forecast,
@@ -612,6 +657,25 @@ export async function getAdminDatasets(req, res, next) {
   }
 }
 
+export async function generateAdminForecasts(req, res, next) {
+  try {
+    const caller = await requireApprovedCaller(req, res);
+    if (!caller) return;
+    const serviceUrl = process.env.AI_SERVICE_URL?.trim();
+    if (!serviceUrl) {
+      return res.status(503).json({ error: 'Set AI_SERVICE_URL in backend/.env to generate live forecasts.', requestId: req.requestId });
+    }
+    const summary = await refreshLiveForecasts(serviceUrl);
+    if (!summary) return res.status(409).json({ error: 'Forecast generation is already running.', requestId: req.requestId });
+    return res.json({ ...summary, requestId: req.requestId });
+  } catch (error) {
+    if (error.code === 'FORECAST_SERVICE_UNAVAILABLE') {
+      return res.status(503).json({ error: error.message, requestId: req.requestId });
+    }
+    return next(error);
+  }
+}
+
 // GET /api/ym29/admin/evaluation (Screen 4 — Admin)
 export async function getAdminEvaluation(req, res, next) {
   try {
@@ -634,7 +698,7 @@ export async function getAdminEvaluation(req, res, next) {
         status: 'service_unavailable',
         is_demo: false,
         published_method: 'none',
-        published_method_label: 'Awaiting ML pipeline (Phase 2)',
+        published_method_label: 'No forecast runs yet',
         model_version: null,
         overall_model_mae_kg: null,
         overall_baseline_mae_kg: null,
@@ -683,7 +747,9 @@ export async function getAdminEvaluation(req, res, next) {
     const baseValues = evaluated.map((e) => e.run.baseline_mae_kg).filter((v) => v !== null);
     const overallModel = modelValues.length > 0 ? Math.round((modelValues.reduce((a, b) => a + b, 0) / modelValues.length) * 100) / 100 : null;
     const overallBase = baseValues.length > 0 ? Math.round((baseValues.reduce((a, b) => a + b, 0) / baseValues.length) * 100) / 100 : null;
-    const latestRun = evaluated[0].run;
+    const latestRun = (available.length ? available : evaluated).reduce((latest, item) =>
+      item.run.generated_at > latest.run.generated_at ? item : latest,
+    ).run;
 
     return res.json({
       mode: 'live',

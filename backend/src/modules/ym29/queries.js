@@ -35,7 +35,7 @@ export async function getLatestForecastRun(cropId, district) {
     `SELECT fr.*, c.name AS crop_name
      FROM forecast_runs fr
      JOIN crops c ON c.id = fr.crop_id
-     WHERE fr.crop_id = $1 AND fr.district = $2
+     WHERE fr.crop_id = $1 AND fr.district = $2 AND NOT fr.sample_data
      ORDER BY fr.generated_at DESC
      LIMIT 1`,
     [cropId, district],
@@ -49,6 +49,7 @@ export async function getLatestForecastRunsAll() {
        fr.*, c.name AS crop_name
      FROM forecast_runs fr
      JOIN crops c ON c.id = fr.crop_id
+     WHERE NOT fr.sample_data
      ORDER BY fr.crop_id, fr.district, fr.generated_at DESC`,
   );
   return rows;

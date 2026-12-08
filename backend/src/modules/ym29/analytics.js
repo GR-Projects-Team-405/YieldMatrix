@@ -70,7 +70,7 @@ export function evaluateForecastRun(runRow, cropName, districtName) {
       baseline_mae_kg: null,
       published_method_label: 'Forecast unavailable',
       explanation: `No stored demand forecast is available yet for ${cropName} in ${districtName}. Trading continues normally; unavailable predictions are never shown as zero.`,
-      limitations: 'Demand forecasts are generated offline from recorded market observations. Weather and price data are displayed separately as context.',
+      limitations: 'An admin can generate forecasts from recorded daily demand. Weather and price data are displayed separately as context.',
       is_demo: false,
       generated_at: new Date().toISOString(),
     };
@@ -127,7 +127,7 @@ export function evaluateForecastRun(runRow, cropName, districtName) {
           ? 'Forecast unavailable'
           : runRow.method === 'weekday_baseline'
             ? '7-day weekday baseline'
-            : runRow.method || 'Demand model';
+            : runRow.method === 'weekday_ridge' ? 'Ridge demand model' : runRow.method || 'Demand model';
 
   return {
     status: effectiveStatus,

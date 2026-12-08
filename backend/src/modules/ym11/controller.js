@@ -590,6 +590,12 @@ async function loadBuyingInsights({ cropId = null, gradeId = null, district = nu
      JOIN crops c ON c.id = fr.crop_id
      WHERE fr.sample_data = false
        AND fr.status = 'available'
+       AND fr.input_until >= (now() AT TIME ZONE 'Asia/Colombo')::date - 7
+       AND NOT EXISTS (
+         SELECT 1 FROM forecast_runs newer
+         WHERE newer.crop_id = fr.crop_id AND newer.district = fr.district
+           AND NOT newer.sample_data AND newer.generated_at > fr.generated_at
+       )
        AND ($1::uuid IS NULL OR fr.crop_id = $1::uuid OR lower(regexp_replace(c.name, '(es|s)$', '')) = (SELECT lower(regexp_replace(name, '(es|s)$', '')) FROM crops WHERE id = $1::uuid))
        AND ($2::text IS NULL OR lower(fr.district) = lower($2::text))
      ORDER BY fr.generated_at DESC
@@ -622,7 +628,10 @@ async function loadBuyingInsights({ cropId = null, gradeId = null, district = nu
   const forecastRow = forecastRes.rows[0] || null;
   let demandForecast;
   if (forecastRow) {
-    const series = Array.isArray(forecastRow.series) ? forecastRow.series : [];
+    const series = Array.isArray(forecastRow.series) ? forecastRow.series.map((point) => ({
+      ...point,
+      demand_kg: point.predicted_kg ?? point.demand_kg ?? point.demandKg,
+    })) : [];
     const firstVal = series.length > 0 ? Number(series[0]?.demand_kg ?? series[0]?.demandKg ?? 0) : 0;
     const lastVal = series.length > 0 ? Number(series[series.length - 1]?.demand_kg ?? series[series.length - 1]?.demandKg ?? 0) : 0;
     const trend = series.length < 2
@@ -667,7 +676,7 @@ async function loadBuyingInsights({ cropId = null, gradeId = null, district = nu
       modelMaeKg: null,
       baselineMaeKg: null,
       trend: 'flat',
-      explanation: 'AI demand forecasting API is pending integration. Connect the forecasting service endpoint to view 7-day demand predictions.',
+      explanation: 'No current demand forecast is available for this selection. Forecasts are published after an admin generates them from sufficient recent market observations.',
       aiServiceConfigured: Boolean(process.env.AI_SERVICE_URL),
       generatedAt: null,
       series: [],

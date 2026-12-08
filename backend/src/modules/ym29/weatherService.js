@@ -6,6 +6,7 @@ export const ALLOWED_DISTRICTS = Object.freeze([
   { name: 'Nuwara Eliya', lat: 6.9497, lon: 80.7891, hubLabel: 'Nuwara Eliya Upcountry Hub' },
   { name: 'Kandy', lat: 7.2906, lon: 80.6337, hubLabel: 'Kandy Central Corridor' },
   { name: 'Badulla', lat: 6.9934, lon: 81.0550, hubLabel: 'Keppetipola / Badulla DEC' },
+  { name: 'Kurunegala', lat: 7.4818, lon: 80.3609, hubLabel: 'Kurunegala' },
   { name: 'Jaffna', lat: 9.6615, lon: 80.0255, hubLabel: 'Jaffna Northern Market' },
   { name: 'Dambulla', lat: 7.8731, lon: 80.6517, hubLabel: 'Dambulla Dedicated Economic Centre' },
 ]);
@@ -117,6 +118,13 @@ function buildSampleWeather(districtInfo) {
       { max: 25.9, min: 17.6, rain: 12.4, code: 63 },
       { max: 26.2, min: 17.8, rain: 6.0, code: 61 },
       { max: 27.3, min: 18.4, rain: 1.8, code: 0 },
+    ],
+    Kurunegala: [
+      { max: 30.2, min: 22.8, rain: 1.2, code: 2 },
+      { max: 30.8, min: 23.0, rain: 2.4, code: 2 },
+      { max: 29.4, min: 22.6, rain: 7.2, code: 61 },
+      { max: 30.0, min: 22.5, rain: 3.8, code: 2 },
+      { max: 31.0, min: 22.9, rain: 0.6, code: 1 },
     ],
     Jaffna: [
       { max: 33.4, min: 26.2, rain: 0.0, code: 0 },

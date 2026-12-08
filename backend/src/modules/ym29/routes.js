@@ -8,6 +8,7 @@ import {
   getPriceWeatherAdvice,
   getAdminDatasets,
   getAdminEvaluation,
+  generateAdminForecasts,
   uploadMarketCsv,
   getUploadReview,
   commitUpload,
@@ -35,6 +36,7 @@ router.get('/price-advice', verifyToken, authorizeRoles('farmer', 'buyer'), getP
 // Admin Market Data & CSV Upload Review Endpoints (Screens 4-5)
 router.get('/admin/datasets', verifyToken, authorizeRoles('admin'), getAdminDatasets);
 router.get('/admin/evaluation', verifyToken, authorizeRoles('admin'), getAdminEvaluation);
+router.post('/admin/forecasts/generate', verifyToken, authorizeRoles('admin'), generateAdminForecasts);
 router.post('/admin/uploads', verifyToken, authorizeRoles('admin'), parseCsvBody, uploadMarketCsv);
 router.get('/admin/uploads/:id', verifyToken, authorizeRoles('admin'), getUploadReview);
 router.post('/admin/uploads/:id/commit', verifyToken, authorizeRoles('admin'), commitUpload);

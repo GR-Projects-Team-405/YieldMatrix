@@ -71,6 +71,13 @@ export async function fetchAdminEvaluation(demo = false): Promise<AdminEvaluatio
   return data;
 }
 
+export async function generateLiveForecasts() {
+  const { data } = await api.post<{ available: number; insufficient_data: number; stale: number; saved: number }>(
+    '/ym29/admin/forecasts/generate', undefined, { timeout: 120_000 },
+  );
+  return data;
+}
+
 export async function uploadMarketCsvFile(params: {
   csvText: string;
   fileName: string;
