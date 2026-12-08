@@ -9,7 +9,6 @@
 .ym06-module .ym-stat-label { color: var(--muted); font-size: 11px; letter-spacing: .065em; }
 .ym06-module .ym-stat-value { overflow-wrap: anywhere; margin-top: 10px; font-size: clamp(19px, 2vw, 25px); line-height: 1.2; }
 .ym06-module .ym-stat-subtext { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.45; }
-.ym06-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .9fr); gap: 14px; align-items: start; }
 .ym06-panel { min-width: 0; padding: 18px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
 .ym06-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 14px; }
 .ym06-panel-heading h3 { color: var(--text); font-size: 13px; font-weight: 650; line-height: 1.4; }
@@ -50,7 +49,6 @@
 .ym06-upcoming-date { text-align: right; }
 .ym06-upcoming-date strong { color: var(--text); font-size: 12px; }
 .ym06-upcoming-item .ym-status { padding: 3px 8px; font-size: 11px; }
-.ym06-allocations-panel { grid-column: 1 / -1; }
 .ym06-module .ym06-table { min-width: 660px; font-size: 12px; }
 .ym06-module .ym06-table th { padding: 10px; font-size: 10px; }
 .ym06-module .ym06-table-row td { padding: 11px 10px; color: var(--text); vertical-align: middle; }
@@ -347,7 +345,6 @@
 @media (max-width: 1050px) {
   .ym06-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .ym06-page-header { align-items: flex-start; flex-direction: column; }
-  .ym06-dashboard-grid { grid-template-columns: minmax(0,1fr) minmax(260px,.8fr); }
   .ym06-sales-grid, .ym06-completed-grid { grid-template-columns: 1fr; }
   .ym06-fulfilment-stat { margin-top: 20px; }
 }
@@ -356,8 +353,6 @@
   .ym06-stat-grid { gap: 8px; }
   .ym06-module .ym-stat-card { padding: 13px; }
   .ym06-module .ym-stat-value { font-size: 19px; }
-  .ym06-dashboard-grid { grid-template-columns: 1fr; }
-  .ym06-allocations-panel { grid-column: auto; }
   .ym06-toolbar { align-items: flex-start; }
   .ym06-toolbar-controls { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
   .ym06-toolbar-controls .ym-field { min-width: 0; }

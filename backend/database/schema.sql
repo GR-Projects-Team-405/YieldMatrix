@@ -738,3 +738,21 @@ CREATE INDEX IF NOT EXISTS trace_retry_idx ON trace_events(next_retry_at) WHERE 
 CREATE INDEX IF NOT EXISTS notifications_user_idx ON notifications(user_id, created_at);
 CREATE INDEX IF NOT EXISTS audit_target_idx ON audit_logs(target_type, target_id, occurred_at);
 COMMIT;
+
+
+
+-- 1. Crops table   data  
+INSERT INTO crops (id, name, active) VALUES
+(gen_random_uuid(), 'Tomato', true),
+(gen_random_uuid(), 'Carrot', true),
+(gen_random_uuid(), 'Potato', true),
+(gen_random_uuid(), 'Cabbage', true),
+(gen_random_uuid(), 'Beans', true)
+ON CONFLICT (name) DO UPDATE SET active = true;
+
+-- 2. Grades table   data  
+INSERT INTO grades (id, name, description, active) VALUES
+(gen_random_uuid(), 'Grade A', 'Grade A produce', true),
+(gen_random_uuid(), 'Grade B', 'Grade B produce', true),
+(gen_random_uuid(), 'Grade C', 'Grade C produce', true)
+ON CONFLICT (name) DO UPDATE SET active = true;
