@@ -1,6 +1,6 @@
 
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import {
   ArrowRight,
@@ -82,7 +82,8 @@ export default function FarmerAuthPage() {
   const navigate = useNavigate();
   const { completePasswordLogin } = useAuth();
 
-  const [mode, setMode] = useState<AuthMode>('signup');
+  const [params] = useSearchParams();
+  const [mode, setMode] = useState<AuthMode>(() => params.get('mode') === 'login' ? 'login' : 'signup');
   const [message, setMessage] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');

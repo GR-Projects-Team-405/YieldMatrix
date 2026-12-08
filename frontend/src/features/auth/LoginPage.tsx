@@ -14,6 +14,8 @@ const demoAccounts: { role: Exclude<Role, 'buyer'>; label: string; name: string 
   { role: 'admin', label: 'Admin', name: 'Demo Admin' },
 ];
 const accountIcons = { farmer: Leaf, buyer: ShoppingBasket, driver: Truck, admin: ShieldCheck } as const;
+const showDemo = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true';
+const roleSignIn = { farmer: '/signup/farmer?mode=login', driver: '/signup/driver?mode=login', admin: '/account/login' } as const;
 export default function LoginPage() {
   const { user, loading, demoLogin, completePasswordLogin, logout } = useAuth();
   const navigate = useNavigate();
@@ -85,14 +87,15 @@ export default function LoginPage() {
           <label className="buyer-auth-field"><span>Password</span><span className="buyer-password-control"><input type={showPassword ? 'text' : 'password'} autoComplete="current-password" required maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" /><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
           {error && <Alert type="error">{error}</Alert>}
           <Button type="submit" variant="primary" className="buyer-auth-submit" disabled={pending !== null}>{pending === 'buyer' ? 'Signing in…' : 'Sign in as Buyer'} <ArrowRight size={16} /></Button>
+          <Link to="/account/forgot-password">Forgot your password?</Link>
           <p className="login-create-account">New to YieldMatrix? <Link to={createAccountHref}>Create a Buyer / Shop account</Link></p>
         </form> : <>
-          <div className="login-demo-notice"><ShieldCheck size={17} /><span><strong>Development demo access</strong><small>Choose a sample role to preview its workspace. Payments are simulated.</small></span></div>
+          {showDemo && <div className="login-demo-notice"><ShieldCheck size={17} /><span><strong>Development demo access</strong><small>Choose a sample role to preview its workspace. Payments are simulated.</small></span></div>}
           <div className="login-role-list">{demoAccounts.map(({ role, label, name }) => {
             const Icon = accountIcons[role];
             const isSelected = highlightedRole === role;
-            return <Button key={role} variant={isSelected ? 'secondary' : 'outline'} className={`login-role-option${isSelected ? ' is-selected' : ''}`} disabled={pending !== null} onClick={() => void loginDemoRole(role)} aria-pressed={isSelected}>
-              <span className="login-role-icon"><Icon size={19} /></span><span className="login-role-copy"><strong>{pending === role ? 'Signing you in…' : role === 'admin' ? 'Continue as Demo Admin' : `Continue as ${label}`}</strong><small>{role === 'admin' ? 'Review pending registrations' : `${name} · Development sample`}</small></span><ArrowRight className="login-role-arrow" size={17} />
+            return <Button key={role} variant={isSelected ? 'secondary' : 'outline'} className={`login-role-option${isSelected ? ' is-selected' : ''}`} disabled={pending !== null} onClick={() => showDemo ? void loginDemoRole(role) : navigate(roleSignIn[role])} aria-pressed={isSelected}>
+              <span className="login-role-icon"><Icon size={19} /></span><span className="login-role-copy"><strong>{pending === role ? 'Signing you in…' : showDemo && role === 'admin' ? 'Continue as Demo Admin' : `Continue as ${label}`}</strong><small>{showDemo ? (role === 'admin' ? 'Review pending registrations' : `${name} · Development sample`) : 'Sign in to your account'}</small></span><ArrowRight className="login-role-arrow" size={17} />
             </Button>;
           })}
             <Button variant="outline" className="login-role-option" disabled={pending !== null} onClick={() => navigate('/login?role=buyer')}>
@@ -100,6 +103,7 @@ export default function LoginPage() {
             </Button>
           </div>
           {error && <Alert type="error">{error}</Alert>}
+          {showDemo && <p className="login-create-account"><Link to={roleSignIn.farmer}>Farmer login</Link> · <Link to={roleSignIn.driver}>Driver login</Link> · <Link to={roleSignIn.admin}>Admin login</Link></p>}
           <p className="login-create-account">New Buyer / Shop? <Link to={createAccountHref}>Create account</Link></p>
         </>}
         <div className="login-workspace-footer"><span><LockKeyhole size={14} aria-hidden="true" /> Passwords are protected</span><Link to="/catalogue">Return to marketplace</Link></div>

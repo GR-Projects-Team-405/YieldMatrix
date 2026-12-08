@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import pool from '../../config/db.js';
+import { passwordResetSender } from '../../config/production.js';
 import { DUMMY_HASH, hashPassword, verifyPassword } from './passwords.js';
 
 // YM02 · Ashen Ranasingha · Login & account access
@@ -23,7 +24,7 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 const RESET_MINUTES = 30;
 const MIN_PASSWORD = 15;
 const MAX_PASSWORD = 128;
-const FORGOT_MESSAGE = 'If an account exists for this email, a password reset link has been sent.';
+const FORGOT_MESSAGE = 'If an account exists for this email, a password reset link will be sent.';
 
 function isLimited(key) {
   const entry = attempts.get(key);
@@ -83,44 +84,62 @@ export async function login(req, res, next) {
   } catch (error) { next(error); }
 }
 
-// Creates a single-use reset token (only its SHA-256 hash is stored), a mail-sink notification
-// and an audit row in one transaction. Failures are logged, never shown, so the response
-// cannot reveal whether the email has an account.
-async function createResetRequest(userId, req) {
-  const client = await pool.connect();
+async function createResetRequest(email, requestId) {
+  let client;
+  let token;
+  let tokenId;
   try {
+    client = await pool.connect();
     await client.query('BEGIN');
+    const { rows: [user] } = await client.query('SELECT id FROM users WHERE email = $1 AND password_hash IS NOT NULL FOR UPDATE', [email]);
+    if (!user) {
+      await client.query('ROLLBACK');
+      return;
+    }
+    const userId = user.id;
     await client.query('UPDATE password_reset_tokens SET used_at = now() WHERE user_id = $1 AND used_at IS NULL', [userId]);
 
-    const token = randomBytes(32).toString('hex');
-    const tokenId = randomUUID();
+    token = randomBytes(32).toString('hex');
+    tokenId = randomUUID();
     await client.query(
       `INSERT INTO password_reset_tokens (id, user_id, token_hash, expires_at, created_at)
        VALUES ($1, $2, $3, now() + make_interval(mins => $4::int), now())`,
       [tokenId, userId, sha256(token), RESET_MINUTES],
     );
-    // The notification never contains the token or the link.
-    await client.query(
-      `INSERT INTO notifications (user_id, title, message, category, target_path, channel, status, operation_key)
-       VALUES ($1, 'Password reset requested', 'A password reset link was sent to your email address.', 'security', '/account/reset-password', 'local_mail_sink', 'sent', $2)`,
-      [userId, `ym02-reset-${tokenId}`],
-    );
     await client.query(
       `INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, safe_changes)
        VALUES (NULL, 'password_reset_requested', 'user', $1, $2, '{}')`,
-      [userId, auditRequestId(req)],
+      [userId, requestId],
     );
     await client.query('COMMIT');
 
-    if (process.env.NODE_ENV !== 'production') {
-      const base = process.env.FRONTEND_URL ?? 'http://localhost:5173';
-      console.log(`[YM02 dev mail sink] Password reset link: ${base}/account/reset-password?token=${token}`);
-    }
   } catch (error) {
-    await client.query('ROLLBACK').catch(() => {});
-    console.error('[YM02] Could not create password reset request:', error.message);
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    console.error('Password reset request failed', { requestId, code: error.code || error.name });
+    return;
   } finally {
-    client.release();
+    client?.release();
+  }
+
+  try {
+    const link = new URL('/account/reset-password', process.env.FRONTEND_URL || 'http://localhost:5173');
+    link.searchParams.set('token', token);
+    if (process.env.NODE_ENV !== 'production') {
+      console.log(`[YM02 dev mail sink] Password reset link: ${link.href}`);
+      return;
+    }
+    const { apiKey, from } = passwordResetSender();
+    const result = await fetch('https://api.resend.com/emails', {
+      method: 'POST', signal: AbortSignal.timeout(8000), redirect: 'error',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': `password-reset/${tokenId}` },
+      body: JSON.stringify({
+        from, to: [email], subject: 'Reset your YieldMatrix password',
+        text: `Open this link within ${RESET_MINUTES} minutes to reset your password:\n${link.href}\n\nIf you did not request a reset, you can ignore this email.`,
+      }),
+    });
+    if (!result.ok) console.error('Password reset email rejected', { requestId, status: result.status });
+  } catch (error) {
+    console.error('Password reset email failed', { requestId, code: error.code || error.name });
   }
 }
 
@@ -139,9 +158,8 @@ export async function forgotPassword(req, res, next) {
     if (isLimited(key)) return res.status(429).json({ error: 'Too many attempts. Try again later.', requestId: req.requestId });
     recordFailure(key); // every request counts, so the endpoint cannot be used to flood an inbox
 
-    const { rows } = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
-    if (rows[0]) await createResetRequest(rows[0].id, req);
-
+    // Both known and unknown accounts get the same response before delivery work.
+    void createResetRequest(email, auditRequestId(req));
     return res.json({ message: FORGOT_MESSAGE, requestId: req.requestId });
   } catch (error) { next(error); }
 }

@@ -788,7 +788,7 @@ export async function uploadMarketCsv(req, res, next) {
     const csvText = typeof req.body === 'string' ? req.body : '';
     const rawFileName = String(req.headers['x-file-name'] || req.query.fileName || 'market-upload.csv');
     const safeFileName = rawFileName.replace(/[^a-zA-Z0-9._ -]/g, '_').slice(0, 120) || 'market-upload.csv';
-    const sampleData = String(req.headers['x-sample-data'] || req.query.sampleData || 'false').toLowerCase() === 'true';
+    const sampleDataRequested = String(req.headers['x-sample-data'] || req.query.sampleData || 'false').toLowerCase() === 'true';
 
     const [crops, grades] = await Promise.all([getActiveCrops(), getActiveGrades()]);
     if (crops.length === 0 || grades.length === 0) {
@@ -819,7 +819,7 @@ export async function uploadMarketCsv(req, res, next) {
       uploadedByName: caller.name,
       fileName: safeFileName,
       fileSizeBytes: Buffer.byteLength(csvText, 'utf8'),
-      sampleData,
+      sampleData: sampleDataRequested || validation.sources.some((source) => source.trim().toLowerCase() === 'synthetic sample data'),
       validation,
     });
 

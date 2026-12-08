@@ -768,147 +768,36 @@ export async function getOrderDelivery(req, res, next) {
     const isInTransit = rawStatus === 'in_fulfilment';
     const isConfirmed = rawStatus === 'confirmed' || rawStatus === 'ready_to_confirm';
 
-    // Location coordinates
-    const destLat = row.destination_latitude ? Number(row.destination_latitude) : 6.9271;
-    const destLng = row.destination_longitude ? Number(row.destination_longitude) : 79.8612;
-    const pickupLat = firstItem?.farm_latitude ? Number(firstItem.farm_latitude) : 6.9497;
-    const pickupLng = firstItem?.farm_longitude ? Number(firstItem.farm_longitude) : 80.7891;
-
-    // Has valid location coordinates
-    const hasCoordinates = !!(destLat && destLng && pickupLat && pickupLng);
-    // If cancelled or draft without allocations, location tracking is not active
-    const hasLocationData = hasCoordinates && rawStatus !== 'cancelled' && rawStatus !== 'draft';
-
-    // Route checkpoints
-    const checkpoints = [
-      {
-        id: 'cp-1',
-        step: 1,
-        name: 'Farm Collection Point',
-        location: `${firstItem?.farm_name || 'Green Valley Farm'}, ${firstItem?.farm_district || 'Nuwara Eliya'}`,
-        latitude: pickupLat,
-        longitude: pickupLng,
-        status: isDelivered || isInTransit ? 'completed' : (isConfirmed ? 'current' : 'pending'),
-        timestamp: '09:30 AM',
-        date: formatOrderDate(row.created_at).split(' - ')[0],
-        description: 'Batch loaded & cold storage seal applied by farm manager'
-      },
-      {
-        id: 'cp-2',
-        step: 2,
-        name: 'Highlands Transit Station',
-        location: 'Hatton Junction, Central Province',
-        latitude: 6.8967,
-        longitude: 80.5983,
-        status: isDelivered || isInTransit ? 'completed' : 'pending',
-        timestamp: isDelivered || isInTransit ? '11:15 AM' : null,
-        date: isDelivered || isInTransit ? formatOrderDate(row.created_at).split(' - ')[0] : null,
-        description: 'Weight verification, cargo temperature check: 11.5°C'
-      },
-      {
-        id: 'cp-3',
-        step: 3,
-        name: 'Avissawella Logistics Hub',
-        location: 'Avissawella, Western Province',
-        latitude: 6.9536,
-        longitude: 80.2106,
-        status: isDelivered || isInTransit ? 'completed' : 'pending',
-        timestamp: isDelivered || isInTransit ? '01:45 PM' : null,
-        date: isDelivered || isInTransit ? formatOrderDate(row.created_at).split(' - ')[0] : null,
-        description: 'Expressway transit clearance and telemetry ping logged'
-      },
-      {
-        id: 'cp-4',
-        step: 4,
-        name: 'Kadawatha Expressway Interchange',
-        location: 'Kadawatha, Gampaha District',
-        latitude: 6.9972,
-        longitude: 79.9536,
-        status: isDelivered ? 'completed' : (isInTransit ? 'current' : 'pending'),
-        timestamp: isDelivered ? '02:50 PM' : (isInTransit ? '03:10 PM' : null),
-        date: isDelivered || isInTransit ? formatOrderDate(row.created_at).split(' - ')[0] : null,
-        description: 'Carrier approaching Colombo metropolitan ring'
-      },
-      {
-        id: 'cp-5',
-        step: 5,
-        name: 'Buyer Delivery Destination',
-        location: `${row.destination}, ${row.destination_district}`,
-        latitude: destLat,
-        longitude: destLng,
-        status: isDelivered ? 'completed' : 'pending',
-        timestamp: isDelivered ? '03:45 PM' : 'Est. 03:30 PM',
-        date: row.delivery_date ? formatOrderDate(row.delivery_date).split(' - ')[0] : 'Today',
-        description: 'Produce handover, digital delivery note signing and escrow release'
-      }
-    ];
-
-    // Estimated arrival and progress
-    let estimatedArrival = 'Pending Dispatch';
-    let progressPercentage = 0;
-    let distanceRemainingKm = 148.0;
-    let currentPosition = {
-      latitude: pickupLat,
-      longitude: pickupLng,
-      locationName: `${firstItem?.farm_name || 'Green Valley Farm'}, ${firstItem?.farm_district || 'Nuwara Eliya'}`
-    };
-
-    if (isDelivered) {
-      estimatedArrival = 'Delivered at 03:45 PM';
-      progressPercentage = 100;
-      distanceRemainingKm = 0;
-      currentPosition = {
-        latitude: destLat,
-        longitude: destLng,
-        locationName: `${row.destination}, ${row.destination_district}`
+    const trip = rawTrips.filter((item) => item.trip_status !== 'cancelled')
+      .sort((a, b) => Date.parse(b.scheduled_start) - Date.parse(a.scheduled_start))[0];
+    const { rows: events } = await pool.query(
+      "SELECT id, event_type, quantity_kg, occurred_at FROM custody_events WHERE order_id = $1 AND event_type IN ('pickup','handover') ORDER BY occurred_at, id",
+      [row.id],
+    );
+    const handover = events.findLast((event) => event.event_type === 'handover');
+    const delivered = isDelivered || Boolean(handover);
+    const destLat = row.destination_latitude == null ? null : Number(row.destination_latitude);
+    const destLng = row.destination_longitude == null ? null : Number(row.destination_longitude);
+    const pickupLat = firstItem?.farm_latitude == null ? null : Number(firstItem.farm_latitude);
+    const pickupLng = firstItem?.farm_longitude == null ? null : Number(firstItem.farm_longitude);
+    const checkpoints = events.map((event, index) => {
+      const pickup = event.event_type === 'pickup';
+      const [date, timestamp] = formatOrderDate(event.occurred_at).split(' - ');
+      return {
+        id: event.id, step: index + 1, name: pickup ? 'Pickup recorded' : 'Handover recorded',
+        location: pickup ? 'Collection point' : row.destination,
+        latitude: null, longitude: null, status: 'completed', date, timestamp,
+        description: Number(event.quantity_kg) + ' kg recorded',
       };
-    } else if (isInTransit) {
-      estimatedArrival = 'Today, 03:30 PM';
-      progressPercentage = 78;
-      distanceRemainingKm = 34.2;
-      currentPosition = {
-        latitude: 6.9972,
-        longitude: 79.9536,
-        locationName: 'A1 Highway near Kadawatha (34 km to destination)'
-      };
-    } else if (isConfirmed) {
-      estimatedArrival = 'Tomorrow Morning (Est. 10:00 AM)';
-      progressPercentage = 25;
-      distanceRemainingKm = 148.0;
-      currentPosition = {
-        latitude: pickupLat,
-        longitude: pickupLng,
-        locationName: 'Farm Hub Packing Bay'
-      };
-    } else if (isCancelled) {
-      estimatedArrival = 'Shipment Cancelled';
-      progressPercentage = 0;
-      distanceRemainingKm = 0;
-    }
-
-    // Driver & Vehicle Carrier Details
-    let carrierInfo = null;
-    if (rawTrips.length > 0 && rawTrips[0]?.driver_name) {
-      carrierInfo = {
-        driverName: rawTrips[0].driver_name,
-        driverPhone: '+94 77 123 4567',
-        company: 'YieldMatrix Partner Carrier',
-        vehicleNumber: rawTrips[0].vehicle_reg || 'WP-CAB-4589',
-        vehicleType: rawTrips[0].vehicle_type || 'Refrigerated 4T Truck',
-        cargoCondition: 'Chilled • 12°C Nominal',
-        isSimulated: false
-      };
-    } else if (!isCancelled && rawStatus !== 'draft') {
-      carrierInfo = {
-        driverName: 'Kasun Bandara',
-        driverPhone: '+94 77 123 4567',
-        company: 'YieldMatrix ColdChain Express',
-        vehicleNumber: 'WP-CAB-4589',
-        vehicleType: 'Refrigerated 4T Truck',
-        cargoCondition: 'Chilled • 12°C Nominal',
-        isSimulated: true
-      };
-    }
+    });
+    const carrierInfo = trip?.driver_name ? {
+      driverName: trip.driver_name,
+      driverPhone: null,
+      company: 'Assigned delivery driver',
+      vehicleNumber: trip.vehicle_reg || 'Unavailable',
+      vehicleType: trip.vehicle_type || 'Unavailable',
+      isSimulated: false,
+    } : null;
 
     return res.json({
       order: {
@@ -929,23 +818,23 @@ export async function getOrderDelivery(req, res, next) {
         cancellationReason: row.cancellation_reason,
       },
       tracking: {
-        deliveryStatus: isInTransit ? 'in_transit' : (isDelivered ? 'delivered' : (isConfirmed ? 'processing' : (isCancelled ? 'cancelled' : 'pending'))),
-        statusLabel: isInTransit ? 'In Transit' : (isDelivered ? 'Delivered' : (isConfirmed ? 'Preparing Dispatch' : (isCancelled ? 'Order Cancelled' : 'Pending Allocation'))),
-        estimatedArrival,
-        progressPercentage,
-        distanceRemainingKm,
-        totalDistanceKm: 148.0,
-        currentPosition,
-        isSimulatedGPS: true,
-        simulationNotice: 'Simulated tracking data: carrier telematics simulated for local testing and demonstration.',
+        deliveryStatus: delivered ? 'delivered' : isInTransit ? 'in_transit' : isConfirmed ? 'processing' : isCancelled ? 'cancelled' : 'pending',
+        statusLabel: isDelivered ? 'Delivered' : handover ? 'Handed over' : isInTransit ? 'Dispatch in progress' : isConfirmed ? 'Preparing dispatch' : isCancelled ? 'Order cancelled' : 'Pending allocation',
+        estimatedArrival: handover ? formatOrderDate(handover.occurred_at) : trip?.scheduled_end ? formatOrderDate(trip.scheduled_end) : null,
+        progressPercentage: null,
+        distanceRemainingKm: null,
+        totalDistanceKm: null,
+        currentPosition: null,
+        isSimulatedGPS: false,
+        simulationNotice: '',
       },
       pickup: {
-        farmName: firstItem?.farm_name || 'Green Valley Farm',
-        district: firstItem?.farm_district || 'Nuwara Eliya',
-        address: firstItem?.pickup_address || 'Demo pickup location, Nuwara Eliya',
+        farmName: firstItem?.farm_name || 'Collection point',
+        district: firstItem?.farm_district || 'Unavailable',
+        address: firstItem?.pickup_address || 'Pickup address unavailable',
         latitude: pickupLat,
         longitude: pickupLng,
-        farmerName: firstItem?.farmer_name || 'Saman Perera',
+        farmerName: firstItem?.farmer_name || undefined,
       },
       destination: {
         address: row.destination || 'Buyer Destination',
@@ -953,15 +842,14 @@ export async function getOrderDelivery(req, res, next) {
         latitude: destLat,
         longitude: destLng,
         recipientName: req.user.name || 'Verified Buyer Partner',
-        specialInstructions: 'Unload at Warehouse Bay 3. Verify digital seal and temperature log before signing.',
       },
       carrier: carrierInfo,
       routeCheckpoints: checkpoints,
-      hasLocationData,
+      hasLocationData: false,
       supportContact: {
-        phone: '+94 11 234 5678',
-        email: 'logistics@yieldmatrix.lk',
-        operatingHours: '24/7 Agro-Logistics Command Center',
+        phone: process.env.LOGISTICS_SUPPORT_PHONE?.trim() || '',
+        email: '',
+        operatingHours: '',
       },
       requestId: req.requestId,
     });

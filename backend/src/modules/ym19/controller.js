@@ -1,5 +1,45 @@
 import pool from '../../config/db.js';
 
+async function postEscrowMovement(client, allocation, actorId, action, settlement, refund) {
+  const total = settlement + refund;
+  if (total === 0n) return;
+  const { rows: wallets } = await client.query(`SELECT w.id, w.owner_id, w.held_cents
+    FROM wallets w WHERE w.simulated AND w.owner_id IN (
+      SELECT buyer_id FROM orders WHERE id = $1 UNION SELECT $2::uuid
+    ) ORDER BY w.id FOR UPDATE`, [allocation.order_id, allocation.farmer_id]);
+  const farmer = wallets.find((wallet) => wallet.owner_id === allocation.farmer_id);
+  const buyer = wallets.find((wallet) => wallet.owner_id !== allocation.farmer_id);
+  if (!buyer || !farmer || BigInt(buyer.held_cents) < total || total > BigInt(allocation.held_cents)) {
+    throw Object.assign(new Error('Escrow balance or recipient wallet is unavailable.'), { code: 'ESCROW_UNAVAILABLE' });
+  }
+  for (const [event, amount, recipient] of [['settlement', settlement, farmer], ['refund', refund, buyer]]) {
+    if (amount === 0n) continue;
+    const key = `ym19:${allocation.id}:${action}:${event}`;
+    const { rows: [entry] } = await client.query(`INSERT INTO wallet_journal_entries
+      (event_type,event_reference,operation_key,amount_cents,order_id,allocation_id,actor_id)
+      VALUES ($1,$2,$2,$3,$4,$5,$6) RETURNING id`, [event, key, amount.toString(), allocation.order_id, allocation.id, actorId]);
+    await client.query(`INSERT INTO wallet_journal_lines (entry_id,wallet_id,bucket,side,amount_cents)
+      VALUES ($1,$2,'held','debit',$4),($1,$3,'available','credit',$4)`, [entry.id, buyer.id, recipient.id, amount.toString()]);
+    await client.query('UPDATE wallets SET available_cents = available_cents + $2 WHERE id = $1', [recipient.id, amount.toString()]);
+  }
+  await client.query('UPDATE wallets SET held_cents = held_cents - $2 WHERE id = $1', [buyer.id, total.toString()]);
+}
+
+function quantityValueCents(quantity, unitPrice) {
+  const [whole, fraction = ''] = String(quantity).split('.');
+  const milliKg = BigInt(whole) * 1000n + BigInt(fraction.padEnd(3, '0'));
+  return (milliKg * BigInt(unitPrice) + 500n) / 1000n;
+}
+
+async function completeDeliveredOrder(client, orderId) {
+  const { rows: [remaining] } = await client.query(`SELECT COUNT(*)::int AS count FROM allocations
+    WHERE order_id = $1 AND status NOT IN ('accepted', 'cancelled', 'resolved', 'declined', 'expired')`, [orderId]);
+  if (remaining.count === 0) {
+    await client.query("UPDATE orders SET status = 'delivered', updated_at = now() WHERE id = $1 AND status = 'in_fulfilment'", [orderId]);
+    await client.query("UPDATE trips SET status = 'completed' WHERE order_id = $1 AND status = 'handed_over'", [orderId]);
+  }
+}
+
 // YM19 · Pasan Kalhara · Acceptance & disputes
 // Handles delivery acceptance review, partial acceptance, disputes, stats, resolution, notifications, and audit logging.
 
@@ -234,9 +274,10 @@ export async function acceptFullDelivery(req, res, next) {
     await client.query('BEGIN');
 
     const allocQuery = `
-      SELECT a.*, o.buyer_id, o.status as order_status
+      SELECT a.*, o.buyer_id, o.status as order_status, COALESCE(fc.agreed_unit_price_cents, a.agreed_unit_price_cents) AS settlement_unit_price_cents
       FROM allocations a
       JOIN orders o ON a.order_id = o.id
+      LEFT JOIN future_commitments fc ON fc.id = a.future_commitment_id
       WHERE a.id = $1 AND ($2 = false OR o.buyer_id = $3)
       FOR UPDATE OF a;
     `;
@@ -253,42 +294,32 @@ export async function acceptFullDelivery(req, res, next) {
       return res.json({ message: 'Allocation is already accepted', allocation: alloc, requestId: req.requestId });
     }
 
-    if (['cancelled', 'declined', 'expired'].includes(alloc.status)) {
+    if (alloc.status !== 'handed_over') {
       await client.query('ROLLBACK');
-      return res.status(400).json({ error: `Cannot accept an allocation in '${alloc.status}' status`, requestId: req.requestId });
+      return res.status(409).json({ error: 'The driver must record handover before delivery can be accepted.', requestId: req.requestId });
     }
 
-    const targetAcceptedKg = parseFloat(alloc.handed_over_kg) > 0 ? parseFloat(alloc.handed_over_kg) : parseFloat(alloc.picked_up_kg || alloc.committed_kg);
+    const targetAcceptedKg = Number(alloc.handed_over_kg);
 
     if (targetAcceptedKg <= 0) {
       await client.query('ROLLBACK');
       return res.status(400).json({ error: 'No delivered or committed quantity available to accept', requestId: req.requestId });
     }
 
-    const handedOverKg = Math.max(parseFloat(alloc.handed_over_kg), targetAcceptedKg);
-
-    // If allocation is still picked_up or committed, transition through handed_over first to satisfy workflow trigger
-    if (alloc.status === 'picked_up' || alloc.status === 'committed') {
-      await client.query(
-        `UPDATE allocations SET handed_over_kg = $1, status = 'handed_over' WHERE id = $2;`,
-        [handedOverKg.toFixed(3), id]
-      );
-    }
-
-    const unitPrice = BigInt(alloc.agreed_unit_price_cents);
-    const fundedCents = BigInt(alloc.funded_cents || '0');
-    
-    const settledAmount = BigInt(Math.round(targetAcceptedKg * Number(unitPrice)));
-    const finalSettledCents = fundedCents > 0n ? (settledAmount > fundedCents ? fundedCents : settledAmount) : 0n;
-    const finalHeldCents = fundedCents > finalSettledCents ? (fundedCents - finalSettledCents) : 0n;
+    const heldCents = BigInt(alloc.held_cents);
+    const settledAmount = quantityValueCents(alloc.handed_over_kg, alloc.settlement_unit_price_cents);
+    const settlement = settledAmount > heldCents ? heldCents : settledAmount;
+    const refund = heldCents - settlement;
+    await postEscrowMovement(client, alloc, req.user.id, 'accept', settlement, refund);
 
     const updateQuery = `
       UPDATE allocations
       SET
         handed_over_kg = $1,
         accepted_kg = $2,
-        settled_cents = $3,
-        held_cents = $4,
+        settled_cents = settled_cents + $3,
+        refunded_cents = refunded_cents + $4,
+        held_cents = 0,
         status = 'accepted',
         decision_reason = $5
       WHERE id = $6
@@ -296,26 +327,19 @@ export async function acceptFullDelivery(req, res, next) {
     `;
 
     const updated = await client.query(updateQuery, [
-      handedOverKg.toFixed(3),
       targetAcceptedKg.toFixed(3),
-      finalSettledCents.toString(),
-      finalHeldCents.toString(),
+      targetAcceptedKg.toFixed(3),
+      settlement.toString(),
+      refund.toString(),
       notes ? notes.trim() : 'Full delivery accepted by buyer',
       id
     ]);
+    if (alloc.future_commitment_id) {
+      await client.query("UPDATE future_commitments SET status = 'fulfilled' WHERE id = $1 AND status = 'ready_to_fulfil'", [alloc.future_commitment_id]);
+    }
 
     // Check parent order completion
-    const remainingCheck = await client.query(
-      `SELECT count(*) as unaccepted_count FROM allocations WHERE order_id = $1 AND status NOT IN ('accepted', 'cancelled', 'resolved');`,
-      [alloc.order_id]
-    );
-
-    if (parseInt(remainingCheck.rows[0].unaccepted_count, 10) === 0) {
-      await client.query(
-        `UPDATE orders SET status = 'delivered', updated_at = now() WHERE id = $1 AND status = 'in_fulfilment';`,
-        [alloc.order_id]
-      );
-    }
+    await completeDeliveredOrder(client, alloc.order_id);
 
     // In-app notification for farmer
     const notifOpKey = `notif:accept:${id}:${Date.now()}`;
@@ -343,7 +367,7 @@ export async function acceptFullDelivery(req, res, next) {
         'allocation',
         id,
         notes || 'Full acceptance',
-        JSON.stringify({ accepted_kg: targetAcceptedKg, settled_cents: finalSettledCents.toString() })
+        JSON.stringify({ accepted_kg: targetAcceptedKg, settled_cents: settlement.toString(), refunded_cents: refund.toString() })
       ]
     );
 
@@ -356,6 +380,7 @@ export async function acceptFullDelivery(req, res, next) {
     });
   } catch (error) {
     await client.query('ROLLBACK');
+    if (error.code === 'ESCROW_UNAVAILABLE') return res.status(409).json({ error: error.message, requestId: req.requestId });
     next(error);
   } finally {
     client.release();
@@ -372,7 +397,7 @@ export async function acceptPartialDelivery(req, res, next) {
     const { acceptedKg, reason, evidence = [], operationKey } = req.body || {};
     const isBuyer = req.user.role === 'buyer';
 
-    if (acceptedKg === undefined || acceptedKg === null || isNaN(Number(acceptedKg))) {
+    if (!/^\d{1,9}(?:\.\d{1,3})?$/.test(String(acceptedKg))) {
       return res.status(422).json({ error: 'Valid acceptedKg is required', requestId: req.requestId });
     }
 
@@ -388,9 +413,10 @@ export async function acceptPartialDelivery(req, res, next) {
     await client.query('BEGIN');
 
     const allocQuery = `
-      SELECT a.*, o.buyer_id, o.status as order_status
+      SELECT a.*, o.buyer_id, o.status as order_status, COALESCE(fc.agreed_unit_price_cents, a.agreed_unit_price_cents) AS settlement_unit_price_cents
       FROM allocations a
       JOIN orders o ON a.order_id = o.id
+      LEFT JOIN future_commitments fc ON fc.id = a.future_commitment_id
       WHERE a.id = $1 AND ($2 = false OR o.buyer_id = $3)
       FOR UPDATE OF a;
     `;
@@ -401,7 +427,11 @@ export async function acceptPartialDelivery(req, res, next) {
     }
 
     const alloc = allocRes.rows[0];
-    const availableDelivered = parseFloat(alloc.handed_over_kg) > 0 ? parseFloat(alloc.handed_over_kg) : parseFloat(alloc.picked_up_kg || alloc.committed_kg);
+    const availableDelivered = Number(alloc.handed_over_kg);
+    if (alloc.status !== 'handed_over' || availableDelivered <= 0) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: 'Only handed-over deliveries can be partially accepted.', requestId: req.requestId });
+    }
 
     if (acceptedKgNum >= availableDelivered) {
       await client.query('ROLLBACK');
@@ -413,22 +443,14 @@ export async function acceptPartialDelivery(req, res, next) {
 
     const handedOverKg = Math.max(parseFloat(alloc.handed_over_kg), availableDelivered);
 
-    // If allocation is in picked_up or committed, transition through handed_over first
-    if (alloc.status === 'picked_up' || alloc.status === 'committed') {
-      await client.query(
-        `UPDATE allocations SET handed_over_kg = $1, status = 'handed_over' WHERE id = $2;`,
-        [handedOverKg.toFixed(3), id]
-      );
-    }
-
     const disputedKg = handedOverKg - acceptedKgNum;
-    const unitPrice = BigInt(alloc.agreed_unit_price_cents);
+    const unitPrice = BigInt(alloc.settlement_unit_price_cents);
     const disputedCents = BigInt(Math.round(disputedKg * Number(unitPrice)));
-    const fundedCents = BigInt(alloc.funded_cents || '0');
-
-    const settledAmount = BigInt(Math.round(acceptedKgNum * Number(unitPrice)));
-    const finalSettledCents = fundedCents > 0n ? (settledAmount > fundedCents ? fundedCents : settledAmount) : 0n;
-    const finalHeldCents = fundedCents > finalSettledCents ? (fundedCents - finalSettledCents) : 0n;
+    const heldCents = BigInt(alloc.held_cents);
+    const settledAmount = quantityValueCents(acceptedKg, unitPrice);
+    const finalSettledCents = settledAmount > heldCents ? heldCents : settledAmount;
+    const finalHeldCents = heldCents - finalSettledCents;
+    await postEscrowMovement(client, alloc, req.user.id, 'partial', finalSettledCents, 0n);
 
     const opKey = operationKey || `dispute:buyer:${req.user.id}:${alloc.id}:${Date.now()}`;
 
@@ -437,7 +459,7 @@ export async function acceptPartialDelivery(req, res, next) {
       SET
         handed_over_kg = $1,
         accepted_kg = $2,
-        settled_cents = $3,
+        settled_cents = settled_cents + $3,
         held_cents = $4,
         status = 'partially_accepted',
         decision_reason = $5
@@ -541,9 +563,10 @@ export async function raiseFullDispute(req, res, next) {
     await client.query('BEGIN');
 
     const allocQuery = `
-      SELECT a.*, o.buyer_id, o.status as order_status
+      SELECT a.*, o.buyer_id, o.status as order_status, COALESCE(fc.agreed_unit_price_cents, a.agreed_unit_price_cents) AS settlement_unit_price_cents
       FROM allocations a
       JOIN orders o ON a.order_id = o.id
+      LEFT JOIN future_commitments fc ON fc.id = a.future_commitment_id
       WHERE a.id = $1 AND ($2 = false OR o.buyer_id = $3)
       FOR UPDATE OF a;
     `;
@@ -554,30 +577,18 @@ export async function raiseFullDispute(req, res, next) {
     }
 
     const alloc = allocRes.rows[0];
-    const availableDelivered = parseFloat(alloc.handed_over_kg) > 0 ? parseFloat(alloc.handed_over_kg) : parseFloat(alloc.picked_up_kg || alloc.committed_kg);
-
-    if (availableDelivered <= 0) {
+    const handedOverKg = Number(alloc.handed_over_kg);
+    if (alloc.status !== 'handed_over' || handedOverKg <= 0) {
       await client.query('ROLLBACK');
-      return res.status(400).json({ error: 'No delivered produce available to dispute', requestId: req.requestId });
+      return res.status(409).json({ error: 'Only handed-over deliveries can be disputed.', requestId: req.requestId });
     }
-
-    const handedOverKg = Math.max(parseFloat(alloc.handed_over_kg), availableDelivered);
-
-    // If allocation is in committed or picked_up, workflow trigger allows transition directly to 'disputed' or through 'handed_over'
-    if (alloc.status === 'committed') {
-      await client.query(
-        `UPDATE allocations SET handed_over_kg = $1, status = 'disputed', decision_reason = $2 WHERE id = $3;`,
-        [handedOverKg.toFixed(3), `Disputed by buyer: ${reason.trim()}`, id]
-      );
-    } else {
-      await client.query(
-        `UPDATE allocations SET handed_over_kg = $1, accepted_kg = 0, status = 'disputed', decision_reason = $2 WHERE id = $3;`,
-        [handedOverKg.toFixed(3), `Disputed by buyer: ${reason.trim()}`, id]
-      );
-    }
+    await client.query(
+      "UPDATE allocations SET status = 'disputed', decision_reason = $1 WHERE id = $2",
+      [reason.trim(), id],
+    );
 
     const disputedKg = handedOverKg;
-    const unitPrice = BigInt(alloc.agreed_unit_price_cents);
+    const unitPrice = BigInt(alloc.settlement_unit_price_cents);
     const disputedCents = BigInt(Math.round(disputedKg * Number(unitPrice)));
     const opKey = operationKey || `dispute:full:${req.user.id}:${alloc.id}:${Date.now()}`;
 
@@ -664,6 +675,10 @@ export async function resolveDispute(req, res, next) {
     if (!resolution || typeof resolution !== 'string' || resolution.trim().length === 0) {
       return res.status(422).json({ error: 'Formal resolution verdict and explanation is required', requestId: req.requestId });
     }
+    if (!/^\d{1,9}(?:\.\d{1,3})?$/.test(String(resolvedKg)) ||
+        ![settlementCents, refundCents].every((amount) => /^\d{1,19}$/.test(String(amount)))) {
+      return res.status(422).json({ error: 'Enter a valid quantity and non-negative integer amounts in cents.', requestId: req.requestId });
+    }
 
     await client.query('BEGIN');
 
@@ -696,10 +711,10 @@ export async function resolveDispute(req, res, next) {
       });
     }
 
-    if (finalSettlementCents + finalRefundCents > disputedCentsVal) {
+    if (finalSettlementCents > disputedCentsVal) {
       await client.query('ROLLBACK');
       return res.status(422).json({
-        error: `Total resolution amount (${finalSettlementCents + finalRefundCents} cents) cannot exceed disputed value (${disputedCentsVal} cents)`,
+        error: `Settlement cannot exceed the disputed value (${disputedCentsVal} cents).`,
         requestId: req.requestId
       });
     }
@@ -737,6 +752,14 @@ export async function resolveDispute(req, res, next) {
     const allocRes = await client.query('SELECT * FROM allocations WHERE id = $1 FOR UPDATE;', [dispute.allocation_id]);
     if (allocRes.rows[0]) {
       const alloc = allocRes.rows[0];
+      if (finalSettlementCents + finalRefundCents !== BigInt(alloc.held_cents)) {
+        await client.query('ROLLBACK');
+        return res.status(422).json({ error: `Settlement and refund must allocate all ${alloc.held_cents} held cents.`, requestId: req.requestId });
+      }
+      if (alloc.status === 'partially_accepted') {
+        await client.query("UPDATE allocations SET status = 'disputed' WHERE id = $1", [alloc.id]);
+      }
+      await postEscrowMovement(client, alloc, req.user.id, 'resolve', finalSettlementCents, finalRefundCents);
       const newAcceptedKg = (parseFloat(alloc.accepted_kg) + resolvedKgNum).toFixed(3);
       const newSettledCents = (BigInt(alloc.settled_cents || '0') + finalSettlementCents).toString();
       const newRefundedCents = (BigInt(alloc.refunded_cents || '0') + finalRefundCents).toString();
@@ -764,6 +787,7 @@ export async function resolveDispute(req, res, next) {
           dispute.allocation_id
         ]
       );
+      await completeDeliveredOrder(client, alloc.order_id);
 
       // Notify buyer and farmer
       const notifKey = `notif:resolve:${id}:${Date.now()}`;

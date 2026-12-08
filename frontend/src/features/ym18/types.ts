@@ -158,8 +158,8 @@ export interface DeliveryCheckpoint {
   step: number;
   name: string;
   location: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   status: 'completed' | 'current' | 'pending';
   timestamp: string | null;
   date: string | null;
@@ -168,7 +168,7 @@ export interface DeliveryCheckpoint {
 
 export interface DeliveryCarrier {
   driverName: string;
-  driverPhone: string;
+  driverPhone: string | null;
   company: string;
   vehicleNumber: string;
   vehicleType: string;
@@ -180,8 +180,8 @@ export interface DeliveryLocation {
   farmName?: string;
   address: string;
   district: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   farmerName?: string;
   recipientName?: string;
   specialInstructions?: string;
@@ -191,9 +191,9 @@ export interface DeliveryTrackingInfo {
   deliveryStatus: 'in_transit' | 'delivered' | 'processing' | 'pending' | 'cancelled';
   statusLabel: string;
   estimatedArrival: string | null;
-  progressPercentage: number;
+  progressPercentage: number | null;
   distanceRemainingKm: number | null;
-  totalDistanceKm: number;
+  totalDistanceKm: number | null;
   currentPosition: {
     latitude: number;
     longitude: number;

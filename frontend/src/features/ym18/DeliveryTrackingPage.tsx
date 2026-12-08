@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { isAxiosError } from 'axios';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -44,6 +45,9 @@ export const DeliveryTrackingPage: React.FC = () => {
   const [supportCategory, setSupportCategory] = useState<string>('delay');
   const [supportMessage, setSupportMessage] = useState<string>('');
   const [supportSubmitted, setSupportSubmitted] = useState<boolean>(false);
+  const [supportBusy, setSupportBusy] = useState(false);
+  const [supportError, setSupportError] = useState('');
+  const supportAttempt = useRef<{ message: string; key: string }>();
   const [zoomLevel, setZoomLevel] = useState<number>(1);
 
   const fetchDeliveryData = useCallback(async () => {
@@ -81,14 +85,29 @@ export const DeliveryTrackingPage: React.FC = () => {
     fetchDeliveryData();
   }, [fetchDeliveryData]);
 
-  const handleSupportSubmit = (e: React.FormEvent) => {
+  const handleSupportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSupportSubmitted(true);
-    setTimeout(() => {
-      setSupportSubmitted(false);
-      setIsSupportModalOpen(false);
+    if (!data || supportBusy) return;
+    if (supportMessage.trim().length < 20) {
+      setSupportError('Enter at least 20 characters about the delivery issue.');
+      return;
+    }
+    const message = `Order ${data.order.orderCode} · ${supportCategory}\n${supportMessage.trim()}`;
+    if (supportAttempt.current?.message !== message) supportAttempt.current = { message, key: crypto.randomUUID() };
+    setSupportBusy(true);
+    setSupportError('');
+    try {
+      await api.post('/ym31/requests', {
+        subject: `Delivery support · ${data.order.orderCode}`, category: 'workspace', message, requestKey: supportAttempt.current.key,
+      });
+      setSupportSubmitted(true);
       setSupportMessage('');
-    }, 2000);
+      supportAttempt.current = undefined;
+    } catch (cause) {
+      setSupportError(isAxiosError(cause) ? cause.response?.data?.error || 'Could not submit your support request.' : 'Could not submit your support request.');
+    } finally {
+      setSupportBusy(false);
+    }
   };
 
   const getStatusBadgeClass = (status: OrderDisplayStatus) => {
@@ -284,14 +303,14 @@ export const DeliveryTrackingPage: React.FC = () => {
             <div>
               <div className="text-[10px] uppercase font-bold tracking-wider text-[#78877D]">Distance Status</div>
               <div className="text-xs font-bold text-[#263A31] mt-0.5">
-                {isDelivered ? '0.0 km (Delivered)' : (tracking.distanceRemainingKm ? `${tracking.distanceRemainingKm} km remaining` : 'Pending Dispatch')}
+                {isDelivered ? 'Delivered' : 'Live distance unavailable'}
               </div>
             </div>
           </div>
         </div>
 
         {/* Progress Bar Strip */}
-        <div className="pt-4">
+        {tracking.progressPercentage !== null && <div className="pt-4">
           <div className="flex items-center justify-between text-xs mb-1.5 font-medium">
             <span className="text-[#78877D] flex items-center gap-1.5">
               <Navigation size={13} className="text-[#315A42]" />
@@ -310,11 +329,11 @@ export const DeliveryTrackingPage: React.FC = () => {
           <div className="flex items-center justify-between text-[11px] text-[#78877D] mt-1.5">
             <span>Pickup: {pickup.district}</span>
             <span className="font-medium text-[#263A31]">
-              {isInTransit ? 'A1 Highway Kadawatha' : (isDelivered ? 'Delivered' : 'Farm Dispatch')}
+              {tracking.statusLabel}
             </span>
             <span>Destination: {destination.district}</span>
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Simulation Transparency Alert */}
@@ -338,11 +357,11 @@ export const DeliveryTrackingPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <MapPin size={16} className="text-[#315A42]" />
                 <h2 className="text-xs font-bold text-[#315A42] uppercase tracking-wider">
-                  Live Logistics Route Map
+                  Delivery route
                 </h2>
               </div>
               <div className="flex items-center gap-2 text-xs">
-                <a
+                {pickup.latitude !== null && pickup.longitude !== null && destination.latitude !== null && destination.longitude !== null && <a
                   href={`https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${pickup.latitude},${pickup.longitude};${destination.latitude},${destination.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -350,7 +369,7 @@ export const DeliveryTrackingPage: React.FC = () => {
                 >
                   <ExternalLink size={12} />
                   OpenStreetMap
-                </a>
+                </a>}
               </div>
             </div>
 
@@ -672,13 +691,13 @@ export const DeliveryTrackingPage: React.FC = () => {
                       <div className="text-[11px] text-[#78877D]">{carrier.company}</div>
                     </div>
                   </div>
-                  <a
+                  {carrier.driverPhone && <a
                     href={`tel:${carrier.driverPhone}`}
                     className="inline-flex items-center gap-1.5 h-[36px] px-3 bg-[#315A42] hover:bg-[#264834] text-white rounded-[8px] text-[12px] font-semibold transition-colors cursor-pointer"
                   >
                     <Phone size={13} />
                     Call Driver
-                  </a>
+                  </a>}
                 </div>
 
                 <div className="bg-[#F6F7F3] rounded-[6px] p-3 border border-[#E0E7E1] space-y-2 text-xs">
@@ -780,20 +799,20 @@ export const DeliveryTrackingPage: React.FC = () => {
             </div>
             <div className="flex items-center gap-2 pt-1">
               <button
-                onClick={() => setIsSupportModalOpen(true)}
+                onClick={() => { setSupportSubmitted(false); setSupportError(''); setIsSupportModalOpen(true); }}
                 className="flex-1 h-[36px] bg-[#315A42] hover:bg-[#264834] text-white rounded-[8px] text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Headphones size={14} />
                 Contact Support
               </button>
-              <a
+              {supportContact.phone && <a
                 href={`tel:${supportContact.phone}`}
                 className="h-[36px] px-3 bg-white border border-[#E0E7E1] hover:bg-[#F6F7F3] text-[#315A42] rounded-[8px] text-[13px] font-semibold transition-colors flex items-center justify-center gap-1.5"
                 title="Call 24/7 Hotline"
               >
                 <Phone size={14} />
                 Direct Hotline
-              </a>
+              </a>}
             </div>
           </div>
         </div>
@@ -826,13 +845,14 @@ export const DeliveryTrackingPage: React.FC = () => {
                 <div className="w-12 h-12 rounded-full bg-[#EAF2E8] text-[#315A42] mx-auto flex items-center justify-center">
                   <CheckCircle2 size={24} />
                 </div>
-                <h4 className="text-sm font-bold text-[#315A42]">Ticket Dispatched to Fleet Command</h4>
+                <h4 className="text-sm font-bold text-[#315A42]">Support request saved</h4>
                 <p className="text-xs text-[#78877D] max-w-xs mx-auto">
-                  A logistics coordinator will review your request and contact you shortly.
+                  Follow replies in Help &amp; Support → My Requests.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSupportSubmit} className="space-y-3 text-xs">
+                {supportError && <p role="alert">{supportError}</p>}
                 <div>
                   <label className="block text-[11px] font-bold text-[#263A31] uppercase tracking-wider mb-1">
                     Issue Category
@@ -855,7 +875,7 @@ export const DeliveryTrackingPage: React.FC = () => {
                   </label>
                   <textarea
                     rows={3}
-                    required
+                    required minLength={20} maxLength={3600}
                     value={supportMessage}
                     onChange={(e) => setSupportMessage(e.target.value)}
                     placeholder="Provide details regarding the delivery or access gate..."
@@ -863,12 +883,12 @@ export const DeliveryTrackingPage: React.FC = () => {
                   />
                 </div>
 
-                <div className="bg-[#F6F7F3] p-2.5 rounded-[6px] border border-[#E0E7E1] flex items-center justify-between text-[11px]">
+                {supportContact.phone && <div className="bg-[#F6F7F3] p-2.5 rounded-[6px] border border-[#E0E7E1] flex items-center justify-between text-[11px]">
                   <span className="text-[#78877D]">Logistics Hotline:</span>
                   <a href={`tel:${supportContact.phone}`} className="font-bold text-[#315A42] hover:underline">
                     {supportContact.phone}
                   </a>
-                </div>
+                </div>}
 
                 <div className="flex items-center justify-end gap-2 pt-2">
                   <button
@@ -880,6 +900,7 @@ export const DeliveryTrackingPage: React.FC = () => {
                   </button>
                   <button
                     type="submit"
+                    disabled={supportBusy}
                     className="inline-flex items-center gap-1.5 h-[36px] px-4 bg-[#315A42] hover:bg-[#264834] text-white rounded-[8px] text-[13px] font-semibold transition-colors cursor-pointer"
                   >
                     <Send size={13} />

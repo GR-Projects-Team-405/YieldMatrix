@@ -47,3 +47,55 @@ jobs:
           cache-dependency-path: ai-service/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -c "from main import app; paths = app.openapi()['paths']; assert {'/health', '/api/ai/demand-forecast', '/api/ai/price-insights', '/api/ai/weather-context'} <= paths.keys()"
+  fresh-database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ym_ci
+          POSTGRES_PASSWORD: ym_ci_local_only
+          POSTGRES_DB: yieldmatrix_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ym_ci -d yieldmatrix_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ym_ci:ym_ci_local_only@127.0.0.1:5432/yieldmatrix_ci
+      JWT_SECRET: yieldmatrix-isolated-ci-secret-not-for-deployment
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Apply schema and seed to empty PostgreSQL
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/schema.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/seed.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/20261208_wallet_provisioning.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/20261208_shared_operational_state.sql
+      - name: Verify backend readiness against the fresh database
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { once } from 'node:events';
+          import pool from './src/config/db.js';
+          import { app } from './src/server.js';
+          const server = app.listen(0, '127.0.0.1');
+          await once(server, 'listening');
+          try {
+            const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/ready');
+            assert.equal(response.status, 200);
+            assert.equal((await response.json()).database, 'ready');
+          } finally {
+            await new Promise(resolve => server.close(resolve));
+            await pool.end();
+          }
+          JS

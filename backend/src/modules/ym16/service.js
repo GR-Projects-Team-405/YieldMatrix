@@ -203,6 +203,24 @@ async function releaseEscrow(client, { orderId, actorId, requestId, reason }) {
   return { id: entryId, amount_cents: amountCents };
 }
 
+async function refundUnconfirmedAllocations(client, orderId, buyerId, actorId, items) {
+  const refundable = items.filter((row) => ['declined', 'expired', 'cancelled'].includes(row.allocation_status) && BigInt(row.held_cents) > 0n);
+  if (!refundable.length) return;
+  const wallet = await getBuyerWallet(client, buyerId);
+  for (const row of refundable) {
+    const key = `ym16:unconfirmed-refund:${row.allocation_id}`;
+    const allocation = await client.query(`UPDATE allocations SET refunded_cents = refunded_cents + held_cents, held_cents = 0
+      WHERE id = $1 AND held_cents = $2 RETURNING id`, [row.allocation_id, row.held_cents]);
+    if (!allocation.rowCount) throw new HttpError(409, 'Allocation escrow changed. Reload the reservation and try again.');
+    const { rows: [entry] } = await client.query(`INSERT INTO wallet_journal_entries
+      (event_type,event_reference,operation_key,amount_cents,order_id,allocation_id,actor_id)
+      VALUES ('refund',$1,$1,$2,$3,$4,$5) RETURNING id`, [key, row.held_cents, orderId, row.allocation_id, actorId]);
+    await client.query(`INSERT INTO wallet_journal_lines (entry_id,wallet_id,bucket,side,amount_cents)
+      VALUES ($1,$2,'held','debit',$3),($1,$2,'available','credit',$3)`, [entry.id, wallet.id, row.held_cents]);
+    await client.query('UPDATE wallets SET held_cents = held_cents - $2, available_cents = available_cents + $2 WHERE id = $1', [wallet.id, row.held_cents]);
+  }
+}
+
 async function loadOrderForBuyer(client, orderId, buyerId) {
   const { rows } = await client.query(
     `SELECT o.*, w.available_cents AS wallet_available_cents, w.held_cents AS wallet_held_cents, w.simulated AS wallet_simulated
@@ -352,6 +370,7 @@ export async function serializeReservation(client, order, requestId) {
   const auditTrail = await loadAudit(client, order.id);
   const ledger = await loadLedger(client, order.id);
   const holdEntry = ledger.find((entry) => entry.eventType === 'hold');
+  const lockedCents = itemRows.reduce((sum, item) => sum + Number(item.held_cents), 0);
   const maps = {
     harvest: items.filter((item) => item.latitude != null).map((item) => ({
       name: item.farmName,
@@ -397,7 +416,7 @@ export async function serializeReservation(client, order, requestId) {
       acceptedCount,
       pendingCount,
       supplierCount: items.length,
-      escrowState: holdEntry ? (ledger.some((entry) => entry.eventType === 'reversal') ? 'released' : 'held') : 'not_placed',
+      escrowState: lockedCents > 0 ? 'held' : ledger.some((entry) => entry.eventType === 'settlement') ? 'settled' : holdEntry ? 'released' : 'not_placed',
     },
     produce: {
       title: 'Mixed highland allotment',
@@ -416,7 +435,7 @@ export async function serializeReservation(client, order, requestId) {
     escrow: {
       simulated: true,
       requestedCents,
-      lockedCents: holdEntry && !ledger.some((entry) => entry.eventType === 'reversal') ? holdEntry.amountCents : 0,
+      lockedCents,
       walletAvailableCents: Number(order.wallet_available_cents || 0),
       walletHeldCents: Number(order.wallet_held_cents || 0),
       ledger,
@@ -427,7 +446,7 @@ export async function serializeReservation(client, order, requestId) {
       contractReference: contractReference(order.id),
       confirmedAt: order.updated_at,
       reservedKg: committedKg || requestedKg,
-      lockedCents: holdEntry?.amountCents || requestedCents,
+      lockedCents,
       execution: [
         { title: 'Telemetry monitoring', detail: 'Batch GPS and custody events remain on the shared trace record.' },
         { title: 'Pre-loading quality check', detail: 'Grade A inspection at pickup before weighbridge handover.' },
@@ -616,6 +635,7 @@ export async function confirmReservation(buyerId, orderId, actorId, requestId) {
     const items = await loadItems(client, orderId);
     const accepted = items.filter((item) => item.allocation_status === 'supplier_accepted');
     if (!accepted.length) throw new HttpError(409, 'No accepted supplier allocations to confirm');
+    await refundUnconfirmedAllocations(client, orderId, buyerId, actorId, items);
     for (const row of accepted) {
       const terms = row.original_terms || {};
       const committedKg = Math.min(Number(row.agreed_kg), Number(terms.offered_kg || row.agreed_kg)).toFixed(3);
@@ -668,7 +688,7 @@ export async function createReservation(buyerId, actorId, body, requestId) {
       throw new HttpError(409, 'One or more commitments are unavailable or already assigned');
     }
     const { rows: existing } = await client.query(
-      `SELECT allocation_id FROM allocations WHERE future_commitment_id = ANY($1::uuid[]) LIMIT 1`,
+      `SELECT id FROM allocations WHERE future_commitment_id = ANY($1::uuid[]) LIMIT 1`,
       [commitmentIds],
     );
     if (existing[0]) throw new HttpError(409, 'A commitment is already assigned to a reservation');

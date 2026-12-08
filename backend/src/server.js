@@ -4,6 +4,7 @@ import cors from 'cors';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import pool from './config/db.js';
+import { validateProductionConfig } from './config/production.js';
 import authRoutes from './modules/auth/demoAuthRoutes.js';
 import ym01Routes from './modules/ym01/routes.js';
 import ym02Routes from './modules/ym02/routes.js';
@@ -43,14 +44,44 @@ import ym32Routes from './modules/ym32/routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
-app.use((req, res, next) => { req.requestId = randomUUID(); res.setHeader('X-Request-ID', req.requestId); next(); });
+app.use((req, res, next) => {
+  req.requestId = randomUUID();
+  res.setHeader('X-Request-ID', req.requestId);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173', credentials: true }));
 app.use(express.json({ limit: '64kb' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'yieldmatrix-api', requestId: req.requestId }));
 app.get('/health', (req, res) => res.json({ status: 'ok', message: 'YieldMatrix API is running', requestId: req.requestId }));
 app.get('/api/ready', async (req, res) => {
   try {
-    await pool.query('SELECT 1');
+    const { rows: [readiness] } = await pool.query(`SELECT
+      to_regclass('public.auth_rate_limits') IS NOT NULL
+        AND to_regclass('public.market_upload_previews') IS NOT NULL
+        AND to_regclass('public.password_reset_tokens') IS NOT NULL
+        AND to_regclass('public.buyer_profiles') IS NOT NULL
+        AND to_regclass('public.driver_profiles') IS NOT NULL
+        AND to_regclass('public.forecast_runs') IS NOT NULL
+        AND to_regclass('public.support_requests') IS NOT NULL
+        AND EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'provision_approved_user_wallet'
+          AND tgrelid = to_regclass('public.users') AND tgenabled IN ('O','A')) AS schema_ready`);
+    if (!readiness.schema_ready) {
+      return res.status(503).json({ status: 'unavailable', database: 'migration_required', requestId: req.requestId });
+    }
+    if (process.env.NODE_ENV === 'production') {
+      const { rows: [result] } = await pool.query(`SELECT EXISTS (
+        SELECT 1 FROM users WHERE role = 'admin' AND approval_status = 'approved'
+          AND id <> '44444444-4444-4444-4444-444444444444'
+          AND split_part(password_hash, '$', 1) = 'scrypt'
+          AND split_part(password_hash, '$', 2) = '32768'
+          AND split_part(password_hash, '$', 3) = '8'
+          AND split_part(password_hash, '$', 4) = '3'
+      ) AS admin_ready`);
+      if (!result.admin_ready) return res.status(503).json({ status: 'unavailable', database: 'ready', admin: 'setup_required', requestId: req.requestId });
+    }
   } catch {
     return res.status(503).json({ status: 'unavailable', database: 'unavailable', requestId: req.requestId });
   }
@@ -172,6 +203,7 @@ app.use((error, req, res, next) => {
 });
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.JWT_SECRET) throw new Error('Set JWT_SECRET in backend/.env before starting');
+  validateProductionConfig();
   const port = process.env.PORT || 5000;
   const server = app.listen(port, () => console.log(`YieldMatrix API: http://localhost:${port}`));
   server.on('error', (error) => {

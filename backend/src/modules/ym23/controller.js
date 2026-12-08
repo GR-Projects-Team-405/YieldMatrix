@@ -451,6 +451,7 @@ export async function recordPickup(req, res, next) {
       );
     }
 
+    await client.query("UPDATE trips SET status = 'in_progress' WHERE id = $1 AND status = 'assigned'", [stop.tripId]);
     const eventResult = await client.query(
       `INSERT INTO custody_events
          (allocation_id, trip_id, order_id, event_type, quantity_kg, actor_id, occurred_at, operation_key)

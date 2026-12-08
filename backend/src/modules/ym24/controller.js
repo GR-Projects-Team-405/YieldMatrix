@@ -342,6 +342,10 @@ export async function recordHandover(client, { userId, tripId, handedOverKg, rec
   if (trip.rows[0].status !== 'in_progress') {
     return { status: 409, body: { message: 'This trip is not waiting for a handover.' } };
   }
+  const pendingStops = await client.query("SELECT 1 FROM trip_stops WHERE trip_id = $1 AND status = 'pending' LIMIT 1", [tripId]);
+  if (pendingStops.rowCount) {
+    return { status: 409, body: { message: 'Finish or report an exception for each pickup stop before recording handover.' } };
+  }
 
   const allocs = await client.query(
     `SELECT a.id, a.picked_up_kg
@@ -366,10 +370,11 @@ export async function recordHandover(client, { userId, tripId, handedOverKg, rec
     remaining -= take;
     if (take === 0) continue;
     const kg = (take / 1000).toFixed(3);
+    await client.query("UPDATE allocations SET status = 'picked_up' WHERE id = $1 AND status = 'committed' AND picked_up_kg > 0", [a.id]);
     await client.query(
       `INSERT INTO custody_events
-         (allocation_id, trip_id, order_id, event_type, quantity_kg, actor_id, acknowledgement, evidence, operation_key)
-       VALUES ($1, $2, $3, 'handover', $4, $5, $6, $7::jsonb, $8)`,
+         (allocation_id, trip_id, order_id, event_type, quantity_kg, actor_id, acknowledgement, evidence, operation_key, occurred_at)
+       VALUES ($1, $2, $3, 'handover', $4, $5, $6, $7::jsonb, $8, clock_timestamp())`,
       [a.id, tripId, trip.rows[0].order_id, kg, userId, recipient, JSON.stringify(evidence), `${baseKey}:${a.id}`]
     );
     await client.query(
@@ -382,6 +387,8 @@ export async function recordHandover(client, { userId, tripId, handedOverKg, rec
   }
 
   await client.query(`UPDATE trips SET status = 'handed_over' WHERE id = $1`, [tripId]);
+  await client.query(`UPDATE vehicles SET availability = 'available'
+    WHERE id = (SELECT vehicle_id FROM trips WHERE id = $1) AND availability = 'on_trip'`, [tripId]);
   return { status: 201, body: { duplicate: false, handedOverKg: grams(handedOverKg) / 1000 } };
 }
 
