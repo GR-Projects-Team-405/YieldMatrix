@@ -58,8 +58,8 @@ function getAccountIdShort(id: string): string {
 
 export default function ApprovalRequests() {
   const [requests, setRequests] = useState<ApprovalRequest[]>([]);
-  const [stats, setStats] = useState<ApprovalStats>({ pending: 12, approved: 8, rejected: 2 });
-  const [pagination, setPagination] = useState<PaginationMeta>({ total: 12, page: 1, limit: 5, totalPages: 3 });
+  const [stats, setStats] = useState<ApprovalStats>({ pending: 0, approved: 0, rejected: 0 });
+  const [pagination, setPagination] = useState<PaginationMeta>({ total: 0, page: 1, limit: 5, totalPages: 1 });
 
   // Filters & State
   const [statusFilter, setStatusFilter] = useState<'pending' | 'approved' | 'rejected' | 'all'>('pending');
@@ -165,12 +165,15 @@ export default function ApprovalRequests() {
 
       setToastMessage(
         actionType === 'approve'
-          ? `${selectedUser.name} has been approved successfully.`
+          ? `${selectedUser.name} can now sign in.`
           : `${selectedUser.name}'s registration has been rejected.`
       );
 
-      closeActionModal();
-      fetchRequests(currentPage);
+      setSelectedUser(null);
+      setActionType(null);
+      setActionReason('');
+      if (currentPage > 1 && requests.length === 1) setCurrentPage(currentPage - 1);
+      else fetchRequests(currentPage);
     } catch {
       setError(`Failed to ${actionType} registration. Please try again.`);
     } finally {

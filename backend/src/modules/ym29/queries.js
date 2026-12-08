@@ -3,6 +3,7 @@
 
 import pool from '../../config/db.js';
 import { buildCompositeKey } from './csvValidator.js';
+import { decideStagedUpload } from './uploadStore.js';
 
 export function isDatabaseConfigured() {
   return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0);
@@ -184,6 +185,7 @@ export async function commitMarketUpload({
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    const upload = await decideStagedUpload(client, uploadId, importedBy, 'committed');
 
     // Re-check duplicates inside the transaction to prevent concurrent race conditions
     const candidates = rows.map((r) => ({
@@ -260,7 +262,7 @@ export async function commitMarketUpload({
     );
 
     await client.query('COMMIT');
-    return { insertedCount: rows.length, safeChanges };
+    return { insertedCount: rows.length, safeChanges, upload };
   } catch (error) {
     try {
       await client.query('ROLLBACK');
@@ -290,20 +292,31 @@ export async function recordUploadRejection({
     status: 'rejected',
   };
 
-  await pool.query(
-    `INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes)
-     VALUES ($1, $2, $3, $4, $5, $6, $7::JSONB)`,
-    [
-      actorId,
-      'market_data.import_rejected',
-      'market_upload',
-      uploadId,
-      requestId || null,
-      reason,
-      JSON.stringify(safeChanges),
-    ],
-  );
-  return safeChanges;
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const upload = await decideStagedUpload(client, uploadId, actorId, 'rejected', reason);
+    await client.query(
+      `INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes)
+       VALUES ($1, $2, $3, $4, $5, $6, $7::JSONB)`,
+      [
+        actorId,
+        'market_data.import_rejected',
+        'market_upload',
+        uploadId,
+        requestId || null,
+        reason,
+        JSON.stringify(safeChanges),
+      ],
+    );
+    await client.query('COMMIT');
+    return upload;
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 export async function getAdminObservationStats() {

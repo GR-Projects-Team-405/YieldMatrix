@@ -397,6 +397,28 @@ CREATE TABLE IF NOT EXISTS wallets (
   CHECK ((account_type = 'simulation_source' AND owner_id IS NULL) OR (account_type <> 'simulation_source' AND owner_id IS NOT NULL))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_simulation_source_wallet ON wallets(account_type) WHERE account_type = 'simulation_source';
+CREATE OR REPLACE FUNCTION provision_approved_user_wallet() RETURNS trigger
+LANGUAGE plpgsql AS $
+BEGIN
+  IF NEW.approval_status = 'approved' AND NEW.role IN ('buyer', 'farmer') THEN
+    INSERT INTO wallets (owner_id, account_type)
+    VALUES (NEW.id, NEW.role)
+    ON CONFLICT (owner_id) DO NOTHING;
+  END IF;
+  RETURN NEW;
+END;
+$;
+
+DROP TRIGGER IF EXISTS provision_approved_user_wallet ON users;
+CREATE TRIGGER provision_approved_user_wallet
+AFTER INSERT OR UPDATE OF approval_status, role ON users
+FOR EACH ROW EXECUTE FUNCTION provision_approved_user_wallet();
+
+INSERT INTO wallets (owner_id, account_type)
+SELECT id, role FROM users
+WHERE approval_status = 'approved' AND role IN ('buyer', 'farmer')
+ON CONFLICT (owner_id) DO NOTHING;
+
 CREATE TABLE IF NOT EXISTS wallet_journal_entries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   event_type TEXT NOT NULL CHECK (event_type IN ('funding','hold','settlement','refund','payout_hold','payout','payout_release','reversal')),
@@ -737,6 +759,20 @@ CREATE INDEX IF NOT EXISTS trace_batch_idx ON trace_events(batch_id, occurred_at
 CREATE INDEX IF NOT EXISTS trace_retry_idx ON trace_events(next_retry_at) WHERE anchor_status IN ('unanchored','pending','failed');
 CREATE INDEX IF NOT EXISTS notifications_user_idx ON notifications(user_id, created_at);
 CREATE INDEX IF NOT EXISTS audit_target_idx ON audit_logs(target_type, target_id, occurred_at);
+CREATE TABLE IF NOT EXISTS market_upload_previews (
+  id UUID PRIMARY KEY,
+  expires_at TIMESTAMPTZ NOT NULL,
+  payload JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS market_upload_preview_expiry_idx ON market_upload_previews (expires_at);
+
+CREATE TABLE IF NOT EXISTS auth_rate_limits (
+  key TEXT PRIMARY KEY,
+  attempts INTEGER NOT NULL CHECK (attempts > 0),
+  expires_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_rate_limit_expiry_idx ON auth_rate_limits (expires_at);
+
 COMMIT;
 
 

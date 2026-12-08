@@ -1,27 +1,11 @@
-// YM29 · Yasindu Janapriya · Bounded in-memory staging store for two-step CSV upload review.
-// Avoids modifying database schema while keeping unapproved rows completely out of PostgreSQL.
+// Staged previews are separate from published market observations.
 
 import { randomUUID } from 'node:crypto';
+import pool from '../../config/db.js';
 
 const MAX_STAGED_UPLOADS = 25;
 const STAGED_TTL_MS = 30 * 60 * 1000; // 30 minutes
-const store = new Map();
-
-function pruneExpired() {
-  const now = Date.now();
-  for (const [id, entry] of store.entries()) {
-    if (entry.expiresAt <= now) {
-      store.delete(id);
-    }
-  }
-  while (store.size > MAX_STAGED_UPLOADS) {
-    const oldestKey = store.keys().next().value;
-    if (oldestKey) store.delete(oldestKey);
-    else break;
-  }
-}
-
-export function createStagedUpload({
+export async function createStagedUpload({
   uploadedBy,
   uploadedByName,
   fileName,
@@ -29,7 +13,6 @@ export function createStagedUpload({
   sampleData,
   validation,
 }) {
-  pruneExpired();
   const id = randomUUID();
   const now = new Date();
   const entry = {
@@ -60,44 +43,45 @@ export function createStagedUpload({
     decidedAt: null,
     decidedBy: null,
   };
-  store.set(id, entry);
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(29002)');
+    await client.query('DELETE FROM market_upload_previews WHERE expires_at <= now()');
+    const { rows: [capacity] } = await client.query('SELECT count(*)::int AS count FROM market_upload_previews');
+    if (capacity.count >= MAX_STAGED_UPLOADS) {
+      throw Object.assign(new Error('Upload preview capacity reached. Try again after older previews expire.'), { code: 'UPLOAD_PREVIEW_CAPACITY' });
+    }
+    await client.query('INSERT INTO market_upload_previews (id, expires_at, payload) VALUES ($1, $2, $3::jsonb)', [id, new Date(entry.expiresAt), JSON.stringify(entry)]);
+    await client.query('COMMIT');
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  } finally {
+    client.release();
+  }
   return entry;
 }
 
-export function getStagedUpload(id) {
-  pruneExpired();
-  return store.get(id) || null;
+export async function getStagedUpload(id) {
+  const { rows } = await pool.query('SELECT payload FROM market_upload_previews WHERE id = $1 AND expires_at > now()', [id]);
+  return rows[0]?.payload ?? null;
 }
 
-export function listPendingUploads() {
-  pruneExpired();
-  return Array.from(store.values())
-    .filter((entry) => entry.status === 'pending_review')
-    .map(serializeUploadSummary);
+export async function listPendingUploads() {
+  const { rows } = await pool.query(`SELECT payload - 'rows' - 'flaggedRows' - 'validatedRows' AS payload
+    FROM market_upload_previews WHERE expires_at > now() AND payload->>'status' = 'pending_review'
+    ORDER BY expires_at DESC LIMIT $1`, [MAX_STAGED_UPLOADS]);
+  return rows.map(({ payload }) => serializeUploadSummary(payload));
 }
 
-export function markUploadCommitted(id, adminId) {
-  const entry = store.get(id);
-  if (!entry) return null;
-  entry.status = 'committed';
-  entry.decidedBy = adminId;
-  entry.decidedAt = new Date().toISOString();
-  entry.canApprove = false;
-  // Release heavy payload from memory once persisted in PostgreSQL
-  entry.validatedRows = [];
-  return entry;
-}
-
-export function markUploadRejected(id, adminId, reason) {
-  const entry = store.get(id);
-  if (!entry) return null;
-  entry.status = 'rejected';
-  entry.decidedBy = adminId;
-  entry.decidedAt = new Date().toISOString();
-  entry.decisionReason = reason;
-  entry.canApprove = false;
-  entry.validatedRows = [];
-  return entry;
+export async function decideStagedUpload(client, id, adminId, status, reason = null) {
+  const decision = { status, decidedBy: adminId, decidedAt: new Date().toISOString(), decisionReason: reason, canApprove: false, validatedRows: [] };
+  const { rows } = await client.query(`UPDATE market_upload_previews SET payload = payload || $2::jsonb
+    WHERE id = $1 AND expires_at > now() AND payload->>'status' = 'pending_review'
+    RETURNING payload - 'rows' - 'flaggedRows' AS payload`, [id, JSON.stringify(decision)]);
+  if (!rows[0]) throw Object.assign(new Error('Upload preview has expired or has already been reviewed.'), { code: 'UPLOAD_ALREADY_REVIEWED' });
+  return rows[0].payload;
 }
 
 export function serializeUploadSummary(entry) {

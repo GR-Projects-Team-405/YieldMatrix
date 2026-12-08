@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import pool from '../../config/db.js';
 
-const BUYER_DEMO = '22222222-2222-2222-2222-222222222222';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HOLD_HOURS = 4;
 const HOLD_MINUTES = 30;
@@ -47,13 +46,14 @@ async function expireHolds(client) {
        AND o.operation_key LIKE 'ym16:%'`,
   );
   for (const row of rows) {
-    await client.query(
-      `UPDATE reservations SET status = 'expired', terminal_at = now() WHERE id = $1 AND status = 'active'`,
+    const expired = await client.query(
+      `UPDATE reservations SET status = 'expired', terminal_at = now() WHERE id = $1 AND status = 'active' AND expires_at <= now()`,
       [row.id],
     );
+    if (expired.rowCount === 0) continue;
     await client.query(
       `UPDATE allocations SET status = 'expired', decision_reason = 'Reservation hold expired'
-       WHERE id = $1 AND status = 'held'`,
+       WHERE id = $1 AND status IN ('held', 'supplier_accepted')`,
       [row.allocation_id],
     );
   }
@@ -66,13 +66,31 @@ async function expireHolds(client) {
       [orderId],
     );
     if (remaining[0].active_holds === 0) {
-      await client.query(
+      const expiredOrder = await client.query(
         `UPDATE orders SET status = 'expired', updated_at = now()
-         WHERE id = $1 AND status IN ('awaiting_suppliers', 'ready_to_confirm')`,
+         WHERE id = $1 AND status IN ('awaiting_suppliers', 'ready_to_confirm')
+         RETURNING buyer_id`,
         [orderId],
       );
-      await releaseEscrow(client, { orderId, actorId: BUYER_DEMO, requestId: null, reason: 'Hold expired' });
+      if (expiredOrder.rowCount) {
+        await releaseEscrow(client, { orderId, actorId: expiredOrder.rows[0].buyer_id, requestId: null, reason: 'Automatic release after reservation hold expiry' });
+      }
     }
+  }
+}
+
+export async function sweepExpiredReservationHolds() {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows: [lock] } = await client.query('SELECT pg_try_advisory_xact_lock(16001) AS acquired');
+    if (lock.acquired) await expireHolds(client);
+    await client.query('COMMIT');
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  } finally {
+    client.release();
   }
 }
 

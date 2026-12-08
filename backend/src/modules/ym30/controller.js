@@ -273,7 +273,8 @@ export async function getStatus(req, res, next) {
       user: rows[0],
       requestId: req.requestId,
     });
-  } catch {
+  } catch (error) {
+    if (!req.user.demo) return next(error);
     // Graceful fallback for demo admin identity
     return res.json({
       module: 'YM30',
@@ -293,20 +294,21 @@ export async function getStatus(req, res, next) {
 // 1. Admin Dashboard (Overview page) -> GET /api/ym30/dashboard
 // ─────────────────────────────────────────────────────────────────────────────
 export async function getDashboard(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
   try {
-    let approvedMembers = 128;
-    let activeOrders = 36;
-    let openIncidents = 3;
-    let acceptedTradeCents = 184000000; // LKR 1.84M
-    let pendingApprovals = 12;
-    let readyForDispatch = 4;
-    let driverExceptions = 3;
-    let participationRoles = [
+    let approvedMembers = req.user.demo ? 128 : 0;
+    let activeOrders = req.user.demo ? 36 : 0;
+    let openIncidents = req.user.demo ? 3 : 0;
+    let acceptedTradeCents = req.user.demo ? 184000000 : 0;
+    let pendingApprovals = req.user.demo ? 12 : 0;
+    let readyForDispatch = req.user.demo ? 4 : 0;
+    let driverExceptions = req.user.demo ? 3 : 0;
+    let participationRoles = req.user.demo ? [
       { role: 'farmer', count: 84 },
       { role: 'buyer', count: 32 },
       { role: 'driver', count: 12 },
-    ];
-    let recentMembers = DEMO_MEMBERS.slice(0, 10).map((r) => ({
+    ] : [];
+    let recentMembers = demoMembers.slice(0, 10).map((r) => ({
       id: r.id,
       name: r.name,
       email: r.email,
@@ -315,10 +317,10 @@ export async function getDashboard(req, res, next) {
       approvalStatus: r.approvalStatus,
       createdAt: r.createdAt,
     }));
-    let pendingReview = [
+    const pendingReview = req.user.demo ? [
       { id: 'rev-1', reference: 'YM 1039 • Delay', category: 'Delivery incident', priority: 'High', assignedTo: 'Operations', status: 'Needs review' },
       { id: 'rev-2', reference: 'YM 1038 • Top up', category: 'Partner acceptance', priority: 'Medium', assignedTo: 'Finance', status: 'Disputed' },
-    ];
+    ] : [];
 
     try {
       const client = await pool.connect();
@@ -339,12 +341,12 @@ export async function getDashboard(req, res, next) {
         const tradeResult = await client.query(
           "SELECT COALESCE(SUM(agreed_value_cents), 0) AS total FROM allocations WHERE status IN ('accepted','partially_accepted','resolved') AND created_at >= NOW() - INTERVAL '30 days'"
         );
-        if (tradeResult.rows[0]?.total > 0) acceptedTradeCents = parseInt(tradeResult.rows[0].total, 10);
+        acceptedTradeCents = Number(tradeResult.rows[0]?.total || 0);
 
         // Query pending approvals count
         const pendingResult = await client.query("SELECT COUNT(*) AS count FROM users WHERE approval_status = 'pending'");
         const dbPending = parseInt(pendingResult.rows[0]?.count || '0', 10);
-        if (dbPending > 0) pendingApprovals = dbPending;
+        pendingApprovals = dbPending;
 
         // Query breakdown by role
         const roleResult = await client.query(
@@ -372,7 +374,8 @@ export async function getDashboard(req, res, next) {
       } finally {
         client.release();
       }
-    } catch {
+    } catch (error) {
+      if (!req.user.demo) throw error;
       // Use illustrative demo stats
     }
 
@@ -406,13 +409,14 @@ export async function getDashboard(req, res, next) {
 // 2. People & Access Directory (Image 1) -> GET /api/ym30/members
 // ─────────────────────────────────────────────────────────────────────────────
 export async function getMembers(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
   try {
     const { search = '', role = 'all', status = 'all', sort = 'newest', page = '1', limit = '5' } = req.query;
 
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const limitNum = Math.max(1, parseInt(limit, 10) || 5);
 
-    let allMembers = [...DEMO_MEMBERS];
+    let allMembers = [...demoMembers];
 
     try {
       const dbResult = await pool.query(
@@ -431,11 +435,12 @@ export async function getMembers(req, res, next) {
           createdAt: r.created_at,
         }));
         const existingEmails = new Set(dbUsers.map((u) => u.email.toLowerCase()));
-        const uniqueDemo = DEMO_MEMBERS.filter((d) => !existingEmails.has(d.email.toLowerCase()));
+        const uniqueDemo = demoMembers.filter((d) => !existingEmails.has(d.email.toLowerCase()));
         allMembers = [...dbUsers, ...uniqueDemo];
       }
-    } catch {
-      // Use DEMO_MEMBERS
+    } catch (error) {
+      if (!req.user.demo) throw error;
+      // Use demoMembers
     }
 
     // Global counts matching Image 1
@@ -512,13 +517,14 @@ export async function getMembers(req, res, next) {
 // 3. Suspended Accounts (Image 2) -> GET /api/ym30/suspended
 // ─────────────────────────────────────────────────────────────────────────────
 export async function getSuspendedAccounts(req, res, next) {
+  const demoSuspended = req.user.demo ? DEMO_SUSPENDED : [];
   try {
     const { search = '', role = 'all', reason = 'all', sort = 'newest', page = '1', limit = '5' } = req.query;
 
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const limitNum = Math.max(1, parseInt(limit, 10) || 5);
 
-    let allSuspended = [...DEMO_SUSPENDED];
+    let allSuspended = [...demoSuspended];
 
     try {
       const dbResult = await pool.query(
@@ -536,11 +542,12 @@ export async function getSuspendedAccounts(req, res, next) {
           approvalStatus: 'suspended',
         }));
         const existingIds = new Set(dbSuspended.map((u) => u.id));
-        const uniqueDemo = DEMO_SUSPENDED.filter((d) => !existingIds.has(d.id));
+        const uniqueDemo = demoSuspended.filter((d) => !existingIds.has(d.id));
         allSuspended = [...dbSuspended, ...uniqueDemo];
       }
-    } catch {
-      // Use DEMO_SUSPENDED
+    } catch (error) {
+      if (!req.user.demo) throw error;
+      // Use demoSuspended
     }
 
     // Filter by role
@@ -606,18 +613,20 @@ export async function getSuspendedAccounts(req, res, next) {
 // 4. Restore Member Access -> PATCH /api/ym30/members/:id/restore
 // ─────────────────────────────────────────────────────────────────────────────
 export async function restoreMember(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
+  const demoSuspended = req.user.demo ? DEMO_SUSPENDED : [];
   try {
     const { id } = req.params;
 
     // Update in-memory lists for immediate responsiveness
-    const suspIndex = DEMO_SUSPENDED.findIndex((d) => d.id === id);
+    const suspIndex = demoSuspended.findIndex((d) => d.id === id);
     if (suspIndex !== -1) {
-      DEMO_SUSPENDED.splice(suspIndex, 1);
+      demoSuspended.splice(suspIndex, 1);
     }
-    const memIndex = DEMO_MEMBERS.findIndex((d) => d.id === id);
+    const memIndex = demoMembers.findIndex((d) => d.id === id);
     if (memIndex !== -1) {
-      DEMO_MEMBERS[memIndex].approvalStatus = 'approved';
-      DEMO_MEMBERS[memIndex].approvalReason = null;
+      demoMembers[memIndex].approvalStatus = 'approved';
+      demoMembers[memIndex].approvalReason = null;
     }
 
     // Perform database transaction if connected
@@ -625,29 +634,35 @@ export async function restoreMember(req, res, next) {
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
-        await client.query(
+        const update = await client.query(
           "UPDATE users SET approval_status = 'approved', approved_by = $1, approval_reason = NULL, updated_at = NOW() WHERE id = $2",
           [req.user.id, id]
         );
-        await client.query(
-          "INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes, occurred_at) VALUES ($1, $2, 'user', $3, $4, $5, $6, NOW())",
-          [
-            req.user.id,
-            'user.restored',
-            id,
-            req.requestId,
-            'Account access restored by administrator',
-            JSON.stringify({ approval_status: 'approved' }),
-          ]
-        );
-        await client.query('COMMIT');
+        if (!update.rowCount) {
+          await client.query('ROLLBACK');
+          if (suspIndex === -1 && memIndex === -1) return res.status(404).json({ error: 'Member not found', requestId: req.requestId });
+        } else {
+          await client.query(
+            "INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes, occurred_at) VALUES ($1, $2, 'user', $3, $4, $5, $6, NOW())",
+            [
+              req.user.id,
+              'user.restored',
+              id,
+              req.requestId,
+              'Account access restored by administrator',
+              JSON.stringify({ approval_status: 'approved' }),
+            ]
+          );
+          await client.query('COMMIT');
+        }
       } catch (txErr) {
         await client.query('ROLLBACK');
         throw txErr;
       } finally {
         client.release();
       }
-    } catch {
+    } catch (error) {
+      if (suspIndex === -1 && memIndex === -1) throw error;
       // In-memory update preserved
     }
 
@@ -665,23 +680,25 @@ export async function restoreMember(req, res, next) {
 // 5. Suspend Member -> PATCH /api/ym30/members/:id/suspend
 // ─────────────────────────────────────────────────────────────────────────────
 export async function suspendMember(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
+  const demoSuspended = req.user.demo ? DEMO_SUSPENDED : [];
   try {
     const { id } = req.params;
     const { reason = 'Policy violation' } = req.body;
 
     // Update in-memory lists
-    const memIndex = DEMO_MEMBERS.findIndex((d) => d.id === id);
+    const memIndex = demoMembers.findIndex((d) => d.id === id);
     if (memIndex !== -1) {
-      DEMO_MEMBERS[memIndex].approvalStatus = 'suspended';
-      DEMO_MEMBERS[memIndex].approvalReason = reason;
-      DEMO_MEMBERS[memIndex].suspendedAt = new Date().toISOString();
+      demoMembers[memIndex].approvalStatus = 'suspended';
+      demoMembers[memIndex].approvalReason = reason;
+      demoMembers[memIndex].suspendedAt = new Date().toISOString();
 
-      DEMO_SUSPENDED.unshift({
-        id: DEMO_MEMBERS[memIndex].id,
-        name: DEMO_MEMBERS[memIndex].name,
-        email: DEMO_MEMBERS[memIndex].email,
-        role: DEMO_MEMBERS[memIndex].role,
-        district: DEMO_MEMBERS[memIndex].district,
+      demoSuspended.unshift({
+        id: demoMembers[memIndex].id,
+        name: demoMembers[memIndex].name,
+        email: demoMembers[memIndex].email,
+        role: demoMembers[memIndex].role,
+        district: demoMembers[memIndex].district,
         suspensionReason: reason,
         suspendedOn: new Date().toISOString(),
         approvalStatus: 'suspended',
@@ -693,29 +710,35 @@ export async function suspendMember(req, res, next) {
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
-        await client.query(
+        const update = await client.query(
           "UPDATE users SET approval_status = 'suspended', approved_by = $1, approval_reason = $2, session_version = session_version + 1, updated_at = NOW() WHERE id = $3",
           [req.user.id, reason, id]
         );
-        await client.query(
-          "INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes, occurred_at) VALUES ($1, $2, 'user', $3, $4, $5, $6, NOW())",
-          [
-            req.user.id,
-            'user.suspended',
-            id,
-            req.requestId,
-            reason,
-            JSON.stringify({ approval_status: 'suspended' }),
-          ]
-        );
-        await client.query('COMMIT');
+        if (!update.rowCount) {
+          await client.query('ROLLBACK');
+          if (memIndex === -1) return res.status(404).json({ error: 'Member not found', requestId: req.requestId });
+        } else {
+          await client.query(
+            "INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes, occurred_at) VALUES ($1, $2, 'user', $3, $4, $5, $6, NOW())",
+            [
+              req.user.id,
+              'user.suspended',
+              id,
+              req.requestId,
+              reason,
+              JSON.stringify({ approval_status: 'suspended' }),
+            ]
+          );
+          await client.query('COMMIT');
+        }
       } catch (txErr) {
         await client.query('ROLLBACK');
         throw txErr;
       } finally {
         client.release();
       }
-    } catch {
+    } catch (error) {
+      if (memIndex === -1) throw error;
       // In-memory update preserved
     }
 
@@ -739,35 +762,24 @@ export async function getApprovals(req, res, next) {
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const limitNum = Math.max(1, parseInt(limit, 10) || 5);
 
-    let allUsers = [...DEMO_MEMBERS];
+    const { rows } = await pool.query(
+      'SELECT id, name, email, phone, role, district, approval_status, approval_reason, created_at FROM users ORDER BY created_at DESC',
+    );
+    const allUsers = rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      email: row.email,
+      phone: row.phone,
+      role: row.role,
+      district: row.district,
+      approvalStatus: row.approval_status,
+      approvalReason: row.approval_reason,
+      createdAt: row.created_at,
+    }));
 
-    try {
-      const dbUsersResult = await pool.query(
-        'SELECT id, name, email, phone, role, district, approval_status, approval_reason, created_at FROM users ORDER BY created_at DESC'
-      );
-      if (dbUsersResult.rows.length > 0) {
-        const dbUsers = dbUsersResult.rows.map((r) => ({
-          id: r.id,
-          name: r.name,
-          email: r.email,
-          phone: r.phone,
-          role: r.role,
-          district: r.district,
-          approvalStatus: r.approval_status,
-          approvalReason: r.approval_reason,
-          createdAt: r.created_at,
-        }));
-        const existingEmails = new Set(dbUsers.map((u) => u.email.toLowerCase()));
-        const uniqueDemo = DEMO_MEMBERS.filter((d) => !existingEmails.has(d.email.toLowerCase()));
-        allUsers = [...dbUsers, ...uniqueDemo];
-      }
-    } catch {
-      // Use DEMO_MEMBERS
-    }
-
-    const pendingCount = 12;
-    const approvedCount = 8;
-    const rejectedCount = 2;
+    const pendingCount = allUsers.filter((user) => user.approvalStatus === "pending").length;
+    const approvedCount = allUsers.filter((user) => user.approvalStatus === "approved").length;
+    const rejectedCount = allUsers.filter((user) => user.approvalStatus === "rejected").length;
 
     let filtered = allUsers;
     if (status !== 'all') {
@@ -835,51 +847,46 @@ export async function updateApprovalStatus(req, res, next) {
       return res.status(400).json({ error: "Status must be 'approved' or 'rejected'", requestId: req.requestId });
     }
 
-    const demoIndex = DEMO_MEMBERS.findIndex((r) => r.id === id);
-    if (demoIndex !== -1) {
-      DEMO_MEMBERS[demoIndex].approvalStatus = status;
-      DEMO_MEMBERS[demoIndex].approvalReason = reason || null;
+    if (typeof id !== 'string' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) {
+      return res.status(400).json({ error: 'Invalid registration ID', requestId: req.requestId });
     }
 
-    let updatedUser = demoIndex !== -1 ? DEMO_MEMBERS[demoIndex] : null;
-
+    let updatedUser;
+    const client = await pool.connect();
     try {
-      const client = await pool.connect();
-      try {
-        await client.query('BEGIN');
-        const updateResult = await client.query(
-          `UPDATE users
-           SET approval_status = $1, approved_by = $2, approval_reason = $3, updated_at = NOW()
-           WHERE id = $4
-           RETURNING id, name, email, role, district, approval_status, approval_reason, created_at`,
-          [status, req.user.id, reason || null, id]
+      await client.query('BEGIN');
+      const updateResult = await client.query(
+        `UPDATE users
+         SET approval_status = $1, approved_by = $2, approval_reason = $3,
+             session_version = session_version + CASE WHEN $1 <> 'approved' AND approval_status = 'approved' THEN 1 ELSE 0 END,
+             updated_at = NOW()
+         WHERE id = $4
+         RETURNING id, name, email, role, district, approval_status, approval_reason, created_at`,
+        [status, req.user.id, reason || null, id]
+      );
+
+      if (updateResult.rows[0]) {
+        updatedUser = updateResult.rows[0];
+
+        await client.query(
+          `INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes, occurred_at)
+           VALUES ($1, $2, 'user', $3, $4, $5, $6, NOW())`,
+          [
+            req.user.id,
+            status === 'approved' ? 'user.approved' : 'user.rejected',
+            id,
+            req.requestId,
+            reason || `Registration ${status}`,
+            JSON.stringify({ approval_status: status }),
+          ]
         );
-
-        if (updateResult.rows[0]) {
-          updatedUser = updateResult.rows[0];
-
-          await client.query(
-            `INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, reason, safe_changes, occurred_at)
-             VALUES ($1, $2, 'user', $3, $4, $5, $6, NOW())`,
-            [
-              req.user.id,
-              status === 'approved' ? 'user.approved' : 'user.rejected',
-              id,
-              req.requestId,
-              reason || `Registration ${status}`,
-              JSON.stringify({ approval_status: status }),
-            ]
-          );
-        }
-        await client.query('COMMIT');
-      } catch (txErr) {
-        await client.query('ROLLBACK');
-        throw txErr;
-      } finally {
-        client.release();
       }
-    } catch {
-      // In-memory update preserved
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
     }
 
     if (!updatedUser) {
@@ -901,6 +908,8 @@ export async function updateApprovalStatus(req, res, next) {
 // 8. Single Account Details -> GET /api/ym30/accounts/:accountId
 // ─────────────────────────────────────────────────────────────────────────────
 export async function getAccountDetails(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
+  const demoSuspended = req.user.demo ? DEMO_SUSPENDED : [];
   try {
     const { accountId } = req.params;
 
@@ -937,12 +946,13 @@ export async function getAccountDetails(req, res, next) {
           }));
         }
       }
-    } catch {
+    } catch (error) {
+      if (!req.user.demo) throw error;
       // Database offline fallback
     }
 
     if (!account) {
-      const demoMatch = DEMO_MEMBERS.find((d) => d.id === accountId) || DEMO_SUSPENDED.find((d) => d.id === accountId);
+      const demoMatch = demoMembers.find((d) => d.id === accountId) || demoSuspended.find((d) => d.id === accountId);
       if (demoMatch) {
         account = {
           id: demoMatch.id,
@@ -1020,6 +1030,7 @@ export async function getAccountDetails(req, res, next) {
 // 9. Update Account Details -> PATCH /api/ym30/accounts/:accountId
 // ─────────────────────────────────────────────────────────────────────────────
 export async function updateAccountDetails(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
   try {
     const { accountId } = req.params;
     const { name, phone, district, role } = req.body;
@@ -1029,7 +1040,7 @@ export async function updateAccountDetails(req, res, next) {
     }
 
     // Update in-memory member if present
-    const mem = DEMO_MEMBERS.find((m) => m.id === accountId);
+    const mem = demoMembers.find((m) => m.id === accountId);
     if (mem) {
       if (name) mem.name = name;
       if (phone) mem.phone = phone;
@@ -1078,7 +1089,8 @@ export async function updateAccountDetails(req, res, next) {
       } finally {
         client.release();
       }
-    } catch {
+    } catch (error) {
+      if (!req.user.demo) throw error;
       // In-memory update preserved
     }
 
@@ -1101,6 +1113,7 @@ export async function updateAccountDetails(req, res, next) {
 // 10. Update Account Status -> PATCH /api/ym30/accounts/:accountId/status
 // ─────────────────────────────────────────────────────────────────────────────
 export async function updateAccountStatus(req, res, next) {
+  const demoMembers = req.user.demo ? DEMO_MEMBERS : [];
   try {
     const { accountId } = req.params;
     const { status, reason = '' } = req.body;
@@ -1114,7 +1127,7 @@ export async function updateAccountStatus(req, res, next) {
     }
 
     // In-memory update
-    const mem = DEMO_MEMBERS.find((m) => m.id === accountId);
+    const mem = demoMembers.find((m) => m.id === accountId);
     if (mem) {
       mem.approvalStatus = status;
       mem.approvalReason = reason || null;
@@ -1126,7 +1139,7 @@ export async function updateAccountStatus(req, res, next) {
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
-        const sessionIncrement = status === 'suspended' ? 1 : 0;
+        const sessionIncrement = status === 'approved' ? 0 : 1;
         const updateRes = await client.query(
           `UPDATE users
            SET approval_status = $1,
@@ -1162,7 +1175,8 @@ export async function updateAccountStatus(req, res, next) {
       } finally {
         client.release();
       }
-    } catch {
+    } catch (error) {
+      if (!req.user.demo) throw error;
       // In-memory update preserved
     }
 

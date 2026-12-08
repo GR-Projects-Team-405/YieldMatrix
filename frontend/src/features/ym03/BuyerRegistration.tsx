@@ -72,8 +72,8 @@ export default function BuyerRegistration() {
         {account ? <section className="buyer-register-card buyer-register-confirmation" aria-live="polite">
           <span className="buyer-register-icon"><BadgeCheck size={23} /></span>
           <span className="eyebrow">BUYER / SHOP REGISTRATION</span>
-          <h1>Your account is ready</h1>
-          <p>Thanks, {account.name}. Your Buyer / Shop account has been created. Sign in to continue to the marketplace.</p>
+          <h1>Your registration was submitted</h1>
+          <p>Thanks, {account.name}. You can sign in once an administrator approves your Buyer / Shop account.</p>
           <div className="buyer-register-actions"><Link className="button button-primary" to={loginTo}>Buyer Login <ArrowRight size={15} /></Link><Link className="button button-quiet" to="/catalogue">Browse Harvests</Link></div>
         </section> : <section className="buyer-register-card">
           <span className="buyer-register-icon"><Leaf size={23} /></span>

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { sharedAuthRateLimit } from '../../middleware/sharedAuthRateLimit.js';
 import jwt from 'jsonwebtoken';
 import pool from '../../config/db.js';
 import { verifyToken } from '../../middleware/authMiddleware.js';
@@ -20,18 +21,21 @@ function createToken(user, demo = false) {
   );
 }
 
-router.post('/register', async (req, res, next) => {
+router.post('/register', sharedAuthRateLimit('register', 8), async (req, res, next) => {
+  if (process.env.YM03_REGISTRATION_ENABLED !== 'true') {
+    return res.status(503).json({ error: 'Registration is currently unavailable.', requestId: req.requestId });
+  }
   try {
     const input = validateBuyerRegistration(req.body);
     const passwordHash = await hashPassword(input.password);
     const { rows } = await pool.query(
       `INSERT INTO users (name, email, role, approval_status, password_hash)
-       VALUES ($1, $2, 'buyer', 'approved', $3)
+       VALUES ($1, $2, 'buyer', 'pending', $3)
        RETURNING id, name, email, role, approval_status AS "approvalStatus"`,
       [input.name, input.email, passwordHash],
     );
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(201).json({ success: true, message: 'Buyer account created', user: rows[0], requestId: req.requestId });
+    return res.status(201).json({ success: true, message: 'Buyer registration submitted for approval', user: rows[0], requestId: req.requestId });
   } catch (error) {
     if (error instanceof AuthInputError) return res.status(422).json({ error: error.message, requestId: req.requestId });
     if (error.code === '23505') return res.status(409).json({ error: 'An account with this email already exists. Try signing in instead.', requestId: req.requestId });
@@ -39,7 +43,7 @@ router.post('/register', async (req, res, next) => {
   }
 });
 
-router.post('/login', async (req, res, next) => {
+router.post('/login', sharedAuthRateLimit('login', 10), async (req, res, next) => {
   try {
     const input = validateLogin(req.body);
     const { rows } = await pool.query(

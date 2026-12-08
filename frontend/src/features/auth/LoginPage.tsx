@@ -58,7 +58,10 @@ export default function LoginPage() {
     }
     setPending(role);
     setError('');
-    try { await demoLogin(role); navigate(`/${role}/overview`, { replace: true }); }
+    try {
+      await demoLogin(role);
+      navigate(role === 'admin' ? '/admin/people/approvals' : `/${role}/overview`, { replace: true });
+    }
     catch { setError('Unable to sign in. Check that the backend is running, then try again.'); }
     finally { setPending(null); }
   }
@@ -89,7 +92,7 @@ export default function LoginPage() {
             const Icon = accountIcons[role];
             const isSelected = highlightedRole === role;
             return <Button key={role} variant={isSelected ? 'secondary' : 'outline'} className={`login-role-option${isSelected ? ' is-selected' : ''}`} disabled={pending !== null} onClick={() => void loginDemoRole(role)} aria-pressed={isSelected}>
-              <span className="login-role-icon"><Icon size={19} /></span><span className="login-role-copy"><strong>{pending === role ? 'Signing you in…' : `Continue as ${label}`}</strong><small>{name} · Development sample</small></span><ArrowRight className="login-role-arrow" size={17} />
+              <span className="login-role-icon"><Icon size={19} /></span><span className="login-role-copy"><strong>{pending === role ? 'Signing you in…' : role === 'admin' ? 'Continue as Demo Admin' : `Continue as ${label}`}</strong><small>{role === 'admin' ? 'Review pending registrations' : `${name} · Development sample`}</small></span><ArrowRight className="login-role-arrow" size={17} />
             </Button>;
           })}
             <Button variant="outline" className="login-role-option" disabled={pending !== null} onClick={() => navigate('/login?role=buyer')}>

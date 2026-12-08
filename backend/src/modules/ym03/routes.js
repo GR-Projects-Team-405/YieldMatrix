@@ -1,5 +1,6 @@
 
 import { Router } from 'express';
+import { sharedAuthRateLimit } from '../../middleware/sharedAuthRateLimit.js';
 
 import {
   verifyToken,
@@ -20,12 +21,12 @@ const router = Router();
  */
 
 // Farmer, Buyer and Driver registration
-router.post('/register', registerAccount);
+router.post('/register', sharedAuthRateLimit('register', 8), registerAccount);
 
 // Farmer, Buyer and Driver login
-router.post('/login', loginAccount);
+router.post('/login', sharedAuthRateLimit('login', 10), loginAccount);
 
-router.post('/approval-status', checkApprovalStatus);
+router.post('/approval-status', sharedAuthRateLimit('approval-status', 10), checkApprovalStatus);
 
 /**
  * YM-03 Protected endpoints

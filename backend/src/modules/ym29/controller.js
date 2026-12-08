@@ -46,8 +46,6 @@ import {
   createStagedUpload,
   getStagedUpload,
   listPendingUploads,
-  markUploadCommitted,
-  markUploadRejected,
   serializeUploadSummary,
   serializeUploadDetail,
 } from './uploadStore.js';
@@ -524,7 +522,7 @@ export async function getAdminDatasets(req, res, next) {
     const caller = await requireApprovedCaller(req, res, { allowOfflineDemo: demoMode });
     if (!caller) return;
 
-    const pendingUploads = listPendingUploads();
+    const pendingUploads = caller.offlineDemo ? [] : await listPendingUploads();
 
     if (demoMode || caller.offlineDemo) {
       const todayIso = getColomboTodayIso();
@@ -816,7 +814,7 @@ export async function uploadMarketCsv(req, res, next) {
       });
     }
 
-    const staged = createStagedUpload({
+    const staged = await createStagedUpload({
       uploadedBy: caller.id,
       uploadedByName: caller.name,
       fileName: safeFileName,
@@ -845,7 +843,7 @@ export async function getUploadReview(req, res, next) {
       return res.status(400).json({ error: 'Invalid upload ID', requestId: req.requestId });
     }
 
-    const staged = getStagedUpload(id);
+    const staged = await getStagedUpload(id);
     if (!staged) {
       return res.status(404).json({
         error: 'Upload preview not found or expired. Please upload the CSV again.',
@@ -873,7 +871,7 @@ export async function commitUpload(req, res, next) {
       return res.status(400).json({ error: 'Invalid upload ID', requestId: req.requestId });
     }
 
-    const staged = getStagedUpload(id);
+    const staged = await getStagedUpload(id);
     if (!staged) {
       return res.status(404).json({
         error: 'Upload preview not found or expired. Please upload the CSV again.',
@@ -912,15 +910,14 @@ export async function commitUpload(req, res, next) {
         requestId: req.requestId,
       });
 
-      const updated = markUploadCommitted(staged.id, caller.id);
       return res.json({
         message: `Published ${result.insertedCount} market observation rows.`,
         inserted_count: result.insertedCount,
-        upload: serializeUploadSummary(updated),
+        upload: serializeUploadSummary(result.upload),
         requestId: req.requestId,
       });
     } catch (dbErr) {
-      if (dbErr.code === 'YM29_DUPLICATE_CONFLICT' || dbErr.code === '23505') {
+      if (['YM29_DUPLICATE_CONFLICT', '23505', 'UPLOAD_ALREADY_REVIEWED'].includes(dbErr.code)) {
         return res.status(409).json({
           error: dbErr.message || 'Commit rejected: one or more rows already exist in market_observations.',
           requestId: req.requestId,
@@ -944,7 +941,7 @@ export async function rejectUpload(req, res, next) {
       return res.status(400).json({ error: 'Invalid upload ID', requestId: req.requestId });
     }
 
-    const staged = getStagedUpload(id);
+    const staged = await getStagedUpload(id);
     if (!staged) {
       return res.status(404).json({
         error: 'Upload preview not found or expired.',
@@ -967,7 +964,7 @@ export async function rejectUpload(req, res, next) {
       });
     }
 
-    await recordUploadRejection({
+    const updated = await recordUploadRejection({
       uploadId: staged.id,
       actorId: caller.id,
       reason,
@@ -975,13 +972,15 @@ export async function rejectUpload(req, res, next) {
       requestId: req.requestId,
     });
 
-    const updated = markUploadRejected(staged.id, caller.id, reason);
     return res.json({
       message: 'Dataset upload rejected and recorded in audit log.',
       upload: serializeUploadSummary(updated),
       requestId: req.requestId,
     });
   } catch (error) {
+    if (error.code === 'UPLOAD_ALREADY_REVIEWED') {
+      return res.status(409).json({ error: error.message, requestId: req.requestId });
+    }
     next(error);
   }
 }

@@ -21,6 +21,7 @@ import ym13Routes from './modules/ym13/routes.js';
 import ym14Routes from './modules/ym14/routes.js';
 import ym15Routes from './modules/ym15/routes.js';
 import ym16Routes from './modules/ym16/routes.js';
+import { sweepExpiredReservationHolds } from './modules/ym16/service.js';
 import ym17Routes from './modules/ym17/routes.js';
 import ym18Routes from './modules/ym18/routes.js';
 import ym19Routes from './modules/ym19/routes.js';
@@ -34,6 +35,8 @@ import ym26Routes from './modules/ym26/routes.js';
 import ym27Routes from './modules/ym27/routes.js';
 import ym28Routes from './modules/ym28/routes.js';
 import ym29Routes from './modules/ym29/routes.js';
+import { refreshLiveForecasts } from './modules/ym29/forecastService.js';
+import { getColomboTodayIso } from './modules/ym29/analytics.js';
 import ym30Routes from './modules/ym30/routes.js';
 import ym31Routes from './modules/ym31/routes.js';
 import ym32Routes from './modules/ym32/routes.js';
@@ -45,6 +48,23 @@ app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173', cred
 app.use(express.json({ limit: '64kb' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'yieldmatrix-api', requestId: req.requestId }));
 app.get('/health', (req, res) => res.json({ status: 'ok', message: 'YieldMatrix API is running', requestId: req.requestId }));
+app.get('/api/ready', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+  } catch {
+    return res.status(503).json({ status: 'unavailable', database: 'unavailable', requestId: req.requestId });
+  }
+  let ai = 'not_configured';
+  if (process.env.AI_SERVICE_URL?.trim()) {
+    try {
+      const response = await fetch(new URL('/health', process.env.AI_SERVICE_URL.trim()), { signal: AbortSignal.timeout(1500), redirect: 'error' });
+      ai = response.ok && (await response.json()).service === 'yieldmatrix-ai' ? 'ready' : 'unavailable';
+    } catch {
+      ai = 'unavailable';
+    }
+  }
+  return res.json({ status: ai === 'unavailable' ? 'degraded' : 'ready', database: 'ready', ai, requestId: req.requestId });
+});
 app.use('/api/auth', authRoutes);
 
 // YM01 - Aathil Hakam: Public pages. Add routes inside modules/ym01/routes.js.
@@ -147,6 +167,7 @@ app.use((req, res) => res.status(404).json({ error: 'Route not found', requestId
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   const status = error.type === 'entity.parse.failed' ? 400 : error.type === 'entity.too.large' ? 413 : 500;
+  if (status === 500) console.error('API request failed', { requestId: req.requestId, method: req.method, code: error.code || error.name });
   res.status(status).json({ error: status === 400 ? 'Invalid JSON' : status === 413 ? 'Request too large' : 'Request could not be completed', requestId: req.requestId });
 });
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -162,14 +183,50 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   });
 
+  let expiryRun;
+  let nextCleanup = 0;
+  const expiryTimer = setInterval(() => {
+    if (expiryRun) return;
+    expiryRun = sweepExpiredReservationHolds()
+      .catch((error) => console.error('Reservation expiry failed', { code: error.code || error.name }))
+      .then(async () => {
+        if (Date.now() < nextCleanup) return;
+        await pool.query('DELETE FROM auth_rate_limits WHERE expires_at <= now()');
+        await pool.query('DELETE FROM market_upload_previews WHERE expires_at <= now()');
+        nextCleanup = Date.now() + 60 * 60 * 1000;
+      })
+      .catch((error) => console.error('Operational state cleanup failed', { code: error.code || error.name }))
+      .finally(() => { expiryRun = undefined; });
+  }, 60_000);
+  expiryTimer.unref();
+
+  let forecastRun;
+  let lastForecastDate;
+  const forecastTimer = process.env.AI_FORECAST_REFRESH_ENABLED === 'true'
+    ? setInterval(() => {
+      const serviceUrl = process.env.AI_SERVICE_URL?.trim();
+      const today = getColomboTodayIso();
+      if (!serviceUrl || forecastRun || today === lastForecastDate) return;
+      forecastRun = refreshLiveForecasts(serviceUrl)
+        .then((summary) => { if (summary) lastForecastDate = today; })
+        .catch((error) => console.error('Scheduled forecast refresh failed', { code: error.code || error.name }))
+        .finally(() => { forecastRun = undefined; });
+    }, 15 * 60_000)
+    : undefined;
+  forecastTimer?.unref();
+
   let shuttingDown = false;
   const shutdown = () => {
     if (shuttingDown) return;
     shuttingDown = true;
+    clearInterval(expiryTimer);
+    clearInterval(forecastTimer);
     const forceCloseTimer = setTimeout(() => server.closeAllConnections?.(), 5000);
     forceCloseTimer.unref();
     server.close(async () => {
       clearTimeout(forceCloseTimer);
+      await expiryRun;
+      await forecastRun;
       await pool.end().catch(() => {});
       process.exit(0);
     });
