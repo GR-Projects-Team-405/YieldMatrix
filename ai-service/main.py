@@ -31,5 +31,5 @@ def health():
     return {
         "status": "ok",
         "service": "yieldmatrix-ai",
-        "implementation": "Week 2 placeholder",
+        "implementation": "Price insights and sample weather",
     }

@@ -37,13 +37,6 @@ class PriceInsightsRequest(BaseModel):
 @router.post("/price-insights")
 def price_insights(request: PriceInsightsRequest):
 
-    reference_date = (
-        request.reference_date
-        or datetime.now(COLOMBO_TZ).date()
-    )
-
-    start_date = reference_date - timedelta(days=13)
-
     is_sample_data = not request.records
 
     # Load supplied records or local synthetic CSV.
@@ -66,6 +59,15 @@ def price_insights(request: PriceInsightsRequest):
     df["date"] = pd.to_datetime(
         df["date"], errors="raise"
     ).dt.date
+
+    reference_date = request.reference_date
+    if reference_date is None:
+        # Keep the fixed historical demo dataset usable as time passes.
+        if is_sample_data and not df.empty:
+            reference_date = df["date"].max()
+        else:
+            reference_date = datetime.now(COLOMBO_TZ).date()
+    start_date = reference_date - timedelta(days=13)
 
     # Filter matching crop, grade, district and dates.
     matching = df[
