@@ -93,8 +93,9 @@ export function getLoginError(error: unknown): LoginError {
 
     if (status === 403) {
       return {
-        message:
-          'Your account is not currently approved for access.',
+        message: data?.approvalStatus === 'pending'
+          ? 'Your account is awaiting admin approval. You can sign in once it is approved.'
+          : 'Your account is not currently approved for access. Please contact support.',
         status,
         approvalStatus: data?.approvalStatus,
         requestId: data?.requestId,

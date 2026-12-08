@@ -2,7 +2,8 @@ import { Router } from 'express';
 import jwt from 'jsonwebtoken';
 import pool from '../../config/db.js';
 import { verifyToken } from '../../middleware/authMiddleware.js';
-import { AuthInputError, hashPassword, validateBuyerRegistration, validateLogin, verifyPassword } from './credentials.js';
+import { AuthInputError, hashPassword, validateBuyerRegistration, validateLogin } from './credentials.js';
+import { verifyPassword } from '../ym03/passwordHasher.js';
 const router = Router();
 // Development-only identities match database/seed.sql; no database query is needed to log in.
 const users = {
@@ -13,7 +14,7 @@ const users = {
 
 function createToken(user, demo = false) {
   return jwt.sign(
-    { role: user.role, name: user.name, ...(demo ? { demo: true } : {}) },
+    { role: user.role, name: user.name, ...(demo ? { demo: true } : { session_version: user.session_version }) },
     process.env.JWT_SECRET,
     { subject: user.id, expiresIn: '30m', algorithm: 'HS256', issuer: 'yieldmatrix', audience: 'yieldmatrix-web' },
   );
@@ -42,7 +43,7 @@ router.post('/login', async (req, res, next) => {
   try {
     const input = validateLogin(req.body);
     const { rows } = await pool.query(
-      `SELECT id, name, email, role, approval_status AS "approvalStatus", password_hash
+      `SELECT id, name, email, role, approval_status AS "approvalStatus", password_hash, session_version
        FROM users WHERE email = $1 LIMIT 1`,
       [input.email],
     );
@@ -52,9 +53,12 @@ router.post('/login', async (req, res, next) => {
     if (input.role && account.role !== input.role) {
       return res.status(403).json({ error: `This account is registered as ${account.role}, not ${input.role}.`, requestId: req.requestId });
     }
+    if (account.approvalStatus !== 'approved') {
+      return res.status(403).json({ error: 'Account access is restricted', approvalStatus: account.approvalStatus, requestId: req.requestId });
+    }
     const user = { id: account.id, name: account.name, email: account.email, role: account.role, approvalStatus: account.approvalStatus };
     res.setHeader('Cache-Control', 'no-store');
-    return res.json({ token: createToken(user), user, requestId: req.requestId });
+    return res.json({ token: createToken(account), user, requestId: req.requestId });
   } catch (error) {
     if (error instanceof AuthInputError) return res.status(422).json({ error: error.message, requestId: req.requestId });
     return next(error);

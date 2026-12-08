@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Sparkles,
   Sprout,
-  TrendingUp,
 } from 'lucide-react';
 import api from '../../services/api';
 import { Alert } from '../../components/Alert';
@@ -20,6 +19,7 @@ import { SelectField } from '../../components/SelectField';
 import { StatCard } from '../../components/StatCard';
 import { StatusBadge } from '../../components/StatusBadge';
 import { Table, TableRow } from '../../components/Table';
+import { DashboardInsightsSection } from '../../components/insights/DashboardInsightsSection';
 import type {
   BuyerDashboardResponse,
   BuyingInsights,
@@ -32,7 +32,6 @@ import {
   formatColomboTime,
   formatKg,
   formatLkrFromCents,
-  formatLkrNumberFromCents,
   formatOrderStatusForBadge,
   formatPaddedCount,
   getFirstName,
@@ -174,47 +173,6 @@ function ProcurementLineChart({ activity }: { activity: ProcurementActivity }) {
         </span>
       </div>
     </div>
-  );
-}
-
-function ForecastSparkline({
-  series,
-}: {
-  series: BuyingInsights['demandForecast']['series'];
-}) {
-  const width = 320;
-  const height = 110;
-  const padX = 14;
-  const padY = 18;
-  const values = series.map((item) => Number(item.demand_kg ?? item.demandKg ?? 0));
-  const maxVal = Math.max(...values, 1);
-
-  const pts = series.map((item, idx) => {
-    const val = values[idx];
-    const x = series.length > 1 ? padX + (idx / (series.length - 1)) * (width - padX * 2) : width / 2;
-    const y = padY + (1 - val / maxVal) * (height - padY * 2 - 14);
-    const label = item.date ? formatColomboDayMonth(item.date) : item.day || `D${idx + 1}`;
-    return { x, y, val, label };
-  });
-
-  const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-
-  return (
-    <svg className="ym11-chart-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="7-day demand forecast chart">
-      <path d={d} fill="none" stroke="var(--accent-text)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      {pts.map((p, idx) => (
-        <g key={idx}>
-          <circle cx={p.x} cy={p.y} r="3.5" fill="var(--surface)" stroke="var(--accent-text)" strokeWidth="2">
-            <title>{`${p.label}: ${formatKg(p.val)}`}</title>
-          </circle>
-          {(idx === 0 || idx === pts.length - 1 || idx === Math.floor(pts.length / 2)) && (
-            <text x={p.x} y={height - 2} textAnchor="middle" fontSize="9.5" fill="var(--muted)">
-              {p.label}
-            </text>
-          )}
-        </g>
-      ))}
-    </svg>
   );
 }
 
@@ -368,7 +326,6 @@ export default function BuyerOverviewPage() {
   const firstName = getFirstName(buyer.name);
   const activeCropName =
     insights.filters.crops.find((c) => c.id === selectedCropId)?.name || 'All crops';
-  const activeDistrictLabel = selectedDistrict || 'All districts';
 
   const cropOptions = [
     { value: '', label: 'All crops' },
@@ -692,141 +649,21 @@ export default function BuyerOverviewPage() {
           <StatusBadge status="Active" />
         </div>
 
-        <div className="ym11-insights-grid">
-          {/* 01 Demand Forecast */}
-          <div className="ym11-insight-panel">
-            <div className="ym11-panel-tag">
-              <span className="ym11-panel-num">01</span>
-              <span>Demand forecast</span>
-            </div>
+        <div style={{ marginTop: 18 }}>
+          <DashboardInsightsSection
+            role="buyer"
+            externalCropId={selectedCropId}
+            externalDistrict={selectedDistrict}
+            cropFilterOptions={cropOptions}
+            districtFilterOptions={districtOptions}
+            onExternalCropChange={(nextCropId) => void handleInsightsFilterChange(nextCropId, selectedDistrict)}
+            onExternalDistrictChange={(nextDistrict) => void handleInsightsFilterChange(selectedCropId, nextDistrict)}
+            filterDisabled={insightsLoading}
+            detailsPath="/buyer/market-insights"
+          />
+        </div>
 
-            <div className="ym11-card-top" style={{ marginBottom: 0 }}>
-              <div>
-                <h4 className="ym11-card-title" style={{ fontSize: 15 }}>
-                  7-Day Demand Forecast
-                </h4>
-                <p className="ym11-card-sub">Projected daily buyer demand</p>
-              </div>
-              <StatusBadge
-                status={
-                  insights.demandForecast.available
-                    ? insights.demandForecast.trend === 'upward'
-                      ? 'Active'
-                      : insights.demandForecast.trend === 'downward'
-                        ? 'Pending'
-                        : 'Scheduled'
-                    : 'Scheduled'
-                }
-              />
-            </div>
-
-            <div className="ym11-filter-row">
-              <SelectField
-                label="Crop"
-                className="ym11-compact-select"
-                value={selectedCropId}
-                disabled={insightsLoading}
-                options={cropOptions}
-                onChange={(e) => void handleInsightsFilterChange(e.target.value, selectedDistrict)}
-              />
-              <SelectField
-                label="District"
-                className="ym11-compact-select"
-                value={selectedDistrict}
-                disabled={insightsLoading}
-                options={districtOptions}
-                onChange={(e) => void handleInsightsFilterChange(selectedCropId, e.target.value)}
-              />
-            </div>
-
-            {insights.demandForecast.available && insights.demandForecast.series.length > 0 ? (
-              <>
-                <ForecastSparkline series={insights.demandForecast.series} />
-                <div className="ym11-note-box">
-                  {insights.demandForecast.explanation}
-                </div>
-              </>
-            ) : (
-              <div className="ym11-note-box">
-                <strong style={{ color: 'var(--text)', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                  <TrendingUp size={14} aria-hidden="true" />
-                  AI Forecasting API pending
-                </strong>
-                {insights.demandForecast.explanation}
-              </div>
-            )}
-          </div>
-
-          {/* 02 Observed Prices */}
-          <div className="ym11-insight-panel">
-            <div className="ym11-panel-tag">
-              <span className="ym11-panel-num">02</span>
-              <span>Observed prices</span>
-            </div>
-
-            <div>
-              <h4 className="ym11-card-title" style={{ fontSize: 15 }}>
-                Market Price Insights
-              </h4>
-              <p className="ym11-card-sub">
-                {activeCropName} · {activeDistrictLabel}
-              </p>
-            </div>
-
-            {insights.marketPriceInsights.available &&
-            insights.marketPriceInsights.minPriceCents !== null &&
-            insights.marketPriceInsights.maxPriceCents !== null ? (
-              <>
-                <p className="ym11-price-hero">
-                  LKR {formatLkrNumberFromCents(insights.marketPriceInsights.minPriceCents)}–
-                  {formatLkrNumberFromCents(insights.marketPriceInsights.maxPriceCents)}
-                  <small>/kg</small>
-                </p>
-
-                <div>
-                  <div className="ym11-price-track">
-                    <div className="ym11-price-fill" />
-                  </div>
-                  <div className="ym11-price-scale">
-                    <span>{formatLkrFromCents(insights.marketPriceInsights.minPriceCents)}</span>
-                    <span>Avg {formatLkrFromCents(insights.marketPriceInsights.avgPriceCents)}</span>
-                    <span>{formatLkrFromCents(insights.marketPriceInsights.maxPriceCents)}</span>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <div className="ym11-note-box">
-                No current market price observations recorded for {activeCropName} in{' '}
-                {activeDistrictLabel} yet.
-              </div>
-            )}
-
-            <div className="ym11-kv-list">
-              <div className="ym11-kv-row">
-                <span>Source</span>
-                <strong>{insights.marketPriceInsights.source || insights.marketPriceInsights.method}</strong>
-              </div>
-              <div className="ym11-kv-row">
-                <span>Date window</span>
-                <strong>
-                  {insights.marketPriceInsights.dateFrom && insights.marketPriceInsights.dateUntil
-                    ? `${formatColomboShortDate(insights.marketPriceInsights.dateFrom)} – ${formatColomboShortDate(insights.marketPriceInsights.dateUntil)}`
-                    : '—'}
-                </strong>
-              </div>
-              <div className="ym11-kv-row">
-                <span>Observations</span>
-                <strong>{insights.marketPriceInsights.observationCount}</strong>
-              </div>
-              <div className="ym11-kv-row">
-                <span>Last updated</span>
-                <strong>{formatColomboShortDate(insights.marketPriceInsights.lastUpdated)}</strong>
-              </div>
-            </div>
-
-            <Alert type="warning">{insights.marketPriceInsights.advisoryNote}</Alert>
-          </div>
-
+        <div className="ym11-insights-grid" style={{ gridTemplateColumns: '1fr' }}>
           {/* 03 Rule-Based Harvest Matching */}
           <div className="ym11-insight-panel">
             <div className="ym11-panel-tag">

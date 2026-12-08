@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import pool from './config/db.js';
 import authRoutes from './modules/auth/demoAuthRoutes.js';
 import ym01Routes from './modules/ym01/routes.js';
 import ym02Routes from './modules/ym02/routes.js';
@@ -151,5 +152,28 @@ app.use((error, req, res, next) => {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.JWT_SECRET) throw new Error('Set JWT_SECRET in backend/.env before starting');
   const port = process.env.PORT || 5000;
-  app.listen(port, () => console.log(`YieldMatrix API: http://localhost:${port}`));
+  const server = app.listen(port, () => console.log(`YieldMatrix API: http://localhost:${port}`));
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE') {
+      console.error(`YieldMatrix API cannot start: port ${port} is already in use. Stop the other backend process or set PORT to a free port.`);
+    } else {
+      console.error('YieldMatrix API failed to start:', error.message);
+    }
+    process.exit(1);
+  });
+
+  let shuttingDown = false;
+  const shutdown = () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    const forceCloseTimer = setTimeout(() => server.closeAllConnections?.(), 5000);
+    forceCloseTimer.unref();
+    server.close(async () => {
+      clearTimeout(forceCloseTimer);
+      await pool.end().catch(() => {});
+      process.exit(0);
+    });
+  };
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
 }

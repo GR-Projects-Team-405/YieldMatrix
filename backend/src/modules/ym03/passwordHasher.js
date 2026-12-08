@@ -5,6 +5,7 @@ import {
   timingSafeEqual,
 } from 'node:crypto';
 import { promisify } from 'node:util';
+import { verifyPassword as verifyLegacyPassword } from '../auth/credentials.js';
 
 const scrypt = promisify(scryptCallback);
 
@@ -66,6 +67,13 @@ export async function verifyPassword(password, storedHash) {
   }
 
   const [, n, r, p, saltBase64, hashBase64] = parts;
+
+  // Existing buyer accounts were created with the original auth service.
+  if (n === '16384' && r === '8' && p === '1' &&
+      /^[A-Za-z0-9_-]{22}$/.test(saltBase64) &&
+      /^[A-Za-z0-9_-]{86}$/.test(hashBase64)) {
+    return verifyLegacyPassword(password, storedHash);
+  }
 
   // Only accept the agreed YM-02 parameters.
   if (

@@ -1,5 +1,5 @@
 
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
 
 import PublicLayout from './components/PublicLayout';
 
@@ -12,10 +12,15 @@ import ApprovalStatusPage from './pages/ApprovalStatusPage';
 import './styles/ym03.css';
 
 export default function YM03() {
+  const [searchParams] = useSearchParams();
+  const role = searchParams.get('role');
+  const signupPath = role && ['farmer', 'buyer', 'driver'].includes(role)
+    ? `/signup/${role}?${searchParams.toString()}`
+    : null;
   return (
     <PublicLayout>
       <Routes>
-        <Route index element={<RoleSelectionPage />} />
+        <Route index element={signupPath ? <Navigate to={signupPath} replace /> : <RoleSelectionPage />} />
 
         <Route
           path="farmer"

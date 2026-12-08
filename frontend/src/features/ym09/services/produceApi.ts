@@ -19,7 +19,6 @@ import type {
   ProduceImageMimeType,
   ProduceImageSignatureRequest,
   ProduceImageSignatureResponse,
-  Ym09ModuleStatusResponse,
 } from '../types/produce';
 
 export interface FetchMyProduceOptions {
@@ -621,35 +620,6 @@ export const ALLOWED_PRODUCE_IMAGE_MIME_TYPES: readonly ProduceImageMimeType[] =
 ];
 
 export const MAX_PRODUCE_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
-
-/**
- * Fetches YM09 module status and capability flags (including temporary image storage availability)
- * from `GET /api/ym09/status`.
- */
-export async function getYm09ModuleStatus(
-  options: FetchMyProduceOptions = {}
-): Promise<Ym09ModuleStatusResponse> {
-  if (options.signal?.aborted) {
-    throw createAbortError();
-  }
-
-  try {
-    const response = await api.get<Ym09ModuleStatusResponse>('/ym09/status', {
-      signal: options.signal,
-    });
-    const data = response?.data;
-    return {
-      module: typeof data?.module === 'string' ? data.module : 'ym09',
-      owner: typeof data?.owner === 'string' ? data.owner : '',
-      status: typeof data?.status === 'string' ? data.status : 'ok',
-      capabilities: {
-        imageStorageEnabled: Boolean(data?.capabilities?.imageStorageEnabled),
-      },
-    };
-  } catch (err: unknown) {
-    throw new Error(extractApiErrorMessage(err, 'Failed to check produce module capabilities.'));
-  }
-}
 
 /**
  * Validates selected image MIME type and byte size on the client before requesting a Cloudinary signature.

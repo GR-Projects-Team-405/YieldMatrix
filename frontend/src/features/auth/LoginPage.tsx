@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, BadgeCheck, Eye, EyeOff, Leaf, LockKeyhole, ShieldCheck, ShoppingBasket, Sprout, Truck } from 'lucide-react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth, type Role } from '../../context/AuthContext';
+import { getLoginError, loginWithYm03 } from '../ym03/services/loginApi';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import yieldMatrixLogo from '../../assets/yieldmatrix-logo.webp';
@@ -14,7 +15,7 @@ const demoAccounts: { role: Exclude<Role, 'buyer'>; label: string; name: string 
 ];
 const accountIcons = { farmer: Leaf, buyer: ShoppingBasket, driver: Truck, admin: ShieldCheck } as const;
 export default function LoginPage() {
-  const { user, loading, demoLogin, loginWithPassword, logout } = useAuth();
+  const { user, loading, demoLogin, completePasswordLogin, logout } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [pending, setPending] = useState<Role | null>(null);
@@ -40,11 +41,11 @@ export default function LoginPage() {
     setPending('buyer');
     setError('');
     try {
-      await loginWithPassword(email.trim(), password, 'buyer');
+      const result = await loginWithYm03({ email: email.trim(), password }, 'buyer');
+      completePasswordLogin(result.token, result.user, 'buyer');
       navigate(returnTo ?? '/catalogue', { replace: true });
     } catch (cause) {
-      const message = (cause as { response?: { data?: { error?: string } } })?.response?.data?.error;
-      setError(message || 'Unable to sign in. Check your email and password, then try again.');
+      setError(getLoginError(cause).message);
     } finally {
       setPending(null);
     }
@@ -90,9 +91,13 @@ export default function LoginPage() {
             return <Button key={role} variant={isSelected ? 'secondary' : 'outline'} className={`login-role-option${isSelected ? ' is-selected' : ''}`} disabled={pending !== null} onClick={() => void loginDemoRole(role)} aria-pressed={isSelected}>
               <span className="login-role-icon"><Icon size={19} /></span><span className="login-role-copy"><strong>{pending === role ? 'Signing you in…' : `Continue as ${label}`}</strong><small>{name} · Development sample</small></span><ArrowRight className="login-role-arrow" size={17} />
             </Button>;
-          })}</div>
+          })}
+            <Button variant="outline" className="login-role-option" disabled={pending !== null} onClick={() => navigate('/login?role=buyer')}>
+              <span className="login-role-icon"><ShoppingBasket size={19} /></span><span className="login-role-copy"><strong>Continue as Buyer</strong><small>Buyer / Shop · Sign in to your account</small></span><ArrowRight className="login-role-arrow" size={17} />
+            </Button>
+          </div>
           {error && <Alert type="error">{error}</Alert>}
-          {buyerSignIn && <p className="login-create-account">Need a Buyer / Shop account? <Link to={createAccountHref}>Create account</Link></p>}
+          <p className="login-create-account">New Buyer / Shop? <Link to={createAccountHref}>Create account</Link></p>
         </>}
         <div className="login-workspace-footer"><span><LockKeyhole size={14} aria-hidden="true" /> Passwords are protected</span><Link to="/catalogue">Return to marketplace</Link></div>
       </div>

@@ -1,9 +1,10 @@
-import { Info, MapPin, Sprout, Layers, Award, Lock } from 'lucide-react';
+import { Info, MapPin, Sprout, Layers, Award, Lock, AlertCircle } from 'lucide-react';
 import { Alert } from '../../../../components/Alert';
 import { isEligibleCreateBatch } from '../../services/produceDependenciesApi';
 import type {
   ProduceListingFormState,
   AddProduceValidationErrors,
+  FarmerFarmOption,
   HarvestBatchOption,
 } from '../../types/produce';
 
@@ -11,11 +12,13 @@ interface ProduceInformationFormProps {
   mode?: 'create' | 'edit';
   formState: ProduceListingFormState;
   errors: AddProduceValidationErrors;
-  farms: Array<{ id: string; name: string }>;
+  farms: FarmerFarmOption[];
   harvestBatches: HarvestBatchOption[];
+  farmsLoading?: boolean;
+  batchesLoading?: boolean;
   dependenciesLoading?: boolean;
   dependencyNotice?: string | null;
-  isSamplePreview?: boolean;
+  dependencyError?: string | null;
   isSourceLocked?: boolean;
   lockReason?: string;
   onFarmChange: (farmId: string, farmName: string) => void;
@@ -28,15 +31,24 @@ export function ProduceInformationForm({
   errors,
   farms,
   harvestBatches,
+  farmsLoading,
+  batchesLoading,
   dependenciesLoading = false,
   dependencyNotice = null,
-  isSamplePreview = false,
+  dependencyError = null,
   isSourceLocked = false,
   lockReason,
   onFarmChange,
   onBatchChange,
 }: ProduceInformationFormProps) {
-  const farmBatches = harvestBatches.filter((b) => !formState.farmId || b.farmId === formState.farmId);
+  const effectiveFarmsLoading = farmsLoading ?? dependenciesLoading;
+  const effectiveBatchesLoading = batchesLoading ?? dependenciesLoading;
+
+  const farmBatches = harvestBatches.filter(
+    (b) =>
+      (!formState.farmId || b.farmId === formState.farmId) &&
+      (b.id === formState.batchId || isEligibleCreateBatch(b))
+  );
 
   const effectiveFarms =
     formState.farmId && !farms.some((f) => f.id === formState.farmId)
@@ -51,10 +63,11 @@ export function ProduceInformationForm({
 
   const handleBatchSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedId = e.target.value;
-    const batch = harvestBatches.find((b) => b.id === selectedId);
-    if (batch) {
-      onBatchChange(batch);
-    }
+    const batch = farmBatches.find((b) => b.id === selectedId);
+    if (!batch) return;
+    if (formState.farmId && batch.farmId !== formState.farmId) return;
+    if (!isEligibleCreateBatch(batch)) return;
+    onBatchChange(batch);
   };
 
   return (
@@ -66,21 +79,24 @@ export function ProduceInformationForm({
         <span>Produce Information</span>
       </div>
 
-      {/* Explicit Development Preview Notice when SAMPLE_HARVEST_BATCHES are active */}
-      {mode === 'create' && !dependenciesLoading && isSamplePreview && (
+      {/* Dependency / API Error Banner in Create Mode */}
+      {mode === 'create' && !effectiveFarmsLoading && !effectiveBatchesLoading && dependencyError && (
         <div style={{ marginBottom: '14px' }}>
-          <Alert type="info">
-            <strong>DEVELOPMENT PREVIEW:</strong> Displaying illustrative sample farms and harvest batches while YM07 and YM08 APIs are pending. These sample batches are for UI preview only and are not real database records.
+          <Alert type="error">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <AlertCircle size={16} aria-hidden="true" />
+              <span><strong>Unable to load farm or batch data:</strong> {dependencyError}</span>
+            </div>
           </Alert>
         </div>
       )}
 
-      {/* Dependency Pending Notice in Create Mode */}
-      {mode === 'create' && !dependenciesLoading && dependencyNotice && (
+      {/* Dependency / Empty State Notice in Create Mode */}
+      {mode === 'create' && !effectiveFarmsLoading && !effectiveBatchesLoading && dependencyNotice && (
         <div className="ym09-lock-banner" role="status">
           <Info size={16} color="var(--muted)" style={{ marginTop: '2px', flexShrink: 0 }} aria-hidden="true" />
           <div>
-            <strong>External Module Integration Pending:</strong> {dependencyNotice}
+            <strong>Dependency Integration Status:</strong> {dependencyNotice}
           </div>
         </div>
       )}
@@ -117,18 +133,22 @@ export function ProduceInformationForm({
               id="produce-farm"
               value={formState.farmId}
               onChange={handleFarmSelect}
-              disabled={isSourceLocked || dependenciesLoading}
+              disabled={isSourceLocked || effectiveFarmsLoading}
               aria-invalid={errors.farmId ? true : undefined}
               aria-describedby={errors.farmId ? 'produce-farm-error' : undefined}
               title={isSourceLocked ? 'Farm origin is fixed on existing listings' : undefined}
               className={`ym09-source-control ${isSourceLocked ? 'ym09-source-control--locked' : 'ym09-source-control--editable'}`}
             >
               <option value="">
-                {dependenciesLoading ? 'Loading certified farms...' : 'Choose certified farm...'}
+                {effectiveFarmsLoading
+                  ? 'Loading active farms...'
+                  : effectiveFarms.length === 0
+                    ? 'No active farms available'
+                    : 'Choose active farm...'}
               </option>
               {effectiveFarms.map((farm) => (
                 <option key={farm.id} value={farm.id}>
-                  {farm.name}
+                  {farm.district ? `${farm.name} (${farm.district})` : farm.name}
                 </option>
               ))}
             </select>
@@ -195,14 +215,20 @@ export function ProduceInformationForm({
               id="produce-batch"
               value={formState.batchId}
               onChange={handleBatchSelect}
-              disabled={isSourceLocked || dependenciesLoading}
+              disabled={isSourceLocked || effectiveBatchesLoading}
               aria-invalid={errors.batchId ? true : undefined}
               aria-describedby={errors.batchId ? 'produce-batch-error' : 'produce-batch-hint'}
               title={isSourceLocked ? 'Harvest batch is fixed on existing listings' : undefined}
               className={`ym09-source-control ${isSourceLocked ? 'ym09-source-control--locked' : 'ym09-source-control--editable'}`}
             >
               <option value="">
-                {dependenciesLoading ? 'Loading eligible harvest batches...' : 'Select verified harvest batch...'}
+                {effectiveBatchesLoading
+                  ? 'Loading eligible harvest batches...'
+                  : farmBatches.length === 0
+                    ? formState.farmId
+                      ? 'No eligible batches available for this farm'
+                      : 'No eligible batches available'
+                    : 'Select verified harvest batch...'}
               </option>
               {formState.batchId && !farmBatches.some((b) => b.id === formState.batchId) && (
                 <option value={formState.batchId}>

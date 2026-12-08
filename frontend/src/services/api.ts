@@ -1,6 +1,11 @@
 import axios from 'axios';
 export const TOKEN_KEY = 'yieldmatrix_token';
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5001/api', timeout: 15000 });
+// In development, route API calls through Vite's /api proxy so the frontend
+// never bypasses the configured backend port (5000 by default).
+const api = axios.create({
+  baseURL: import.meta.env.DEV ? '/api' : (import.meta.env.VITE_API_URL || '/api'),
+  timeout: 15000,
+});
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);
   if (token) config.headers.Authorization = `Bearer ${token}`;

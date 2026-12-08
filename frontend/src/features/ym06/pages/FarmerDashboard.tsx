@@ -5,6 +5,7 @@ import { StatCard } from '../../../components/StatCard';
 import { StatusBadge } from '../../../components/StatusBadge';
 import { Table, TableRow } from '../../../components/Table';
 import { useAuth } from '../../../context/AuthContext';
+import { DashboardInsightsSection } from '../../../components/insights/DashboardInsightsSection';
 import ActiveBuyerDemands from '../components/ActiveBuyerDemands';
 import { ErrorState, LoadingState, NoRecords } from '../components/DataState';
 import FieldNotesCard from '../components/FieldNotesCard';
@@ -34,13 +35,20 @@ export default function FarmerDashboard() {
   const today = new Intl.DateTimeFormat('en-LK', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date());
 
   return <PageFrame className="ym06-dashboard-page" eyebrow="Farmer dashboard" title={`Good morning, ${firstName}.`} description="Your harvest is growing. So are your opportunities." headerAction={<Link className="ym06-primary-action" to="../harvest-calendar">Add harvest <ArrowUpRight size={15}/></Link>}>
+    {/* Section 1 – dashboard header strip (greeting, action and date live in PageFrame above). */}
     <div className="ym06-dashboard-date"><span>DEMO DASHBOARD</span><time>{today.toUpperCase()}</time></div>
+
+    {/* Section 2 – overview KPI cards: one equal-width row on desktop. */}
     <section className="ym06-stat-grid" aria-label="Farmer overview summary">
       <StatCard label="Accepted sales" value={formatLkr(summary.accepted_sales_cents)} subtext="Accepted produce value · 30 days"/>
       <StatCard label="Available harvest" value={formatKg(summary.available_kg)} subtext={`${summary.active_listings || 0} active produce listings`}/>
       <StatCard label="Pending allocations" value={String(summary.pending_allocations).padStart(2, '0')} subtext="Items requiring follow-up"/>
-      <StatCard label="Completed orders" value={String(summary.completed_orders)} subtext="Accepted in the last 30 days"/>
+      <StatCard label="Completed orders" value={String(summary.completed_orders)} subtext="Completed in the last 30 days"/>
     </section>
+
+    {/* Section 3 – original two-column dashboard. Left (wider) column holds Active Buyer
+        Demands, Accepted Sales and Recent Allocations; right (narrower) column holds
+        Upcoming Harvests and the YM06 Farmer AI Insight card. */}
     <div className="ym06-dashboard-grid">
       <div className="ym06-dashboard-main">
         <ActiveBuyerDemands demands={overview.activeDemands || []}/>
@@ -61,8 +69,13 @@ export default function FarmerDashboard() {
           {overview.upcomingHarvests.length ? <div className="ym06-upcoming-list">{overview.upcomingHarvests.slice(0, 3).map((item) => <div className="ym06-upcoming-item" key={item.id}><span className="ym06-produce-icon"><Sprout size={19}/></span><span className="ym06-upcoming-name"><strong>{item.crop} · {item.grade}</strong><small>{formatDate(item.planned_harvest_date, { day: '2-digit', month: 'short' })}</small></span><span className="ym06-upcoming-date"><strong>{formatKg(item.planned_kg)}</strong><small>{item.status === 'ready' ? 'Ready' : 'Expected'}</small></span></div>)}</div> : <NoRecords title="No upcoming harvests" description="Planned batches will appear here."/>}
         </section>
         <MarketInsightCard insights={overview.marketInsights}/>
-        <FieldNotesCard harvests={overview.upcomingHarvests}/>
       </aside>
     </div>
+
+    {/* Section 4 – YM29 market & weather insights, full width below the two-column grid. */}
+    <DashboardInsightsSection role="farmer" detailsPath="/farmer/market-insights" compact cardsLayout="two-col" />
+
+    {/* Section 5 – field notes, full width at the bottom. */}
+    <FieldNotesCard harvests={overview.upcomingHarvests}/>
   </PageFrame>;
 }

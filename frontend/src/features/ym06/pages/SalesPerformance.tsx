@@ -70,8 +70,8 @@ export default function SalesPerformance() {
   if (loading && !data) return <PageFrame title="Sales performance" description="Track your sales, revenue, and produce performance with verified buyers."><LoadingState/></PageFrame>;
   if (error && !data) return <PageFrame title="Sales performance" description="Track your sales, revenue, and produce performance with verified buyers."><ErrorState message={error} onRetry={load}/></PageFrame>;
   const summary = data?.summary;
-  const completedOrders = Number(summary?.completed_orders || 0);
-  const averageOrderValue = completedOrders ? Math.round(Number(summary?.sales_cents || 0) / completedOrders) : 0;
+  const acceptedOrders = Number(summary?.accepted_orders || 0);
+  const averageOrderValue = acceptedOrders ? Math.round(Number(summary?.sales_cents || 0) / acceptedOrders) : 0;
   const chartPoints = data?.trend.map((point) => ({
     label: formatDate(point.period_start, days === 7 ? { weekday: 'short' } : { day: '2-digit', month: 'short' }),
     value: metric === 'revenue' ? Number(point.sales_cents) / 100 : Number(point.accepted_kg),
@@ -85,8 +85,8 @@ export default function SalesPerformance() {
     <section className="ym06-stat-grid ym06-sales-stats" aria-label="Sales summary">
       <StatCard label="Total sales revenue" value={formatLkr(summary?.sales_cents)} subtext="From accepted produce"/>
       <StatCard label="Total quantity sold" value={formatKg(summary?.accepted_kg)} subtext="Accepted weight"/>
-      <StatCard label="Completed orders" value={String(completedOrders)} subtext={`${summary?.active_crops || 0} crops in this period`}/>
-      <StatCard label="Average order value" value={formatLkr(averageOrderValue)} subtext="Sales value per completed order"/>
+      <StatCard label="Orders with accepted produce" value={String(acceptedOrders)} subtext={`${summary?.active_crops || 0} crops in this period`}/>
+      <StatCard label="Average order value" value={formatLkr(averageOrderValue)} subtext="Sales value per order with accepted produce"/>
     </section>
 
     <div className="ym06-sales-layout">

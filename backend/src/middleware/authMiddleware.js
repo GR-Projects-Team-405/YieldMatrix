@@ -29,7 +29,7 @@ export async function verifyToken(req, res, next) {
       }
       req.user = { id: account.id, role: account.role, name: account.name };
     } else {
-      req.user = { id: claims.sub, role: claims.role, name: claims.name };
+      req.user = { id: claims.sub, role: claims.role, name: claims.name, demo: true };
     }
     next();
   } catch {

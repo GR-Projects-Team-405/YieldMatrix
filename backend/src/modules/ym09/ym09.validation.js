@@ -308,6 +308,22 @@ export function validateListQueryParams(query = {}) {
 }
 
 /**
+ * Validates optional query parameters for GET /api/ym09/eligible-batches.
+ */
+export function validateEligibleBatchesQueryParams(query = {}) {
+  if (!isPlainObject(query)) {
+    return { farmId: undefined };
+  }
+
+  let farmId;
+  if (query.farmId !== undefined && query.farmId !== '') {
+    farmId = validateUuidField(query.farmId, 'farmId');
+  }
+
+  return { farmId };
+}
+
+/**
  * Validates the payload for PUT /api/ym09/produce/:id.
  */
 export function validateUpdateListingPayload(body) {

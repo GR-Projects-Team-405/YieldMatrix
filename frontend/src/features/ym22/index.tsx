@@ -22,7 +22,7 @@ export default function YM22() {
   const [page, setPage] = useState(1);
   const view = params.get('view') || 'assigned';
   const selectedId = params.get('trip');
-  const nextTrip = useMemo(() => { const candidates=trips.filter((trip) => ['assigned', 'in_progress'].includes(trip.status)).sort((a,b)=>Date.parse(a.scheduledStart)-Date.parse(b.scheduledStart)); return candidates.find((trip)=>trip.status==='assigned')||candidates[0]; }, [trips]);
+  const nextTrip = useMemo(() => { const now=Date.now(); const candidates=trips.filter((trip) => trip.status==='in_progress'||(trip.status==='assigned'&&Date.parse(trip.scheduledStart)>=now)).sort((a,b)=>Date.parse(a.scheduledStart)-Date.parse(b.scheduledStart)); return candidates.find((trip)=>trip.status==='in_progress')||candidates.find((trip)=>trip.status==='assigned'); }, [trips]);
   const selectedTrip = trips.find((trip) => trip.id === selectedId) || nextTrip;
 
   const loadTrips = useCallback(async () => {

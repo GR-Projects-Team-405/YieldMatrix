@@ -8,7 +8,8 @@ import BuyerPurchaseEntry from './pages/BuyerPurchaseEntry';
 import './public-pages.css';
 
 export default function YM01() {
-  const { pathname } = useLocation();
+  const { pathname: currentPath } = useLocation();
+  const pathname = currentPath.replace(/\/+$/, '') || '/';
   if (pathname === '/') return <LandingPage />;
   if (pathname === '/catalogue') return <HarvestCatalogue />;
   if (/^\/catalogue\/[^/]+\/purchase\/?$/.test(pathname)) return <BuyerPurchaseEntry />;

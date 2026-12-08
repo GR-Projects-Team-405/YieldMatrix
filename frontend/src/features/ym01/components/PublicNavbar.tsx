@@ -7,6 +7,7 @@ import logo from '../../../assets/yieldmatrix-logo.webp';
 const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/catalogue', label: 'Harvest Catalogue' },
+  { to: '/roles/buyer', label: 'For Buyers' },
   { to: '/roles', label: 'Roles' },
 ];
 
@@ -30,8 +31,12 @@ export default function PublicNavbar() {
       </button>
       <nav className={`public-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         {links.map((item) => <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setMenuOpen(false)} className={({ isActive }) => `public-nav-link${isActive ? ' active' : ''}`}>{item.label}</NavLink>)}
-        {user?.role === 'buyer' && <div className="public-nav-actions">
-            <Link className="public-buyer-profile" to="/buyer/profile" onClick={() => setMenuOpen(false)}><UserRound size={16} /><span>{user.name}</span></Link>
+        {!user && <div className="public-nav-actions">
+          <Link className="public-nav-link" to="/login" onClick={() => setMenuOpen(false)}>Log in</Link>
+          <Link className="public-buyer-profile" to="/signup" onClick={() => setMenuOpen(false)}>Sign up</Link>
+        </div>}
+        {user && <div className="public-nav-actions">
+            <Link className="public-buyer-profile" to={`/${user.role}/overview`} onClick={() => setMenuOpen(false)}><UserRound size={16} /><span>{user.name}</span></Link>
             <button className="public-logout-button" type="button" onClick={logoutBuyer}><LogOut size={15} /><span>Logout</span></button>
         </div>}
       </nav>
