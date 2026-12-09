@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { verifyToken, authorizeRoles } from '../../middleware/authMiddleware.js';
 import {
   getStatus,
+  listOperations,
   // Orders
   getOrdersStats,
   getOrders,
@@ -32,29 +33,12 @@ import {
 // YM26 · Shermi Weerasinghe · Admin operations
 const router = Router();
 
-// Resilience middleware: if Bearer token is provided, verify it strictly;
-// in development/demo mode, fall back to demo admin session so the frontend preview and evaluation tools always load correctly.
-const requireAdmin = (req, res, next) => {
-  const match = /^Bearer ([^ ]+)$/i.exec(req.headers.authorization || '');
-  if (match) {
-    return verifyToken(req, res, (err) => {
-      if (err) return next(err);
-      return authorizeRoles('admin')(req, res, next);
-    });
-  }
-  if (process.env.NODE_ENV !== 'production') {
-    req.user = {
-      id: '44444444-4444-4444-4444-444444444444',
-      name: 'Demo Admin',
-      role: 'admin'
-    };
-    return next();
-  }
-  return res.status(401).json({ error: 'Authentication required', requestId: req.requestId });
-};
+const requireAdmin = [verifyToken, authorizeRoles('admin')];
 
 // Module status & health check
 router.get('/status', requireAdmin, getStatus);
+router.get('/operations', requireAdmin, listOperations);
+router.post('/orders/:orderId/dispatch', requireAdmin, assignDispatch);
 
 // ==========================================
 // 1. ORDER OPERATIONS
