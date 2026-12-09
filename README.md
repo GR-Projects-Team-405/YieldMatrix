@@ -35,6 +35,49 @@ YieldMatrix connects farmers, buyers, drivers and administrators through a publi
 
 Use the theme button in the header to switch modes. Your browser remembers the selection as you move between public pages, sign-in and workspaces.
 
+### Market data and forecasting walkthrough
+
+Start in [Admin Market Data](https://yieldmatrix-app.onrender.com/admin/market-data) to review dataset coverage and the model's mean absolute error (MAE) against the weekday baseline. Open **Demo preview** for a populated evaluation, then open **Upload CSV data** to see the validation and publication workflow.
+
+**Admin model evaluation · Demo preview**
+
+![Admin Market Data demo showing data freshness, overall model and baseline MAE, and error by crop](docs/images/readme/admin-model-evaluation-demo.webp)
+
+**Farmer demand forecast · Demo preview**
+
+Open [Farmer Market Insights](https://yieldmatrix-app.onrender.com/farmer/market-insights/forecast) with a farmer account. The demo shows how to select a crop and district, compare the seven-day projection with the weekday baseline, and identify the peak demand day.
+
+![Farmer Market Insights showing the demo forecast for tomatoes in Kandy, including peak demand, model and baseline error, and the projection chart](docs/images/readme/farmer-demand-forecast-demo.webp)
+
+<details>
+<summary>Price and weather advice in the farmer workspace</summary>
+
+The advisory view shows the demand projection alongside price bands and weather context. This capture uses the demo forecast and the AI service's sample market prices. The weather card identifies its source separately.
+
+![Farmer Market Insights showing demand, price statistics, weather context and price bands by grade](docs/images/readme/farmer-price-weather-demo.webp)
+
+</details>
+
+<details>
+<summary>Live database coverage and CSV import</summary>
+
+The live dashboard shows the observations available at capture time. It reported insufficient history for a published forecast. The import wizard shows how an administrator uploads, validates, reviews and publishes market observations.
+
+![Live Admin Market Data dashboard in dark mode showing stored observations, coverage and insufficient forecast history](docs/images/readme/admin-market-data-live.webp)
+
+![Admin Market Data CSV upload wizard in light mode](docs/images/readme/admin-market-data-upload.webp)
+
+</details>
+
+<details>
+<summary>Executed AI forecast from the running FastAPI service</summary>
+
+The local `POST /api/ai/demand-forecast` request used 56 synthetic daily observations for Kandy and returned HTTP 200 with seven forecasts. For this controlled input, the model recorded 0.226 kg holdout MAE and the weekday baseline recorded 28 kg.
+
+![Swagger UI showing HTTP 200 and forecast results from a real execution of the local Python service with synthetic data](docs/images/readme/ai-demand-forecast-execution.webp)
+
+</details>
+
 ## Live links
 
 - **Public pages** · [Home](https://yieldmatrix-app.onrender.com/) · [Harvest catalogue](https://yieldmatrix-app.onrender.com/catalogue) · [Buyer information](https://yieldmatrix-app.onrender.com/roles/buyer) · [Platform roles](https://yieldmatrix-app.onrender.com/roles)
