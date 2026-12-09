@@ -1,5 +1,7 @@
 BEGIN;
 
+INSERT INTO wallets (account_type) VALUES ('simulation_source') ON CONFLICT DO NOTHING;
+
 CREATE OR REPLACE FUNCTION provision_approved_user_wallet() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN

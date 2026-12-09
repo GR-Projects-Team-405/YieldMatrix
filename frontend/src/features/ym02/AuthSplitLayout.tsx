@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import lineArt from './assets/auth-lineart.webp';
 import logo from '../../assets/yieldmatrix-logo.webp';
 import './ym02.css';
+import { ThemeToggle } from '../../components/ThemeToggle';
 
 export interface AuthSplitLayoutProps {
   /** Small label above the headline, e.g. "Account access". */
@@ -27,6 +28,7 @@ export default function AuthSplitLayout({ label, headline, body, note, children 
       </aside>
 
       <main className="ym02-auth__main">
+        <ThemeToggle className="auth-theme-toggle" />
         <div className="ym02-auth__panel">
           <div className="ym02-auth__logo">
             <img src={logo} alt="" width={40} height={40} className="brand-mark" />

@@ -397,6 +397,7 @@ CREATE TABLE IF NOT EXISTS wallets (
   CHECK ((account_type = 'simulation_source' AND owner_id IS NULL) OR (account_type <> 'simulation_source' AND owner_id IS NOT NULL))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_simulation_source_wallet ON wallets(account_type) WHERE account_type = 'simulation_source';
+INSERT INTO wallets (account_type) VALUES ('simulation_source') ON CONFLICT DO NOTHING;
 CREATE OR REPLACE FUNCTION provision_approved_user_wallet() RETURNS trigger
 LANGUAGE plpgsql AS $
 BEGIN

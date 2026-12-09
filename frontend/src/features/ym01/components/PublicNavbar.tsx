@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LogOut, Menu, UserRound, X } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
+import { ThemeToggle } from '../../../components/ThemeToggle';
 import logo from '../../../assets/yieldmatrix-logo.webp';
 
 const links = [
@@ -26,9 +27,6 @@ export default function PublicNavbar() {
         <img src={logo} alt="" width="42" height="42" />
         <span><strong>Yield<span>Matrix</span></strong><small>GROW · CONNECT · THRIVE</small></span>
       </Link>
-      <button className="public-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-        {menuOpen ? <X size={21} /> : <Menu size={21} />}
-      </button>
       <nav className={`public-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         {links.map((item) => <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setMenuOpen(false)} className={({ isActive }) => `public-nav-link${isActive ? ' active' : ''}`}>{item.label}</NavLink>)}
         {!user && <div className="public-nav-actions">
@@ -40,6 +38,12 @@ export default function PublicNavbar() {
             <button className="public-logout-button" type="button" onClick={logoutBuyer}><LogOut size={15} /><span>Logout</span></button>
         </div>}
       </nav>
+      <div className="public-header-tools">
+        <ThemeToggle className="public-theme-toggle" />
+        <button className="public-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+        </button>
+      </div>
     </div>
   </header>;
 }

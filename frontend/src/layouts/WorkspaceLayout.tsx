@@ -1,5 +1,6 @@
 import yieldMatrixLogo from '../assets/yieldmatrix-logo.webp';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useTheme } from '../context/theme';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Boxes, CalendarDays, ChartNoAxesCombined, CircleHelp, ClipboardCheck, ClipboardList, LandPlot, LayoutDashboard, ListOrdered, LogOut, MapPin, Menu, Moon, Sun, Package, PackageCheck, Route, ScanLine, Search, Settings, ShieldCheck, Sprout, Store, TriangleAlert, Truck, UserRound, Users, Wallet, X, type LucideIcon } from 'lucide-react';
 import { useAuth, type Role } from '../context/AuthContext';
@@ -61,19 +62,8 @@ export default function WorkspaceLayout() {
   const [pageSearch, setPageSearch] = useState('');
   const [searchFeedback, setSearchFeedback] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const { dark: darkMode, toggleTheme } = useTheme();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  useEffect(() => {
-    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
-    try { localStorage.setItem('yieldmatrix_theme', darkMode ? 'dark' : 'light'); } catch { /* Keep the toggle usable when storage is unavailable. */ }
-  }, [darkMode]);
-  useEffect(() => {
-    const syncTheme = (event: StorageEvent) => {
-      if (event.key === 'yieldmatrix_theme' || event.key === null) setDarkMode(event.newValue === 'dark');
-    };
-    window.addEventListener('storage', syncTheme);
-    return () => window.removeEventListener('storage', syncTheme);
-  }, []);
   if (!user) return null;
   const items = navigation[user.role];
   const path = pathname.split('/').slice(2).join('/') || 'overview';
@@ -102,7 +92,7 @@ export default function WorkspaceLayout() {
     navigate(`/${user.role}/${match.path}`);
     setPageSearch('');
     setSearchFeedback('');
-  }}><Search size={16} aria-hidden="true" /><input type="search" list="workspace-page-options" value={pageSearch} onChange={(event) => { setPageSearch(event.target.value); setSearchFeedback(''); }} placeholder="Find a workspace page" aria-label="Find a workspace page" onKeyDown={(event) => { if (event.key === 'Escape') setSearchFeedback(''); }} /><datalist id="workspace-page-options">{items.map(({ label }) => <option key={label} value={label} />)}</datalist><span className="sr-only" role="status">{searchFeedback}</span></form><NavLink className="icon-button" to={`/${user.role}/notifications`} aria-label="Notifications"><Bell size={18} /></NavLink><button type="button" className="icon-button theme-toggle" aria-label="Dark mode" aria-pressed={darkMode} title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDarkMode((current) => !current)}>{darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button><NavLink className="user-pill" to={`/${user.role}/profile`} aria-label={`My profile: ${user.name}`}><UserRound size={18} aria-hidden="true" /><span>{user.name}</span></NavLink></div></header>
+  }}><Search size={16} aria-hidden="true" /><input type="search" list="workspace-page-options" value={pageSearch} onChange={(event) => { setPageSearch(event.target.value); setSearchFeedback(''); }} placeholder="Find a workspace page" aria-label="Find a workspace page" onKeyDown={(event) => { if (event.key === 'Escape') setSearchFeedback(''); }} /><datalist id="workspace-page-options">{items.map(({ label }) => <option key={label} value={label} />)}</datalist><span className="sr-only" role="status">{searchFeedback}</span></form><NavLink className="icon-button" to={`/${user.role}/notifications`} aria-label="Notifications"><Bell size={18} /></NavLink><button type="button" className="icon-button theme-toggle" aria-label="Dark mode" aria-pressed={darkMode} title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button><NavLink className="user-pill" to={`/${user.role}/profile`} aria-label={`My profile: ${user.name}`}><UserRound size={18} aria-hidden="true" /><span>{user.name}</span></NavLink></div></header>
       <main id="workspace-content" className={`workspace-content ${user.role === 'farmer' && pathname.startsWith('/farmer/overview') ? 'workspace-content--ym06' : ''}`} tabIndex={-1}>{!isTraceDetailPage && <div className="page-heading"><p>{workspaceLabels[user.role]} workspace</p><h1>{page}</h1></div>}<Outlet /></main>
     </div>
   </div>;

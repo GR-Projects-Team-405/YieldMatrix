@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth, type Role } from '../../context/AuthContext';
 import { getLoginError, loginWithYm03 } from '../ym03/services/loginApi';
 import { Alert } from '../../components/Alert';
+import { ThemeToggle } from '../../components/ThemeToggle';
 import { Button } from '../../components/Button';
 import yieldMatrixLogo from '../../assets/yieldmatrix-logo.webp';
 import './LoginPage.css';
@@ -34,7 +35,7 @@ export default function LoginPage() {
 
   if (loading) return <main className="login-page login-page-redesigned"><div className="login-loading" role="status"><span /><p>Checking your session…</p></div></main>;
 
-  if (user && buyerSignIn && user.role !== 'buyer') return <main className="login-page login-page-redesigned"><section className="login-workspace"><div className="login-workspace-inner login-mismatch-panel"><Link className="login-brand login-brand-mobile" to="/" aria-label="YieldMatrix home"><img className="brand-mark" src={yieldMatrixLogo} alt="" width={42} height={42} /><span>Yield<span className="brand-accent">Matrix</span></span></Link><span className="login-kicker login-mismatch-kicker"><ShieldCheck size={15} /> BUYER ACCOUNT ACCESS</span><h2>This account uses the {user.role} workspace</h2><p>The current session is for {user.name}. A Buyer / Shop account is required to continue with purchasing.</p><Alert type="warning">No buyer purchasing access was granted.</Alert><Button variant="primary" onClick={logout}>Sign out and continue as Buyer</Button><Link to="/catalogue" className="login-mismatch-link">Return to public harvests</Link></div></section></main>;
+  if (user && buyerSignIn && user.role !== 'buyer') return <main className="login-page login-page-redesigned"><section className="login-workspace"><ThemeToggle className="auth-theme-toggle" /><div className="login-workspace-inner login-mismatch-panel"><Link className="login-brand login-brand-mobile" to="/" aria-label="YieldMatrix home"><img className="brand-mark" src={yieldMatrixLogo} alt="" width={42} height={42} /><span>Yield<span className="brand-accent">Matrix</span></span></Link><span className="login-kicker login-mismatch-kicker"><ShieldCheck size={15} /> BUYER ACCOUNT ACCESS</span><h2>This account uses the {user.role} workspace</h2><p>The current session is for {user.name}. A Buyer / Shop account is required to continue with purchasing.</p><Alert type="warning">No buyer purchasing access was granted.</Alert><Button variant="primary" onClick={logout}>Sign out and continue as Buyer</Button><Link to="/catalogue" className="login-mismatch-link">Return to public harvests</Link></div></section></main>;
 
   if (user) return <Navigate to={buyerSignIn ? returnTo ?? '/catalogue' : `/${user.role}/overview`} replace />;
 
@@ -78,6 +79,7 @@ export default function LoginPage() {
       </div>
     </section>
     <section className="login-workspace" aria-labelledby="login-heading">
+      <ThemeToggle className="auth-theme-toggle" />
       <div className="login-workspace-inner">
         <Link className="login-brand login-brand-mobile" to="/" aria-label="YieldMatrix home"><img className="brand-mark" src={yieldMatrixLogo} alt="" width={42} height={42} /><span>Yield<span className="brand-accent">Matrix</span></span></Link>
         <div className="login-heading-block"><span className="eyebrow"><span className="eyebrow-dot" /> {buyerSignIn ? 'BUYER / SHOP ACCOUNT' : 'SECURE WORKSPACE ACCESS'}</span><h2 id="login-heading">{buyerSignIn ? 'Buyer sign in' : 'Welcome to YieldMatrix'}</h2><p>{buyerSignIn ? 'Use the email address and password for your Buyer / Shop account.' : 'Choose the workspace you want to access.'}</p></div>

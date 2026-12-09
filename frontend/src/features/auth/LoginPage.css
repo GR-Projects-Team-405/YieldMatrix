@@ -106,6 +106,31 @@
 .login-loading { width: min(100% - 40px,320px); margin: auto; display: flex; align-items: center; justify-content: center; gap: 11px; color: var(--login-muted); font-size: 12px; }
 .login-loading > span { width: 18px; height: 18px; border: 2px solid #cfe1d2; border-top-color: var(--login-green); border-radius: 50%; animation: login-spin .8s linear infinite; }
 @keyframes login-spin { to { transform: rotate(360deg); } }
+:root[data-theme='dark'] :is(.login-page-redesigned, .buyer-register-page) {
+  --login-forest: var(--text);
+  --login-green: var(--accent-text);
+  --login-light: var(--soft);
+  --login-ink: var(--text);
+  --login-muted: var(--muted);
+  --login-line: var(--border);
+  background: var(--canvas);
+}
+:root[data-theme='dark'] .login-workspace { background: var(--canvas); }
+:root[data-theme='dark'] .login-showcase { background: #123d2b; }
+:root[data-theme='dark'] :is(.login-page-redesigned .login-role-option, .login-mismatch-panel, .buyer-register-card, .buyer-auth-field > input, .buyer-password-control) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+:root[data-theme='dark'] :is(.login-page-redesigned .login-role-option.is-selected, .login-demo-notice, .login-return-message, .buyer-register-icon) {
+  background: var(--soft);
+  border-color: var(--border);
+  color: var(--accent-text);
+}
+:root[data-theme='dark'] :is(.buyer-auth-field, .buyer-password-control button, .buyer-register-card > p, .buyer-registration-form .buyer-auth-field small, .buyer-register-back) { color: var(--muted) !important; }
+:root[data-theme='dark'] :is(.buyer-register-card h1, .buyer-register-card > .eyebrow, .buyer-register-login a, .buyer-login-form > a) { color: var(--accent-text); }
+:root[data-theme='dark'] :is(.login-page-redesigned .buyer-auth-submit, .login-page-redesigned .login-mismatch-panel .ym-button, .buyer-registration-form .buyer-auth-submit, .login-role-option.is-selected .login-role-icon) { background: #315a42; color: white; }
+:root[data-theme='dark'] .login-page-redesigned .ym-alert.ym-tone--error { background: #482a2a; color: #ffc0bb; border-color: #75443f; }
+:root[data-theme='dark'] .login-page-redesigned .ym-alert.ym-tone--warning { background: #483322; color: #ffd2a1; border-color: #70543a; }
 @media (max-width: 980px) {
   .login-page-redesigned { grid-template-columns: minmax(290px,.8fr) minmax(460px,1.2fr); }
   .login-showcase { padding: 32px; }

@@ -2,6 +2,7 @@
 import { CircleUserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '../../../assets/yieldmatrix-logo.webp';
+import { ThemeToggle } from '../../../components/ThemeToggle';
 
 export default function PublicHeader() {
   return (
@@ -24,6 +25,7 @@ export default function PublicHeader() {
       </Link>
 
       <nav className="ym03-header-nav" aria-label="Main navigation">
+        <ThemeToggle />
         <Link to="/signup" className="ym03-nav-link">
           Help Centre
         </Link>

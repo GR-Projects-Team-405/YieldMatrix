@@ -2,7 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { randomUUID } from 'node:crypto';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
 import pool from './config/db.js';
 import { validateProductionConfig } from './config/production.js';
 import authRoutes from './modules/auth/demoAuthRoutes.js';
@@ -194,16 +195,34 @@ app.use('/api/ym31', ym31Routes);
 // YM32 - Sewmini Wijesiri: Profile. Add routes inside modules/ym32/routes.js.
 app.use('/api/ym32', ym32Routes);
 
+const frontendDirectory = fileURLToPath(new URL('../../frontend/dist/', import.meta.url));
+const frontendIndex = fileURLToPath(new URL('../../frontend/dist/index.html', import.meta.url));
+
+if (process.env.SERVE_FRONTEND === 'true') {
+  app.use('/assets', express.static(fileURLToPath(new URL('../../frontend/dist/assets/', import.meta.url)), {
+    immutable: true, maxAge: '1y', fallthrough: false,
+  }));
+  app.use(express.static(frontendDirectory, { index: false, redirect: false, maxAge: 0 }));
+  app.get('*', (req, res, next) => {
+    if (/^\/api(?:\/|$)/i.test(req.path) || req.path.split('/').at(-1)?.includes('.') || !req.accepts('html')) return next();
+    res.set('Cache-Control', 'no-cache');
+    return res.sendFile(frontendIndex);
+  });
+}
+
 app.use((req, res) => res.status(404).json({ error: 'Route not found', requestId: req.requestId }));
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
-  const status = error.type === 'entity.parse.failed' ? 400 : error.type === 'entity.too.large' ? 413 : 500;
+  const status = error.type === 'entity.parse.failed' ? 400 : error.type === 'entity.too.large' ? 413 : error.status === 404 ? 404 : 500;
   if (status === 500) console.error('API request failed', { requestId: req.requestId, method: req.method, code: error.code || error.name });
-  res.status(status).json({ error: status === 400 ? 'Invalid JSON' : status === 413 ? 'Request too large' : 'Request could not be completed', requestId: req.requestId });
+  res.status(status).json({ error: status === 400 ? 'Invalid JSON' : status === 413 ? 'Request too large' : status === 404 ? 'Not found' : 'Request could not be completed', requestId: req.requestId });
 });
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.JWT_SECRET) throw new Error('Set JWT_SECRET in backend/.env before starting');
   validateProductionConfig();
+  if (process.env.SERVE_FRONTEND === 'true' && !existsSync(frontendIndex)) {
+    throw new Error('Build the frontend before starting with SERVE_FRONTEND=true.');
+  }
   const port = process.env.PORT || 5000;
   const server = app.listen(port, () => console.log(`YieldMatrix API: http://localhost:${port}`));
   server.on('error', (error) => {

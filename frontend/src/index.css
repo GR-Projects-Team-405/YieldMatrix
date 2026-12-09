@@ -164,6 +164,11 @@ h1, h2, h3, p { margin: 0; }
   --table-head: #26392e;
 }
 :root[data-theme='dark'] .ym-tone--warning { color: #ffd2a1; background: #483322; }
+.ym-theme-toggle { display: inline-grid; place-items: center; flex: 0 0 auto; width: 42px; height: 42px; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer; }
+.ym-theme-toggle:hover { background: var(--soft); }
+.ym-theme-toggle:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.login-workspace, .ym02-auth__main { position: relative; }
+.auth-theme-toggle { position: absolute; inset: 14px 16px auto auto; z-index: 2; }
 :root[data-theme='dark'] .ym-tone--info { color: #b5ddf8; background: #213c4e; }
 :root[data-theme='dark'] .ym-tone--error { color: #ffc0bb; background: #482a2a; }
 :root[data-theme='dark'] .ym-tone--neutral { color: #cad7cd; background: #334138; }

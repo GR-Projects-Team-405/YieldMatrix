@@ -56,7 +56,7 @@ npm install --package-lock=false
 npm run dev
 ```
 
-Open [localhost:5173/login](http://localhost:5173/login). Choose Demo Farmer, Demo Buyer, Demo Driver or Demo Admin. No password is needed for these development accounts.
+Open [localhost:5173/login](http://localhost:5173/login) and choose your role. For local demo access, set `ENABLE_DEMO_LOGIN=true` in `backend/.env` and `VITE_ENABLE_DEMO_LOGIN=true` in `frontend/.env.local`, then restart both servers. Demo login is disabled in production.
 
 On Windows, use `npm.cmd` instead of `npm` if PowerShell blocks the command.
 
@@ -71,6 +71,13 @@ Demo login and workspace navigation work without a database. Database-backed API
 The seed includes demo accounts, simulated wallets, crops, grades and a sample farm. Each backend uses a pool with a maximum of two connections. Database credentials belong only in the backend.
 
 Agree on shared table changes before applying them. Editing `schema.sql` does not update tables that already exist.
+
+## Prepare a hosted release
+
+1. On a fresh production PostgreSQL database, apply `backend/database/schema.sql`. On an existing database, apply the required migrations before switching traffic. Reserve `backend/database/seed.sql` for development fixtures.
+2. Set `NODE_ENV=production`, the production `DATABASE_URL`, a strong `JWT_SECRET`, and `FRONTEND_URL` to the public HTTPS origin. Configure the password reset sender with `AUTH_RESEND_API_KEY` and `AUTH_EMAIL_FROM`. Run `npm run admin:create` from `backend` against that database before opening the site to users.
+3. For one public origin, run `npm ci` in both packages, then `npm run build` in `frontend`. Keep `frontend/dist` next to `backend`, set `SERVE_FRONTEND=true`, and run `npm start` in `backend`. Leave `VITE_API_URL` unset for this build. Terminate HTTPS at your host or reverse proxy. For separate hosting, configure `VITE_API_URL` with the HTTPS API base ending in `/api` and enable SPA fallback at the static host.
+4. Run the FastAPI service separately and point `AI_SERVICE_URL` to it if AI features are enabled. Check `/api/ready`, reload a nested page such as `/account/login`, and verify real admin login and password reset in the deployed environment.
 
 ## Project structure
 
