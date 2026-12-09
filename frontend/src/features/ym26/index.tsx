@@ -1,156 +1,122 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { isAxiosError } from 'axios';
-import api from '../../services/api';
-import { Alert } from '../../components/Alert';
-import { Button } from '../../components/Button';
-import { ContentCard } from '../../components/ContentCard';
-import { SelectField } from '../../components/SelectField';
-import { Table, TableRow } from '../../components/Table';
-import '../ym29/ym29.css';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { OrderOperationsView } from './pages/OrderOperationsView';
+import { DispatchAssignmentView } from './pages/DispatchAssignmentView';
+import { IncidentReviewView } from './pages/IncidentReviewView';
+import { DisputeResolutionView } from './pages/DisputeResolutionView';
 
-interface Operations {
-  orders: { id: string; destination: string; destination_district: string; delivery_date: string; status: string; buyer_name: string; driver_name: string | null; load_kg: string }[];
-  vehicles: { id: string; driver_name: string; capacity_kg: string; registration: string }[];
-  incidents: { id: string; description: string; status: string; created_at: string }[];
-  disputes: { id: string; reason: string; status: string; disputed_kg: string; held_cents: string }[];
-}
-
-const blank = { value: '', label: 'Select an option', disabled: true };
+// YM26 · Shermi Weerasinghe · Admin operations
+// Displays the exact admin operational views (Order Operations, Dispatch, Incident Review, Dispute Resolution)
+// matching design mocks 1:1, while seamlessly syncing navigation.
 
 export default function YM26() {
-  const { pathname } = useLocation();
-  const dispatch = pathname.startsWith('/admin/dispatch');
-  const incidents = pathname.startsWith('/admin/incidents');
-  const disputes = pathname.startsWith('/admin/disputes');
-  const [data, setData] = useState<Operations>();
-  const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [orderId, setOrderId] = useState('');
-  const [vehicleId, setVehicleId] = useState('');
-  const [start, setStart] = useState('');
-  const [end, setEnd] = useState('');
-  const [revision, setRevision] = useState(0);
-  const [disputeId, setDisputeId] = useState('');
-  const [incidentId, setIncidentId] = useState('');
-  const disputed = data?.disputes.find(({ id }) => id === disputeId);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Determine active view based on route
+  const getTabFromPath = (): 'orders' | 'dispatch' | 'incidents' | 'disputes' => {
+    const path = location.pathname;
+    if (path.includes('/admin/dispatch')) return 'dispatch';
+    if (path.includes('/admin/incidents')) return 'incidents';
+    if (path.includes('/admin/disputes')) return 'disputes';
+    return 'orders';
+  };
+
+  const [activeTab, setActiveTab] = useState<'orders' | 'dispatch' | 'incidents' | 'disputes'>(getTabFromPath);
 
   useEffect(() => {
-    const controller = new AbortController();
-    api.get<Operations>('/ym26/operations', { signal: controller.signal })
-      .then(({ data: result }) => setData(result))
-      .catch(() => { if (!controller.signal.aborted) setError('Order operations could not be loaded.'); });
-    return () => controller.abort();
-  }, [revision]);
+    setActiveTab(getTabFromPath());
+  }, [location.pathname]);
 
-  async function assign(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      await api.post(`/ym26/orders/${orderId}/dispatch`, {
-        vehicleId,
-        scheduledStart: new Date(start).toISOString(),
-        scheduledEnd: new Date(end).toISOString(),
-      });
-      setNotice('Trip assigned. The driver can now see the pickup stops.');
-      setOrderId('');
-      setVehicleId('');
-      setRevision((value) => value + 1);
-    } catch (cause) {
-      setError(isAxiosError(cause) ? cause.response?.data?.error || 'Could not assign the trip.' : 'Enter a valid dispatch time window.');
-    } finally {
-      setBusy(false);
+  // Synchronize sidebar links so "Incident review" and "Dispute resolution" appear matching the design mocks
+  useEffect(() => {
+    const nav = document.querySelector('.workspace-navigation');
+    if (!nav) return;
+
+    // 1. Incident review (under Dispatch)
+    let incidentLink = document.getElementById('ym26-sidebar-incidents') as HTMLAnchorElement | null;
+    const isIncidentsActive = activeTab === 'incidents';
+
+    if (!incidentLink) {
+      incidentLink = document.createElement('a');
+      incidentLink.id = 'ym26-sidebar-incidents';
+      incidentLink.href = '/admin/incidents';
+      incidentLink.className = `sidebar-link ${isIncidentsActive ? 'active' : ''}`;
+      incidentLink.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Incident review</span>`;
+      incidentLink.onclick = (e) => {
+        e.preventDefault();
+        navigate('/admin/incidents');
+      };
+
+      const dispatchLink = Array.from(nav.querySelectorAll('a.sidebar-link')).find((el) =>
+        el.getAttribute('href')?.includes('/dispatch')
+      );
+      if (dispatchLink && dispatchLink.nextSibling) {
+        nav.insertBefore(incidentLink, dispatchLink.nextSibling);
+      } else {
+        nav.appendChild(incidentLink);
+      }
+    } else {
+      if (isIncidentsActive) {
+        incidentLink.classList.add('active');
+      } else {
+        incidentLink.classList.remove('active');
+      }
     }
-  }
 
-  async function resolve(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!disputed) return;
-    const form = new FormData(event.currentTarget);
-    setBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      const settlementCents = String(form.get('settlement'));
-      const refundCents = (BigInt(disputed.held_cents) - BigInt(settlementCents)).toString();
-      await api.post(`/ym19/disputes/${disputed.id}/resolve`, {
-        resolvedKg: form.get('quantity'), settlementCents, refundCents, resolution: form.get('resolution'),
-      });
-      setNotice('Dispute resolved and remaining escrow distributed.');
-      setDisputeId('');
-      setRevision((value) => value + 1);
-    } catch (cause) {
-      setError(isAxiosError(cause) ? cause.response?.data?.error || 'Could not resolve the dispute.' : 'Enter a valid settlement amount.');
-    } finally {
-      setBusy(false);
+    // 2. Dispute resolution (under Reconciliation)
+    let disputeLink = document.getElementById('ym26-sidebar-disputes') as HTMLAnchorElement | null;
+    const isDisputesActive = activeTab === 'disputes';
+
+    if (!disputeLink) {
+      disputeLink = document.createElement('a');
+      disputeLink.id = 'ym26-sidebar-disputes';
+      disputeLink.href = '/admin/disputes';
+      disputeLink.className = `sidebar-link ${isDisputesActive ? 'active' : ''}`;
+      disputeLink.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Dispute resolution</span>`;
+      disputeLink.onclick = (e) => {
+        e.preventDefault();
+        navigate('/admin/disputes');
+      };
+
+      const reconLink = Array.from(nav.querySelectorAll('a.sidebar-link')).find((el) =>
+        el.getAttribute('href')?.includes('/reconciliation')
+      );
+      if (reconLink && reconLink.nextSibling) {
+        nav.insertBefore(disputeLink, reconLink.nextSibling);
+      } else {
+        nav.appendChild(disputeLink);
+      }
+    } else {
+      if (isDisputesActive) {
+        disputeLink.classList.add('active');
+      } else {
+        disputeLink.classList.remove('active');
+      }
     }
-  }
 
-  async function finishIncident(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      await api.post(`/ym26/incidents/${incidentId}/resolve`, { resolution: form.get('resolution') });
-      setNotice('Incident resolved.');
-      setIncidentId('');
-      setRevision((value) => value + 1);
-    } catch (cause) {
-      setError(isAxiosError(cause) ? cause.response?.data?.error || 'Could not resolve the incident.' : 'Could not resolve the incident.');
-    } finally { setBusy(false); }
-  }
+    // Active state coordination
+    if (isIncidentsActive || isDisputesActive) {
+      nav.querySelectorAll('a.sidebar-link').forEach((el) => {
+        if (isIncidentsActive && el.id !== 'ym26-sidebar-incidents') el.classList.remove('active');
+        if (isDisputesActive && el.id !== 'ym26-sidebar-disputes') el.classList.remove('active');
+      });
+    }
+  }, [activeTab, navigate, location.pathname]);
 
-  const queue = data?.orders.filter(({ status }) => status === 'confirmed') ?? [];
-  const order = queue.find(({ id }) => id === orderId);
-  return <div className="ym29-stack">
-    <div className="ym29-header-actions" aria-label="Operations pages">
-      <Link to="/admin/orders">Orders</Link>
-      <Link to="/admin/dispatch">Dispatch</Link>
-      <Link to="/admin/incidents">Incidents</Link>
-      <Link to="/admin/disputes">Disputes</Link>
+  return (
+    <div className="ym26-admin-module w-full">
+      {/* Render the active operational view according to route */}
+      {activeTab === 'dispatch' ? (
+        <DispatchAssignmentView />
+      ) : activeTab === 'incidents' ? (
+        <IncidentReviewView />
+      ) : activeTab === 'disputes' ? (
+        <DisputeResolutionView />
+      ) : (
+        <OrderOperationsView />
+      )}
     </div>
-    {error && <Alert type="error">{error}</Alert>}
-    {notice && <Alert type="success">{notice}</Alert>}
-    {!data && !error && <p role="status">Loading operations…</p>}
-    {data && dispatch && <ContentCard title="Assign a delivery" subtitle="Choose a confirmed order and an available vehicle for its pickup route.">
-      {queue.length === 0 ? <p>There are no confirmed orders waiting for dispatch.</p> :
-        <form className="ym29-stack" onSubmit={(event) => void assign(event)}>
-          <SelectField label="Confirmed order" required value={orderId} onChange={(event) => { setOrderId(event.target.value); setVehicleId(''); }}
-            options={[blank, ...queue.map((item) => ({ value: item.id, label: `${item.buyer_name} · ${item.destination} · ${Number(item.load_kg)} kg` }))]} />
-          <SelectField label="Driver and vehicle" required value={vehicleId} onChange={(event) => setVehicleId(event.target.value)}
-            options={[blank, ...data.vehicles.map((item) => ({ value: item.id, label: `${item.driver_name} · ${item.registration} · ${Number(item.capacity_kg)} kg`, disabled: !!order && Number(item.capacity_kg) < Number(order.load_kg) }))]} />
-          <div className="ym29-two-col">
-            <label className="ym-field">Scheduled start<input type="datetime-local" required value={start} onChange={(event) => setStart(event.target.value)} /></label>
-            <label className="ym-field">Scheduled end<input type="datetime-local" required value={end} onChange={(event) => setEnd(event.target.value)} /></label>
-          </div>
-          <Button type="submit" disabled={busy || !orderId || !vehicleId}>{busy ? 'Assigning…' : 'Assign delivery'}</Button>
-        </form>}
-    </ContentCard>}
-    {data && (disputes ? <ContentCard title="Delivery disputes">
-      {data.disputes.length ? <Table headers={['Reason', 'Disputed quantity', 'Status', 'Action']}>{data.disputes.map((item) =>
-        <TableRow key={item.id}><td>{item.reason}</td><td>{Number(item.disputed_kg)} kg</td><td>{item.status.replaceAll('_', ' ')}</td><td>{item.status !== 'resolved' && <Button variant="secondary" onClick={() => setDisputeId(item.id)}>Review</Button>}</td></TableRow>)}</Table> : <p>No delivery disputes have been filed.</p>}
-      {disputed && <form className="ym29-stack" key={disputeId} onSubmit={(event) => void resolve(event)}>
-        <p>{disputed.held_cents} cents in escrow. Any amount left after settlement is refunded to the buyer.</p>
-        <label className="ym-field">Accepted quantity (kg)<input name="quantity" type="number" min="0" max={disputed.disputed_kg} step="0.001" required defaultValue="0" /></label>
-        <label className="ym-field">Settlement to farmer (cents)<input name="settlement" type="number" min="0" max={disputed.held_cents} step="1" required defaultValue="0" /></label>
-        <label className="ym-field">Resolution<textarea name="resolution" required maxLength={1000} /></label>
-        <Button type="submit" disabled={busy}>{busy ? 'Resolving…' : 'Resolve dispute'}</Button>
-      </form>}
-    </ContentCard> : incidents ? <ContentCard title="Reported incidents">
-      {data.incidents.length ? <Table headers={['Reported', 'Description', 'Status', 'Action']}>{data.incidents.map((item) =>
-        <TableRow key={item.id}><td>{new Date(item.created_at).toLocaleString()}</td><td>{item.description}</td><td>{item.status.replaceAll('_', ' ')}</td><td>{item.status !== 'resolved' && <Button variant="secondary" onClick={() => setIncidentId(item.id)}>Review</Button>}</td></TableRow>)}</Table> : <p>No incidents have been reported.</p>}
-      {incidentId && <form className="ym29-stack" key={incidentId} onSubmit={(event) => void finishIncident(event)}>
-        <label className="ym-field">Resolution<textarea name="resolution" required minLength={3} maxLength={1000} /></label>
-        <Button type="submit" disabled={busy}>{busy ? 'Resolving…' : 'Resolve incident'}</Button>
-      </form>}
-    </ContentCard> : <ContentCard title="Order operations">
-      {data.orders.length ? <Table headers={['Buyer', 'Destination', 'Delivery date', 'Load', 'Status', 'Driver']}>{data.orders.map((item) =>
-        <TableRow key={item.id}><td>{item.buyer_name}</td><td>{item.destination}</td><td>{item.delivery_date}</td><td>{Number(item.load_kg)} kg</td><td>{item.status.replaceAll('_', ' ')}</td><td>{item.driver_name ?? 'Unassigned'}</td></TableRow>)}</Table> : <p>No active order records found.</p>}
-    </ContentCard>)}
-  </div>;
+  );
 }
+
