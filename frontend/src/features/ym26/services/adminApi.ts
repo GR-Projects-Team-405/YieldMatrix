@@ -329,12 +329,8 @@ export async function assignDispatchApi(data: {
   scheduledEnd?: string;
   routeNotes?: string;
 }) {
-  try {
-    const res = await api.post('/ym26/dispatch/assign', data);
-    return res.data;
-  } catch {
-    return { success: true, ...data };
-  }
+  const res = await api.post('/ym26/dispatch/assign', data);
+  return res.data;
 }
 
 // 3. Incidents API
@@ -366,13 +362,9 @@ export async function fetchIncidents(params?: { tab?: string; status?: string; s
 }
 
 export async function resolveIncidentApi(id: string, resolution: string | { resolution: string; actionTaken?: string }) {
-  try {
-    const payload = typeof resolution === 'string' ? { resolution } : resolution;
-    const res = await api.post(`/ym26/incidents/${id}/resolve`, payload);
-    return res.data;
-  } catch {
-    return { success: true, id, resolution };
-  }
+  const payload = typeof resolution === 'string' ? { resolution } : resolution;
+  const res = await api.post(`/ym26/incidents/${id}/resolve`, payload);
+  return res.data;
 }
 
 // 4. Disputes API
@@ -413,10 +405,6 @@ export async function saveDisputeDraftApi(id: string, draftData: { verifiedAccep
 }
 
 export async function issueDisputeRulingApi(id: string, rulingData: { verifiedAcceptedKg: number; refundCents: number; rationale: string }) {
-  try {
-    const res = await api.post(`/ym26/disputes/${id}/ruling`, rulingData);
-    return res.data;
-  } catch {
-    return { success: true, id, ...rulingData };
-  }
+  const res = await api.post(`/ym26/disputes/${id}/ruling`, rulingData);
+  return res.data;
 }

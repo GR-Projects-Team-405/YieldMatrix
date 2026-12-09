@@ -234,13 +234,18 @@ export function DispatchAssignmentView() {
       return;
     }
 
-    await assignDispatchApi({
-      orderId: selectedOrder.orderId,
-      driverId: selectedDriver.id,
-      vehicleId: selectedDriver.vehicleId,
-      plannedLoadKg: selectedOrder.quantityKg,
-      routeNotes,
-    });
+    try {
+      await assignDispatchApi({
+        orderId: selectedOrder.orderId,
+        driverId: selectedDriver.id,
+        vehicleId: selectedDriver.vehicleId,
+        plannedLoadKg: selectedOrder.quantityKg,
+        routeNotes,
+      });
+    } catch {
+      setAssignError("Could not assign the trip. Check the order and vehicle, then try again.");
+      return;
+    }
 
     setQueue((prev) =>
       prev.map((q) =>

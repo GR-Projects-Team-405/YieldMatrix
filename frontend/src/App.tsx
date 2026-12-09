@@ -1,42 +1,43 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import WorkspaceLayout from './layouts/WorkspaceLayout';
 import LoginPage from './features/auth/LoginPage';
-import YM01 from './features/ym01';
-import YM02 from './features/ym02';
-import YM03 from './features/ym03';
-import YM04 from './features/ym04';
-import YM05 from './features/ym05';
-import YM06 from './features/ym06';
-import YM07 from './features/ym07';
-import YM08 from './features/ym08';
-import YM09 from './features/ym09';
-import YM10 from './features/ym10';
-import YM11 from './features/ym11';
-import YM12 from './features/ym12';
-import YM13 from './features/ym13';
-import YM14 from './features/ym14';
-import YM15 from './features/ym15';
-import YM16 from './features/ym16';
-import YM17 from './features/ym17';
-import YM18 from './features/ym18';
-import YM19 from './features/ym19';
-import YM20 from './features/ym20';
-import YM21 from './features/ym21';
-import YM22 from './features/ym22';
-import YM23 from './features/ym23';
-import YM24 from './features/ym24';
-import YM25 from './features/ym25';
-import YM26 from './features/ym26';
-import YM27 from './features/ym27';
-import YM28 from './features/ym28';
-import YM29 from './features/ym29';
-import YM30 from './features/ym30';
-import YM31 from './features/ym31';
-import YM32 from './features/ym32';
+const YM01 = lazy(() => import('./features/ym01'));
+const YM02 = lazy(() => import('./features/ym02'));
+const YM03 = lazy(() => import('./features/ym03'));
+const YM04 = lazy(() => import('./features/ym04'));
+const YM05 = lazy(() => import('./features/ym05'));
+const YM06 = lazy(() => import('./features/ym06'));
+const YM07 = lazy(() => import('./features/ym07'));
+const YM08 = lazy(() => import('./features/ym08'));
+const YM09 = lazy(() => import('./features/ym09'));
+const YM10 = lazy(() => import('./features/ym10'));
+const YM11 = lazy(() => import('./features/ym11'));
+const YM12 = lazy(() => import('./features/ym12'));
+const YM13 = lazy(() => import('./features/ym13'));
+const YM14 = lazy(() => import('./features/ym14'));
+const YM15 = lazy(() => import('./features/ym15'));
+const YM16 = lazy(() => import('./features/ym16'));
+const YM17 = lazy(() => import('./features/ym17'));
+const YM18 = lazy(() => import('./features/ym18'));
+const YM19 = lazy(() => import('./features/ym19'));
+const YM20 = lazy(() => import('./features/ym20'));
+const YM21 = lazy(() => import('./features/ym21'));
+const YM22 = lazy(() => import('./features/ym22'));
+const YM23 = lazy(() => import('./features/ym23'));
+const YM24 = lazy(() => import('./features/ym24'));
+const YM25 = lazy(() => import('./features/ym25'));
+const YM26 = lazy(() => import('./features/ym26'));
+const YM27 = lazy(() => import('./features/ym27'));
+const YM28 = lazy(() => import('./features/ym28'));
+const YM29 = lazy(() => import('./features/ym29'));
+const YM30 = lazy(() => import('./features/ym30'));
+const YM31 = lazy(() => import('./features/ym31'));
+const YM32 = lazy(() => import('./features/ym32'));
 // Route ownership follows the UI assignment. Each wildcard delegates subpages to its module.
 export default function App() {
-  return <Routes>
+  return <Suspense fallback={<main role="status">Loading page…</main>}><Routes>
     <Route path="/" element={<YM01 />} />
     <Route path="/catalogue/*" element={<YM01 />} />
     <Route path="/roles/*" element={<YM01 />} />
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="harvest-calendar/*" element={<YM08 />} />
         <Route path="buyer-requests/*" element={<YM10 />} />
         <Route path="allocations/*" element={<YM17 />} />
+        <Route path="reservations/*" element={<YM16 />} />
         <Route path="wallet/*" element={<YM27 />} />
         <Route path="market-insights/*" element={<YM29 />} />
         <Route path="offers/*" element={<YM10 />} />
@@ -126,5 +128,5 @@ export default function App() {
       </Route>
     </Route>
     <Route path="*" element={<Navigate to="/login" replace />} />
-  </Routes>;
+  </Routes></Suspense>;
 }

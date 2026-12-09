@@ -1,5 +1,6 @@
 import pool from '../../config/db.js';
 import * as dbService from './dbService.js';
+import { resolveDispute } from '../ym19/controller.js';
 
 // YM26 · Shermi Weerasinghe · Admin operations
 
@@ -164,20 +165,6 @@ export async function getOrderRoute(req, res, next) {
   }
 }
 
-export async function assignDispatch(req, res, next) {
-  try {
-    const { orderId, driverId, vehicleId, plannedLoadKg } = req.body;
-    if (!orderId || !driverId || !vehicleId) {
-      return res.status(400).json({ error: 'orderId, driverId, and vehicleId are required', requestId: req.requestId });
-    }
-    const adminId = req.user?.id || '44444444-4444-4444-4444-444444444444';
-    const result = await dbService.assignDispatch(req.body, adminId);
-    res.json({ message: 'Driver and vehicle assigned successfully', ...result, requestId: req.requestId });
-  } catch (error) {
-    next(error);
-  }
-}
-
 // ==========================================
 // INCIDENT REVIEW
 // ==========================================
@@ -205,20 +192,6 @@ export async function getIncidentById(req, res, next) {
     const incident = await dbService.getIncidentById(req.params.id);
     if (!incident) return res.status(404).json({ error: 'Incident not found', requestId: req.requestId });
     res.json(incident);
-  } catch (error) {
-    next(error);
-  }
-}
-
-export async function resolveIncident(req, res, next) {
-  try {
-    const { resolution } = req.body;
-    if (!resolution || !resolution.trim()) {
-      return res.status(400).json({ error: 'Resolution details are required', requestId: req.requestId });
-    }
-    const adminId = req.user?.id || '44444444-4444-4444-4444-444444444444';
-    const incident = await dbService.resolveIncident(req.params.id, req.body, adminId);
-    res.json({ message: 'Incident resolved successfully', incident, requestId: req.requestId });
   } catch (error) {
     next(error);
   }
@@ -294,13 +267,128 @@ export async function saveDisputeDraft(req, res, next) {
 export async function issueDisputeRuling(req, res, next) {
   try {
     const { verifiedAcceptedKg, refundCents, rationale } = req.body;
-    if (verifiedAcceptedKg === undefined || !rationale || !rationale.trim()) {
+    if (verifiedAcceptedKg === undefined || typeof rationale !== 'string' || !rationale.trim() || !/^\d{1,19}$/.test(String(refundCents))) {
       return res.status(400).json({ error: 'verifiedAcceptedKg and rationale are mandatory per SRS FR-ORD-09', requestId: req.requestId });
     }
-    const adminId = req.user?.id || '44444444-4444-4444-4444-444444444444';
-    const result = await dbService.issueDisputeRuling(req.params.id, req.body, adminId);
-    res.json({ message: 'Final ruling issued and financial adjustment posted successfully', ...result, requestId: req.requestId });
+    if (!uuid.test(req.params.id)) return res.status(400).json({ error: 'Invalid dispute ID' });
+    const { rows: [dispute] } = await pool.query(`SELECT a.held_cents FROM disputes d
+      JOIN allocations a ON a.id = d.allocation_id WHERE d.id = $1`, [req.params.id]);
+    if (!dispute) return res.status(404).json({ error: 'Dispute not found' });
+    const settlement = BigInt(dispute.held_cents) - BigInt(refundCents);
+    if (settlement < 0n) return res.status(422).json({ error: 'Refund exceeds the held escrow.' });
+    req.body = { resolvedKg: verifiedAcceptedKg, refundCents, settlementCents: settlement.toString(), resolution: rationale };
+    return resolveDispute(req, res, next);
   } catch (error) {
     next(error);
   }
+}
+
+const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+export async function listOperations(req, res, next) {
+  try {
+    const [orders, vehicles, incidents, disputes] = await Promise.all([
+      pool.query(`SELECT o.id, o.destination, o.destination_district, o.delivery_date::text, o.status,
+        u.name AS buyer_name, t.id AS trip_id, t.status AS trip_status, driver.name AS driver_name,
+        (SELECT COALESCE(SUM(a.committed_kg), 0) FROM allocations a WHERE a.order_id = o.id) AS load_kg
+        FROM orders o JOIN users u ON u.id = o.buyer_id
+        LEFT JOIN LATERAL (SELECT id, status, driver_id FROM trips WHERE order_id = o.id AND status <> 'cancelled' ORDER BY created_at DESC LIMIT 1) t ON true
+        LEFT JOIN users driver ON driver.id = t.driver_id
+        WHERE o.status <> 'draft' ORDER BY (o.status = 'confirmed') DESC, o.created_at DESC, o.id DESC LIMIT 100`),
+      pool.query(`SELECT v.id, v.registration, v.capacity_kg, u.name AS driver_name
+        FROM vehicles v JOIN users u ON u.id = v.driver_id
+        WHERE v.availability = 'available' AND u.role = 'driver' AND u.approval_status = 'approved'
+        ORDER BY u.name, v.registration`),
+      pool.query(`SELECT i.id, i.trip_id, i.status, i.description, i.created_at
+        FROM incidents i ORDER BY i.created_at DESC LIMIT 50`),
+      pool.query(`SELECT d.id, d.reason, d.status, d.disputed_kg, a.held_cents
+        FROM disputes d JOIN allocations a ON a.id = d.allocation_id
+        ORDER BY (d.status <> 'resolved') DESC, d.created_at DESC LIMIT 50`),
+    ]);
+    return res.json({ orders: orders.rows, vehicles: vehicles.rows, incidents: incidents.rows, disputes: disputes.rows, requestId: req.requestId });
+  } catch (error) { return next(error); }
+}
+
+export async function assignDispatch(req, res, next) {
+  const { vehicleId, driverId, scheduledStart, scheduledEnd, routeNotes } = req.body ?? {};
+  const orderId = req.params.orderId ?? req.body?.orderId;
+  const start = scheduledStart == null ? Date.now() : typeof scheduledStart === 'string' ? Date.parse(scheduledStart) : NaN;
+  const end = scheduledEnd == null ? start + 6 * 3600000 : typeof scheduledEnd === 'string' ? Date.parse(scheduledEnd) : NaN;
+  if (typeof orderId !== 'string' || !uuid.test(orderId) || typeof vehicleId !== 'string' || !uuid.test(vehicleId) ||
+      !Number.isFinite(start) || !Number.isFinite(end) || end <= start || end <= Date.now()) {
+    return res.status(422).json({ error: 'Select a vehicle and a valid time window ending in the future.', requestId: req.requestId });
+  }
+
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query('BEGIN');
+    const fail = async (status, error) => {
+      await client.query('ROLLBACK');
+      return res.status(status).json({ error, requestId: req.requestId });
+    };
+    const { rows: [order] } = await client.query('SELECT status FROM orders WHERE id = $1 FOR UPDATE', [orderId]);
+    if (!order) return await fail(404, 'Order not found.');
+    if (order.status !== 'confirmed') return await fail(409, 'Only confirmed orders can be dispatched.');
+
+    const { rows: [vehicle] } = await client.query(`SELECT v.id, v.driver_id, v.capacity_kg, v.availability
+      FROM vehicles v JOIN users u ON u.id = v.driver_id
+      WHERE v.id = $1 AND u.role = 'driver' AND u.approval_status = 'approved' FOR UPDATE OF v, u`, [vehicleId]);
+    if (!vehicle || vehicle.availability !== 'available' || (driverId && vehicle.driver_id !== driverId)) return await fail(409, 'The selected vehicle or driver is unavailable.');
+    const { rows: busy } = await client.query(`SELECT 1 FROM trips WHERE driver_id = $1 AND status IN ('assigned','in_progress') LIMIT 1`, [vehicle.driver_id]);
+    if (busy.length) return await fail(409, 'This driver already has an active trip.');
+    const { rows: [total] } = await client.query(`SELECT COALESCE(SUM(committed_kg), 0) AS load
+      FROM allocations WHERE order_id = $1 AND status = 'committed'`, [orderId]);
+    if (Number(total.load) <= 0 || Number(total.load) > Number(vehicle.capacity_kg)) {
+      return await fail(409, 'Select a vehicle that can carry the committed load.');
+    }
+
+    const { rows: [trip] } = await client.query(`INSERT INTO trips
+      (order_id, driver_id, vehicle_id, assigned_by, scheduled_start, scheduled_end, capacity_kg, planned_load_kg, routing_method, operation_key, route_notes)
+      VALUES ($1::uuid,$2,$3,$4,$5,$6,$7,$8,'manual','ym26:dispatch:' || $1::uuid::text,$9) RETURNING id, status`,
+    [orderId, vehicle.driver_id, vehicle.id, req.user.id, new Date(start), new Date(end), vehicle.capacity_kg, total.load, typeof routeNotes === 'string' ? routeNotes.trim().slice(0, 1000) : null]);
+    await client.query(`INSERT INTO trip_stops (trip_id, order_id, allocation_id, sequence, scheduled_at)
+      SELECT $1, order_id, id, ROW_NUMBER() OVER (ORDER BY created_at, id), $3
+      FROM allocations WHERE order_id = $2 AND status = 'committed'`, [trip.id, orderId, new Date(start)]);
+    await client.query("UPDATE orders SET status = 'in_fulfilment', updated_at = now() WHERE id = $1", [orderId]);
+    await client.query("UPDATE vehicles SET availability = 'on_trip' WHERE id = $1", [vehicle.id]);
+    await client.query(`INSERT INTO audit_logs (actor_id, action, target_type, target_id, request_id, safe_changes)
+      VALUES ($1,'trip.assigned','trip',$2,$3,$4::jsonb)`,
+    [req.user.id, trip.id, req.requestId, JSON.stringify({ orderId, vehicleId })]);
+    await client.query('COMMIT');
+    return res.status(201).json({ trip, requestId: req.requestId });
+  } catch (error) {
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ error: 'This order already has a dispatch.', requestId: req.requestId });
+    return next(error);
+  } finally {
+    client?.release();
+  }
+}
+
+export async function resolveIncident(req, res, next) {
+  const incidentId = req.params.incidentId ?? req.params.id;
+  const resolution = typeof req.body?.resolution === 'string' ? req.body.resolution.trim() : '';
+  if (!uuid.test(incidentId) || resolution.length < 3 || resolution.length > 1000) {
+    return res.status(422).json({ error: 'Enter an incident resolution of 3 to 1000 characters.', requestId: req.requestId });
+  }
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query('BEGIN');
+    await client.query("UPDATE incidents SET status = 'under_review' WHERE id = $1 AND status = 'open'", [incidentId]);
+    const result = await client.query(`WITH resolved AS (
+      UPDATE incidents SET status = 'resolved', resolution = $2, resolved_by = $3, resolved_at = now()
+      WHERE id = $1 AND status = 'under_review' RETURNING id, status
+    ), audit AS (
+      INSERT INTO audit_logs (actor_id, action, target_type, target_id, reason, request_id)
+      SELECT $3, 'incident.resolved', 'incident', id, $2, $4 FROM resolved
+    ) SELECT id, status FROM resolved`, [incidentId, resolution, req.user.id, req.requestId]);
+    await client.query('COMMIT');
+    if (!result.rows[0]) return res.status(409).json({ error: 'Incident is missing or already resolved.', requestId: req.requestId });
+    return res.json({ incident: result.rows[0], requestId: req.requestId });
+  } catch (error) {
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    return next(error);
+  } finally { client?.release(); }
 }

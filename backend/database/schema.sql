@@ -25,6 +25,54 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS buyer_profiles (
+    user_id UUID PRIMARY KEY REFERENCES users(id),
+    buyer_type TEXT NOT NULL
+        CHECK (buyer_type IN ('individual', 'commercial')),
+    business_name TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    CHECK (
+        (buyer_type = 'individual'
+            AND business_name IS NULL)
+        OR
+        (buyer_type = 'commercial'
+            AND business_name IS NOT NULL
+            AND length(trim(business_name)) > 0)
+    )
+);
+
+CREATE TABLE IF NOT EXISTS driver_profiles (
+    user_id UUID PRIMARY KEY REFERENCES users(id),
+    operating_area TEXT NOT NULL
+        CHECK (length(trim(operating_area)) > 0),
+    licence_number TEXT NOT NULL
+        CHECK (length(trim(licence_number)) > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS support_requests (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id),
+  request_key UUID NOT NULL,
+  requester_name TEXT NOT NULL,
+  requester_email TEXT NOT NULL,
+  requester_role TEXT NOT NULL CHECK (requester_role IN ('farmer','buyer','driver','admin')),
+  subject TEXT NOT NULL CHECK (length(subject) BETWEEN 5 AND 120),
+  category TEXT NOT NULL CHECK (category IN ('account','workspace','payments','other')),
+  message TEXT NOT NULL CHECK (length(message) BETWEEN 20 AND 4000),
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','in_progress','resolved')),
+  response TEXT NOT NULL DEFAULT '' CHECK (length(response) <= 4000),
+  responded_by UUID REFERENCES users(id),
+  email_status TEXT NOT NULL DEFAULT 'pending' CHECK (email_status IN ('pending','accepted','failed','not_configured')),
+  email_attempted_at TIMESTAMPTZ,
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, request_key)
+);
+CREATE INDEX IF NOT EXISTS support_requests_user_created_idx ON support_requests(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS support_requests_created_idx ON support_requests(created_at DESC);
+
 CREATE TABLE IF NOT EXISTS password_reset_tokens (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(id),
@@ -349,6 +397,29 @@ CREATE TABLE IF NOT EXISTS wallets (
   CHECK ((account_type = 'simulation_source' AND owner_id IS NULL) OR (account_type <> 'simulation_source' AND owner_id IS NOT NULL))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_simulation_source_wallet ON wallets(account_type) WHERE account_type = 'simulation_source';
+INSERT INTO wallets (account_type) VALUES ('simulation_source') ON CONFLICT DO NOTHING;
+CREATE OR REPLACE FUNCTION provision_approved_user_wallet() RETURNS trigger
+LANGUAGE plpgsql AS $
+BEGIN
+  IF NEW.approval_status = 'approved' AND NEW.role IN ('buyer', 'farmer') THEN
+    INSERT INTO wallets (owner_id, account_type)
+    VALUES (NEW.id, NEW.role)
+    ON CONFLICT (owner_id) DO NOTHING;
+  END IF;
+  RETURN NEW;
+END;
+$;
+
+DROP TRIGGER IF EXISTS provision_approved_user_wallet ON users;
+CREATE TRIGGER provision_approved_user_wallet
+AFTER INSERT OR UPDATE OF approval_status, role ON users
+FOR EACH ROW EXECUTE FUNCTION provision_approved_user_wallet();
+
+INSERT INTO wallets (owner_id, account_type)
+SELECT id, role FROM users
+WHERE approval_status = 'approved' AND role IN ('buyer', 'farmer')
+ON CONFLICT (owner_id) DO NOTHING;
+
 CREATE TABLE IF NOT EXISTS wallet_journal_entries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   event_type TEXT NOT NULL CHECK (event_type IN ('funding','hold','settlement','refund','payout_hold','payout','payout_release','reversal')),
@@ -689,4 +760,36 @@ CREATE INDEX IF NOT EXISTS trace_batch_idx ON trace_events(batch_id, occurred_at
 CREATE INDEX IF NOT EXISTS trace_retry_idx ON trace_events(next_retry_at) WHERE anchor_status IN ('unanchored','pending','failed');
 CREATE INDEX IF NOT EXISTS notifications_user_idx ON notifications(user_id, created_at);
 CREATE INDEX IF NOT EXISTS audit_target_idx ON audit_logs(target_type, target_id, occurred_at);
+CREATE TABLE IF NOT EXISTS market_upload_previews (
+  id UUID PRIMARY KEY,
+  expires_at TIMESTAMPTZ NOT NULL,
+  payload JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS market_upload_preview_expiry_idx ON market_upload_previews (expires_at);
+
+CREATE TABLE IF NOT EXISTS auth_rate_limits (
+  key TEXT PRIMARY KEY,
+  attempts INTEGER NOT NULL CHECK (attempts > 0),
+  expires_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_rate_limit_expiry_idx ON auth_rate_limits (expires_at);
+
 COMMIT;
+
+
+
+-- 1. Crops table   data  
+INSERT INTO crops (id, name, active) VALUES
+(gen_random_uuid(), 'Tomato', true),
+(gen_random_uuid(), 'Carrot', true),
+(gen_random_uuid(), 'Potato', true),
+(gen_random_uuid(), 'Cabbage', true),
+(gen_random_uuid(), 'Beans', true)
+ON CONFLICT (name) DO UPDATE SET active = true;
+
+-- 2. Grades table   data  
+INSERT INTO grades (id, name, description, active) VALUES
+(gen_random_uuid(), 'Grade A', 'Grade A produce', true),
+(gen_random_uuid(), 'Grade B', 'Grade B produce', true),
+(gen_random_uuid(), 'Grade C', 'Grade C produce', true)
+ON CONFLICT (name) DO UPDATE SET active = true;

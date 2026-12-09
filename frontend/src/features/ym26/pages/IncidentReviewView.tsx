@@ -158,10 +158,15 @@ export function IncidentReviewView() {
 
   const handleConfirmResolve = async () => {
     if (!selectedIncident || !resolutionText.trim()) return;
-    await resolveIncidentApi(selectedIncident.id, {
-      resolution: resolutionText,
-      actionTaken: resolutionAction
-    });
+    try {
+      await resolveIncidentApi(selectedIncident.id, {
+        resolution: resolutionText,
+        actionTaken: resolutionAction
+      });
+    } catch {
+      setToastMessage('Could not resolve this incident. Refresh and try again.');
+      return;
+    }
 
     setIncidents((prev) =>
       prev.map((inc) =>
