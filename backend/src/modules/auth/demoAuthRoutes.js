@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { sharedAuthRateLimit } from '../../middleware/sharedAuthRateLimit.js';
 import jwt from 'jsonwebtoken';
 import pool from '../../config/db.js';
+import { demoLoginEnabled } from '../../config/production.js';
 import { verifyToken } from '../../middleware/authMiddleware.js';
 import { AuthInputError, hashPassword, validateBuyerRegistration, validateLogin } from './credentials.js';
 import { verifyPassword } from '../ym03/passwordHasher.js';
@@ -70,7 +71,7 @@ router.post('/login', sharedAuthRateLimit('login', 10), async (req, res, next) =
 });
 
 router.post('/demo-login', (req, res) => {
-  if (process.env.NODE_ENV === 'production') return res.status(403).json({ error: 'Demo login is disabled', requestId: req.requestId });
+  if (!demoLoginEnabled()) return res.status(403).json({ error: 'Demo login is disabled', requestId: req.requestId });
   const role = req.body?.role;
   if (!req.body || Object.keys(req.body).some((key) => key !== 'role') || typeof role !== 'string' || !Object.hasOwn(users, role)) {
     return res.status(422).json({ error: 'Invalid input', fields: { role: 'Choose farmer, driver or admin' }, requestId: req.requestId });

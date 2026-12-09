@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import jwt from 'jsonwebtoken';
 import pool from '../config/db.js';
+import { demoLoginEnabled } from '../config/production.js';
 const roles = ['farmer', 'buyer', 'driver', 'admin'];
 export async function verifyToken(req, res, next) {
   const match = /^Bearer ([^ ]+)$/i.exec(req.headers.authorization || '');
@@ -8,7 +9,7 @@ export async function verifyToken(req, res, next) {
   try {
     const claims = jwt.verify(match[1], process.env.JWT_SECRET, { algorithms: ['HS256'], issuer: 'yieldmatrix', audience: 'yieldmatrix-web' });
     if (typeof claims !== 'object' || typeof claims.sub !== 'string' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(claims.sub) || !roles.includes(claims.role)) throw new Error('Invalid claims');
-    if (claims.demo && process.env.NODE_ENV === 'production') throw new Error('Demo session disabled');
+    if (claims.demo && !demoLoginEnabled()) throw new Error('Demo session disabled');
     if (!claims.demo) {
       if (!Number.isInteger(claims.session_version) || claims.session_version < 0) throw new Error('Invalid session version');
       let account;

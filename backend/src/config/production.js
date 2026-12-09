@@ -21,3 +21,6 @@ export function validateProductionConfig(env = process.env) {
   if (!sender.from || /@resend\.dev\b/i.test(sender.from)) missing.push('AUTH_EMAIL_FROM (verified sending domain)');
   if (missing.length) throw new Error(`Production configuration required: ${missing.join(', ')}`);
 }
+export function demoLoginEnabled(env = process.env) {
+  return env.NODE_ENV !== 'production' && env.ENABLE_DEMO_LOGIN === 'true';
+}

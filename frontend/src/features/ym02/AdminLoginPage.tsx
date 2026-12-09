@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { isAxiosError } from 'axios';
-import api, { TOKEN_KEY } from '../../services/api';
+import api from '../../services/api';
+import { useAuth, type User } from '../../context/AuthContext';
 import AuthSplitLayout from './AuthSplitLayout';
 import { ContentCard } from '../../components/ContentCard';
 import { InputField } from '../../components/InputField';
@@ -25,6 +26,8 @@ function messageFor(error: unknown): string {
 }
 
 export default function AdminLoginPage() {
+  const { completePasswordLogin } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
@@ -44,11 +47,9 @@ export default function AdminLoginPage() {
 
     setSubmitting(true);
     try {
-      const { data } = await api.post<{ token: string }>('/ym02/login', { email: email.trim(), password });
-      localStorage.setItem(TOKEN_KEY, data.token);
-      // AuthProvider verifies the stored token with /auth/me when the app reloads,
-      // so the shared AuthContext does not need to change.
-      window.location.assign('/admin/overview');
+      const { data } = await api.post<{ token: string; user: User }>('/ym02/login', { email: email.trim(), password });
+      completePasswordLogin(data.token, data.user, 'admin');
+      navigate('/admin/overview', { replace: true });
     } catch (error) {
       setFormError(messageFor(error));
       setSubmitting(false);

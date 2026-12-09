@@ -27,6 +27,7 @@ jobs:
         env:
           YM03_REGISTRATION_ENABLED: 'false'
           YM03_PROFILES_ENABLED: 'false'
+          ENABLE_DEMO_LOGIN: 'true'
       - run: npm ci
         working-directory: frontend
       - run: npm run build

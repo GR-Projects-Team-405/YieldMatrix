@@ -14,7 +14,7 @@ const demoAccounts: { role: Exclude<Role, 'buyer'>; label: string; name: string 
   { role: 'admin', label: 'Admin', name: 'Demo Admin' },
 ];
 const accountIcons = { farmer: Leaf, buyer: ShoppingBasket, driver: Truck, admin: ShieldCheck } as const;
-const showDemo = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true';
+const showDemo = import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true';
 const roleSignIn = { farmer: '/signup/farmer?mode=login', driver: '/signup/driver?mode=login', admin: '/account/login' } as const;
 export default function LoginPage() {
   const { user, loading, demoLogin, completePasswordLogin, logout } = useAuth();
